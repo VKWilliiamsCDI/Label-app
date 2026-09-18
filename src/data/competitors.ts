@@ -1,13 +1,22 @@
 import { Competitor, emptyCompetitor } from '@/lib/matcher';
 
+import { MORE_COMPETITORS } from './competitorsMore';
+
 export interface CompetitorEntry {
-  id: string; brand: string; name: string; grade: string; status: string; url: string; hasData: boolean;
+  id: string; brand: string; name: string; grade: string;
+  /** Provenance. "verified" = read from the label PDF. Anything starting with "unverified" must be checked against the current label before quoting. */
+  status: string;
+  url: string; hasData: boolean;
   N?: number; P?: number; K?: number; Ca?: number; Mg?: number; S?: number; Fe?: number; Mn?: number; Zn?: number; Cu?: number; B?: number; Si?: number; Mo?: number;
-  humic?: number; fulvic?: number; seaweed?: number;
-  srn?: boolean; thio?: boolean; acetate?: boolean; chelate?: string;
+  humic?: number; fulvic?: number; seaweed?: number; molasses?: number; polyol?: number;
+  /** pounds per gallon, when the label prints it */
+  wt?: number;
+  srn?: boolean; thio?: boolean; acetate?: boolean; wet?: boolean; chelate?: string;
+  notes?: string;
 }
 
-export const COMPETITORS: readonly CompetitorEntry[] = [
+/** Library researched from label PDFs (see `status`/`url` on each entry). */
+export const BASE_COMPETITORS: readonly CompetitorEntry[] = [
  {
   "id": "howard-fertilizer-gator-perform-32-0-0",
   "brand": "Howard Fertilizer",
@@ -2239,14 +2248,42 @@ export const COMPETITORS: readonly CompetitorEntry[] = [
  }
 ];
 
+/** Everything the "Pick from library" picker offers: the researched base plus the additions in competitorsMore.ts. */
+export const COMPETITORS: readonly CompetitorEntry[] = [...BASE_COMPETITORS, ...MORE_COMPETITORS];
+
 export const COMPETITOR_BRANDS = Array.from(new Set(COMPETITORS.map(c => c.brand))).sort();
+
+export const isVerified = (e: CompetitorEntry) => /^verified/i.test(e.status);
+
+const NUTRIENT_KEYS = ['N','P','K','Ca','Mg','S','Fe','Mn','Zn','Cu','B','Si','Mo','humic','fulvic','seaweed','molasses','polyol'] as const;
 
 /** Turn a library entry into the Competitor shape the matcher expects. */
 export function toCompetitor(e: CompetitorEntry): Competitor {
   const c = emptyCompetitor();
-  const keys = ['N','P','K','Ca','Mg','S','Fe','Mn','Zn','Cu','B','Si','Mo','humic','fulvic','seaweed'] as const;
-  for (const k of keys) { const v = e[k]; if (typeof v === 'number') (c as unknown as Record<string, number>)[k] = v; }
-  c.name = `${e.brand} ${e.name}`;
-  c.srn = !!e.srn; c.thio = !!e.thio; c.acetate = !!e.acetate; c.chelate = e.chelate ?? '';
+  for (const k of NUTRIENT_KEYS) { const v = e[k]; if (typeof v === 'number') (c as unknown as Record<string, number>)[k] = v; }
+  c.name = `${e.brand} ${e.name}`.trim();
+  c.wt = typeof e.wt === 'number' ? e.wt : null;
+  c.srn = !!e.srn; c.thio = !!e.thio; c.acetate = !!e.acetate; c.wet = !!e.wet; c.chelate = e.chelate ?? '';
+  if (c.wet && !c.polyol) c.polyol = 10; // same assumption the paste parser makes for surfactants
   return c;
+}
+
+const slug = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+
+/** Reverse of toCompetitor: turn a label a rep just read (photo / paste / typed) into a library entry ready to paste into competitorsMore.ts. */
+export function toLibraryEntry(c: Competitor, brand = ''): CompetitorEntry {
+  const name = c.name.trim() || 'Unnamed product';
+  const e: CompetitorEntry = {
+    id: slug(`${brand} ${name}`) || 'new-competitor',
+    brand, name,
+    grade: `${c.N}-${c.P}-${c.K}`,
+    status: 'unverified — captured in Product Match; confirm against the current label',
+    url: '', hasData: true,
+  };
+  const out = e as unknown as Record<string, unknown>;
+  for (const k of NUTRIENT_KEYS) if (c[k] > 0) out[k] = c[k];
+  if (c.wt) e.wt = c.wt;
+  if (c.srn) e.srn = true; if (c.thio) e.thio = true; if (c.acetate) e.acetate = true; if (c.wet) e.wet = true;
+  if (c.chelate) e.chelate = c.chelate;
+  return e;
 }

@@ -6,10 +6,16 @@ function AccountControls() {
   if (status === "signed-in" && user) {
     return (
       <>
-        <span className="hidden max-w-[220px] truncate text-[13px] opacity-85 md:inline" title={user.email ?? ""}>
+        <span
+          className="hidden max-w-[220px] truncate text-[13px] opacity-85 md:inline"
+          title={user.email ?? ""}
+        >
           {user.email}
         </span>
-        <a href={PARTNER_DASHBOARD_URL} className="text-[13px] font-semibold opacity-90 hover:opacity-100">
+        <a
+          href={PARTNER_DASHBOARD_URL}
+          className="text-[13px] font-semibold opacity-90 hover:opacity-100"
+        >
           Partner dashboard
         </a>
         <button
@@ -75,15 +81,18 @@ export function SiteFooter() {
         <div>
           <p className="text-[11px] tracking-widest uppercase opacity-60">Product Match</p>
           <p className="mt-3 text-sm opacity-70">
-            Values come from product labels — always read and follow the label. Rate
-            equivalence is a nutrient-load calculation, not a recommendation.
+            Values come from product labels — always read and follow the label. Rate equivalence is
+            a nutrient-load calculation, not a recommendation.
           </p>
         </div>
         <div>
           <p className="text-[11px] tracking-widest uppercase opacity-60">Partners</p>
           <p className="mt-3 text-sm opacity-70">
             Product Match is for Chemical Dynamics partners. Manage your account at the{" "}
-            <a href={PARTNER_DASHBOARD_URL} className="underline">partner dashboard</a>.
+            <a href={PARTNER_DASHBOARD_URL} className="underline">
+              partner dashboard
+            </a>
+            .
           </p>
         </div>
       </div>

@@ -1,4 +1,4 @@
-import { Navigate, useLocation } from "@tanstack/react-router";
+import { useLocation, useNavigate } from "@tanstack/react-router";
 import type { Session, SupabaseClient, User } from "@supabase/supabase-js";
 import { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
 import { getSupabase } from "./supabase";
@@ -73,8 +73,10 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         if (!client) return "Partner login isn't configured on this site yet.";
         const { error } = await client.auth.signInWithPassword({ email: email.trim(), password });
         if (!error) return null;
-        if (/invalid login credentials/i.test(error.message)) return "That email and password don't match a partner account.";
-        if (/email not confirmed/i.test(error.message)) return "Confirm your email address first — check your inbox for the link from Chemical Dynamics.";
+        if (/invalid login credentials/i.test(error.message))
+          return "That email and password don't match a partner account.";
+        if (/email not confirmed/i.test(error.message))
+          return "Confirm your email address first — check your inbox for the link from Chemical Dynamics.";
         return error.message;
       },
       signOut: async () => {
@@ -101,10 +103,21 @@ export function safeNext(next: unknown): string {
 /** Wrap partner-only content. Sends signed-out visitors to /login and back again afterwards. */
 export function RequireAuth({ children }: { children: ReactNode }) {
   const { status } = useAuth();
+  const navigate = useNavigate();
   const location = useLocation();
+  // Capture the destination once: the location changes mid-transition and must not feed back into `next`.
+  const [target] = useState(() => location.pathname + location.searchStr);
+
+  useEffect(() => {
+    if (status === "signed-out" || status === "unconfigured") {
+      void navigate({ to: "/login", search: { next: target }, replace: true });
+    }
+  }, [status, navigate, target]);
+
   if (status === "signed-in") return <>{children}</>;
-  if (status === "loading") {
-    return <div className="py-24 text-center text-sm text-ink-3">Checking your partner sign-in…</div>;
-  }
-  return <Navigate to="/login" search={{ next: location.pathname + location.searchStr }} replace />;
+  return (
+    <div className="py-24 text-center text-sm text-ink-3">
+      {status === "loading" ? "Checking your partner sign-in…" : "Redirecting to partner sign-in…"}
+    </div>
+  );
 }

@@ -11,7 +11,10 @@ export const Route = createFileRoute("/login")({
     meta: [
       { title: TITLE },
       { name: "robots", content: "noindex" },
-      { name: "description", content: "Sign in with your Chemical Dynamics partner account to use Product Match." },
+      {
+        name: "description",
+        content: "Sign in with your Chemical Dynamics partner account to use Product Match.",
+      },
     ],
   }),
   component: LoginPage,
@@ -55,8 +58,9 @@ function LoginPage() {
         {status === "unconfigured" && (
           <div className="mt-5 rounded-lg bg-amber-soft px-3 py-2.5 text-[13px] text-amber">
             Partner login isn't configured on this deployment yet. Set{" "}
-            <code>VITE_PARTNER_SUPABASE_URL</code> and <code>VITE_PARTNER_SUPABASE_PUBLISHABLE_KEY</code>{" "}
-            to the chemicaldynamics.com project values (see the README).
+            <code>VITE_PARTNER_SUPABASE_URL</code> and{" "}
+            <code>VITE_PARTNER_SUPABASE_PUBLISHABLE_KEY</code> to the chemicaldynamics.com project
+            values (see the README).
           </div>
         )}
 
@@ -83,8 +87,14 @@ function LoginPage() {
               disabled={busy || status === "unconfigured"}
             />
           </label>
-          {error && <div className="rounded-lg bg-amber-soft px-3 py-2 text-[13px] text-amber">{error}</div>}
-          <button type="submit" className="btn-primary mt-1" disabled={busy || status === "unconfigured" || status === "loading"}>
+          {error && (
+            <div className="rounded-lg bg-amber-soft px-3 py-2 text-[13px] text-amber">{error}</div>
+          )}
+          <button
+            type="submit"
+            className="btn-primary mt-1"
+            disabled={busy || status === "unconfigured" || status === "loading"}
+          >
             {busy ? "Signing in…" : "Sign in"}
           </button>
         </form>

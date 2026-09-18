@@ -1,9 +1,11 @@
-import { useRef, useState } from 'react';
+import { useMemo, useRef, useState } from 'react';
 import { Competitor, emptyCompetitor, KEYS, NUT, NPFI, NUT_LABEL, NPFI_LABEL, pickMatches, typeLabel, fmt, Scored } from '@/lib/matcher';
 import { parseLabelText, readLabelPhoto } from '@/lib/parseLabel';
+import { COMPETITORS, COMPETITOR_BRANDS, CompetitorEntry, isVerified, toCompetitor, toLibraryEntry } from '@/data/competitors';
 import { MatchCard } from './MatchCard';
 
-type Mode = 'photo' | 'paste' | 'manual';
+type Mode = 'photo' | 'paste' | 'manual' | 'library';
+const MODES: [Mode, string][] = [['photo', 'Photo'], ['paste', 'Paste'], ['manual', 'Type'], ['library', 'Library']];
 
 const Icon = ({ d }: { d: string }) => (
   <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className="text-cdi" dangerouslySetInnerHTML={{ __html: d }} />
@@ -12,6 +14,7 @@ const ICONS = {
   photo: '<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>',
   paste: '<rect x="6" y="4" width="12" height="17" rx="2"/><path d="M9 4V3h6v1M9 10h6M9 14h6"/>',
   manual: '<path d="M4 20h4l11-11-4-4L4 16z"/><path d="M13 7l4 4"/>',
+  library: '<path d="M4 5h5v15H4zM10 5h5v15h-5z"/><path d="M15.5 6l4-1 3.5 14-4 1z"/>',
 };
 
 export function MatchPage() {
@@ -23,21 +26,29 @@ export function MatchPage() {
   const [warn, setWarn] = useState('');
   const [result, setResult] = useState<{ list: Scored[]; ct: string; weak: boolean } | null>(null);
   const [formOpen, setFormOpen] = useState(false);
+  const [picked, setPicked] = useState<CompetitorEntry | null>(null);
+  const [copied, setCopied] = useState(false);
   const fileRef = useRef<HTMLInputElement>(null);
   const photoEnabled = true;
 
   const set = <K extends keyof Competitor>(k: K, v: Competitor[K]) => setC(prev => ({ ...prev, [k]: v }));
   const start = (m: Mode) => { setMode(m); setFormOpen(m === 'manual'); if (m === 'photo') fileRef.current?.click(); };
-  const reset = () => { setMode(null); setC(emptyCompetitor()); setPaste(''); setPhoto(null); setResult(null); setWarn(''); window.scrollTo({ top: 0, behavior: 'smooth' }); };
+  const reset = () => { setMode(null); setC(emptyCompetitor()); setPaste(''); setPhoto(null); setResult(null); setWarn(''); setPicked(null); setCopied(false); window.scrollTo({ top: 0, behavior: 'smooth' }); };
 
   const run = (comp: Competitor = c) => {
     if (!KEYS.some(k => comp[k] > 0)) { setWarn('Enter at least one analysis value (or tick Wetting agent).'); return; }
     setWarn(''); setFormOpen(false); setResult(pickMatches(comp));
   };
-  const runPaste = () => { const parsed = parseLabelText(paste); setC(parsed); run(parsed); };
+  const runPaste = () => { const parsed = parseLabelText(paste); setPicked(null); setC(parsed); run(parsed); };
+  const runLibrary = (e: CompetitorEntry) => { const comp = toCompetitor(e); setPicked(e); setC(comp); run(comp); };
+  const copyEntry = async () => {
+    const entry = toLibraryEntry(c, picked?.brand ?? '');
+    try { await navigator.clipboard.writeText(JSON.stringify(entry, null, 2) + ','); setCopied(true); setTimeout(() => setCopied(false), 2500); }
+    catch { setWarn('Clipboard is blocked in this browser — open Label details and copy the values by hand.'); }
+  };
   const runPhoto = async () => {
     if (!photo) return; setBusy(true); setWarn('');
-    try { const parsed = await readLabelPhoto(photo); setC(parsed); run(parsed); }
+    try { const parsed = await readLabelPhoto(photo); setPicked(null); setC(parsed); run(parsed); }
     catch (e) { setWarn(e instanceof Error && e.message !== 'unreadable' ? e.message : 'Could not read the label. Retake closer and in focus, or paste the text.'); }
     finally { setBusy(false); }
   };
@@ -54,6 +65,7 @@ export function MatchPage() {
             <BigButton onClick={() => start('photo')} icon={ICONS.photo} label="Photo of label" note={'Reads the label for you'} />
             <BigButton onClick={() => start('paste')} icon={ICONS.paste} label="Paste label text" />
             <BigButton onClick={() => start('manual')} icon={ICONS.manual} label="Type it in" />
+            <BigButton onClick={() => start('library')} icon={ICONS.library} label="Pick from library" note={`${COMPETITORS.filter(e => e.hasData).length} competitor labels on file`} />
           </div>
         </div>
       )}
@@ -65,9 +77,9 @@ export function MatchPage() {
           <div className="grid items-start gap-6 md:grid-cols-[minmax(300px,380px)_1fr]">
             <div className="panel">
               <div className="mx-4 mt-4 flex gap-1.5">
-                {(['photo', 'paste', 'manual'] as Mode[]).map(m => (
+                {MODES.map(([m, label]) => (
                   <button key={m} onClick={() => { setMode(m); setFormOpen(m === 'manual'); }} className={`flex-1 rounded-lg border px-1 py-1.5 text-[13px] font-semibold ${mode === m ? 'border-cdi bg-cdi-soft text-ink' : 'border-line text-ink-2'}`}>
-                    {m === 'photo' ? 'Photo' : m === 'paste' ? 'Paste text' : 'Type it in'}
+                    {label}
                   </button>
                 ))}
               </div>
@@ -87,6 +99,7 @@ export function MatchPage() {
                     <button className="btn-primary mt-3" onClick={runPaste}>Find matches</button>
                   </div>
                 )}
+                {mode === 'library' && <LibraryPicker selected={picked?.id ?? null} onPick={runLibrary} />}
                 {warn && <div className="mt-2 rounded-lg bg-amber-soft px-2.5 py-2 text-[13px] text-amber">{warn}</div>}
 
                 <details open={formOpen} onToggle={e => setFormOpen((e.target as HTMLDetailsElement).open)} className="mt-3 border-t border-line pt-2.5">
@@ -127,7 +140,18 @@ export function MatchPage() {
               {result && (
                 <>
                   <h2 className="text-[22px] font-extrabold tracking-tight">{c.name || 'This product'} → {result.list.length} {result.list.length === 1 ? 'match' : 'matches'}</h2>
-                  <p className="mb-4 text-sm text-ink-2">{typeLabel(result.ct as never)}{result.weak ? ' · no close analog — nearest fits shown' : ''}</p>
+                  <p className="mb-2 text-sm text-ink-2">{typeLabel(result.ct as never)}{result.weak ? ' · no close analog — nearest fits shown' : ''}</p>
+                  {picked && !isVerified(picked) && (
+                    <p className="mb-2 rounded-lg bg-amber-soft px-2.5 py-2 text-[13px] text-amber">Library entry is <b>{picked.status}</b>.{picked.notes ? ` ${picked.notes}.` : ''}</p>
+                  )}
+                  {picked && isVerified(picked) && picked.url && (
+                    <p className="mb-2 text-xs text-ink-3">Verified from the label: <a className="underline" href={picked.url} target="_blank" rel="noreferrer">open source PDF</a></p>
+                  )}
+                  {!picked && (
+                    <p className="mb-2 text-xs text-ink-3">
+                      Not in the library yet? <button type="button" onClick={copyEntry} className="font-semibold text-cdi underline">{copied ? 'Copied — paste into src/data/competitorsMore.ts' : 'Copy as library entry'}</button>
+                    </p>
+                  )}
                   <div className="mb-4 flex flex-wrap gap-1.5">
                     {KEYS.filter(k => c[k] > 0).map(k => <span key={k} className="chip">{(NUT_LABEL as Record<string, string>)[k] ?? (NPFI_LABEL as Record<string, string>)[k]} {fmt(c[k])}%</span>)}
                     {c.srn && <span className="chip chip-k">slow-release N</span>}{c.thio && <span className="chip chip-k">thiosulfate</span>}{c.acetate && <span className="chip chip-k">K acetate</span>}{c.chelate && <span className="chip chip-k">{c.chelate}</span>}
@@ -140,6 +164,51 @@ export function MatchPage() {
         </div>
       )}
     </section>
+  );
+}
+
+function LibraryPicker({ selected, onPick }: { selected: string | null; onPick: (e: CompetitorEntry) => void }) {
+  const [q, setQ] = useState('');
+  const [brand, setBrand] = useState('');
+  const list = useMemo(() => {
+    const needle = q.trim().toLowerCase();
+    return COMPETITORS
+      .filter(e => (!brand || e.brand === brand) && (!needle || `${e.brand} ${e.name} ${e.grade}`.toLowerCase().includes(needle)))
+      .sort((a, b) => Number(b.hasData) - Number(a.hasData) || a.brand.localeCompare(b.brand) || a.name.localeCompare(b.name))
+      .slice(0, 80);
+  }, [q, brand]);
+  return (
+    <div>
+      <input value={q} onChange={e => setQ(e.target.value)} className="input text-[13px]" placeholder="Search brand, product or grade…" />
+      <select value={brand} onChange={e => setBrand(e.target.value)} className="input mt-2 text-[13px]">
+        <option value="">All brands</option>
+        {COMPETITOR_BRANDS.map(b => <option key={b} value={b}>{b}</option>)}
+      </select>
+      <ul className="mt-2 max-h-[420px] divide-y divide-line overflow-y-auto rounded-lg border border-line">
+        {list.length === 0 && <li className="px-2.5 py-3 text-[13px] text-ink-3">No labels match — try Paste or Type it in.</li>}
+        {list.map(e => (
+          <li key={e.id}>
+            <button
+              type="button"
+              disabled={!e.hasData}
+              onClick={() => onPick(e)}
+              title={e.hasData ? e.status : `${e.status} — no analysis on file yet`}
+              className={`flex w-full items-start justify-between gap-2 px-2.5 py-2 text-left text-[13px] hover:bg-cdi-soft disabled:cursor-not-allowed disabled:opacity-50 ${selected === e.id ? 'bg-cdi-soft' : ''}`}
+            >
+              <span>
+                <span className="block text-[11px] font-bold tracking-wider text-ink-3 uppercase">{e.brand}</span>
+                <span className="block font-semibold">{e.name}</span>
+                {e.grade && <span className="block text-xs text-ink-2">{e.grade}</span>}
+              </span>
+              <span className={`mt-0.5 shrink-0 rounded-full px-1.5 py-0.5 text-[10px] font-bold uppercase ${!e.hasData ? 'bg-paper text-ink-3' : isVerified(e) ? 'bg-cdi-soft text-cdi' : 'bg-amber-soft text-amber'}`}>
+                {!e.hasData ? 'label needed' : isVerified(e) ? 'verified' : 'confirm'}
+              </span>
+            </button>
+          </li>
+        ))}
+      </ul>
+      <p className="mt-2 text-xs text-ink-3">"Confirm" entries come from product literature, not the label PDF — check the label before quoting.</p>
+    </div>
   );
 }
 
