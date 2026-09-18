@@ -89,6 +89,44 @@ Restricting the tool to a specific role (for example only users flagged as reps
 in the main site's profile table) is a small follow-up once that table's name and
 column are confirmed: check it in `RequireAuth` after `status === "signed-in"`.
 
+## Catalog scopes, fertilizer tags and pricing
+
+The **Product catalog** tab has five views, matching how reps sell:
+
+| Scope           | What it shows                                                                              |
+| --------------- | ------------------------------------------------------------------------------------------ |
+| Turf label book | CDI-branded Turf & Ornamental labels (CEIA, Verdant, Heron, FLITE)                         |
+| Ag branded      | CDI-branded agriculture labels (Dyna-Flo, DynaZone, Dyna Gold, Dyna-Gro, Dyna Green, SOAR) |
+| All branded     | Every branded product                                                                      |
+| Fertilizer tags | Grades sold on a plain fertilizer tag — the whole database of what CDI can supply          |
+| Everything      | Branded and tags together                                                                  |
+
+A product is a tag when it has `listing: 'tag'`. The three Dyna-Flo bulk grades are
+already marked; add the rest in `src/data/fertilizerTags.ts` with the `tag({...})`
+helper (only non-zero fields are needed). Tags are also candidates in _Match a
+competitor_ and the mix calculator.
+
+Every product card shows either its **list price** or **Price on request**, and a
+filter narrows the catalog to one or the other.
+
+### How a price request flows
+
+1. The rep clicks _Request a price_ (or _Email me this price_), optionally adds a
+   quantity and note, and sends.
+2. `src/lib/price-request.functions.ts` verifies the rep's session, looks the product
+   up in the `product_prices` table, then:
+   - **list price on file** → emails the current price straight back to the rep, and
+   - **no list price** → emails the request to the pricing team in `PRICE_REQUEST_TO`
+     (reply-to is the rep, so answering the email answers the rep).
+3. Either way the request is logged in `price_requests` with who asked, for what,
+   and where it was routed — no more forwarding through orders.
+
+Prices are maintained in the `product_prices` table (one row per product and unit,
+keyed by the product `id` from `products.ts`), so updating a price sheet never needs
+a code change. Run `supabase/migrations/20260918000000_pricing.sql` once against the
+partner-portal Supabase project to create both tables with row-level security
+(partners can read prices and only their own requests).
+
 ## Data
 
 - `src/data/products.ts` — the 131 CDI products (T&O and Ag lines) with guaranteed analysis, derived-from, rates and weight per gallon. Matching logic in `src/lib/matcher.ts` is byte-identical to the original tool.
@@ -114,6 +152,22 @@ Three ways, from quickest to most rigorous:
 Entries with `hasData: false` still appear in the picker (greyed out, "label
 needed") so it is obvious what is missing.
 
+## Lovable dependencies (audit)
+
+The app was built in Lovable but is not tied to it. What remains, and what it means:
+
+| Piece                                                    | Lovable-specific?                                                            | Risk if Lovable goes away                                                                                                                          |
+| -------------------------------------------------------- | ---------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `@lovable.dev/vite-tanstack-config` (`vite.config.ts`)   | Yes — wraps TanStack Start, React, Tailwind, tsconfig paths and Nitro        | Low. It is a published npm package pinned in `bun.lock`; builds keep working. Swapping to a plain Vite config is a ~30-line change if ever wanted. |
+| `src/lib/lovable-error-reporting.ts`, `error-capture.ts` | Reports runtime errors to the Lovable editor when present                    | None. Both are no-ops outside Lovable.                                                                                                             |
+| Label photo reader                                       | Was Lovable-AI-only; now calls the Anthropic API first (`ANTHROPIC_API_KEY`) | None once `ANTHROPIC_API_KEY` is set.                                                                                                              |
+| Partner login                                            | Supabase directly, not the Lovable Cloud SDK                                 | None. The partner portal's Supabase project is a standard Supabase project you own.                                                                |
+| Hosting                                                  | Nitro output targets Cloudflare by default; Lovable publishes it for you     | Low. `bun run build` produces `.output/` you can host on Cloudflare, Vercel/Netlify (change the Nitro preset) or any Node host.                    |
+| `.lovable/`, `AGENTS.md` notice, `bunfig.toml` excludes  | Editor metadata                                                              | None. Safe to delete if you leave Lovable.                                                                                                         |
+
+Matching, product data, competitor library, catalog, mix calculator and pricing are
+plain TypeScript with no Lovable dependency.
+
 ## Deployment
 
 `bun run build` produces a Nitro output in `.output/` targeting Cloudflare by
@@ -128,7 +182,9 @@ src/
   routes/           __root.tsx (shell, AuthProvider), index.tsx (the tool), login.tsx
   components/match/ MatchPage, MatchCard, CatalogAndMix, ProductLabel
   components/site/  chrome.tsx (header / footer)
-  lib/              matcher.ts, parseLabel.ts, read-label.functions.ts (AI photo reader), auth.tsx, supabase.ts
-  data/             products.ts, productLabels.ts, competitors.ts, competitorsMore.ts
+  lib/              matcher.ts, parseLabel.ts, read-label.functions.ts (AI photo reader),
+                    auth.tsx, supabase.ts, pricing.ts, price-request.functions.ts
+  data/             products.ts, fertilizerTags.ts, productLabels.ts, competitors.ts, competitorsMore.ts
   assets/product-labels/
+supabase/migrations/  pricing tables (product_prices, price_requests)
 ```
