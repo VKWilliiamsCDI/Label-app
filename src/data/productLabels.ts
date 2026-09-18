@@ -117,9 +117,13 @@ import label114 from "@/assets/product-labels/soar-peach.jpg";
 import label115 from "@/assets/product-labels/soar-peanut.jpg";
 import label116 from "@/assets/product-labels/soar-pecan.jpg";
 import label117 from "@/assets/product-labels/soar-potato.jpg";
+import { IMPORTED_LABELS } from "./imported";
 
 export interface ProductLabelAsset {
+  /** bundled image, or "" when only a PDF is available */
   image: string;
+  /** public path to a PDF label (imported labels only) */
+  pdf?: string;
   officialName: string;
   sourceUrl: string;
 }
@@ -245,4 +249,4 @@ export const PRODUCT_LABELS: Readonly<Record<string, ProductLabelAsset>> = {
   "soar-potato": { image: label117, officialName: "Potato Spray", sourceUrl: "https://chemicaldynamics.com/__l5e/assets-v1/6bd4fa52-5d38-4b3b-b915-e9ea35b02bcc/SOAR-Potato-Spray-Flat-Generic-label-12-2020-website_.jpg" },
 };
 
-export const productLabel = (productId: string) => PRODUCT_LABELS[productId];
+export const productLabel = (productId: string) => PRODUCT_LABELS[productId] ?? IMPORTED_LABELS[productId];

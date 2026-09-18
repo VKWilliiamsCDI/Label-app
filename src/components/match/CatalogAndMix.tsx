@@ -50,7 +50,14 @@ function PriceBlock({ p, prices }: { p: Product; prices: ProductPrice[] }) {
   const [note, setNote] = useState('');
   const [busy, setBusy] = useState(false);
   const [result, setResult] = useState<PriceRequestResult | null>(null);
-  const hasPrice = prices.length > 0;
+  if (prices.length) {
+    return (
+      <div className="mt-2 rounded-lg border border-line bg-paper px-2.5 py-2 text-[13px]">
+        {prices.map(pr => <div key={pr.unit} className="flex items-baseline justify-between gap-2"><b className="tabular-nums">{formatPrice(pr)}</b>{pr.effective_date && <span className="text-[11px] text-ink-3">as of {pr.effective_date}</span>}</div>)}
+        {prices[0]?.notes && <div className="text-[11.5px] text-ink-3">{prices[0].notes}</div>}
+      </div>
+    );
+  }
   const send = async () => {
     const accessToken = session?.access_token;
     if (!accessToken) { setResult({ ok: false, error: 'Sign in again to request a price.' }); return; }
@@ -61,36 +68,22 @@ function PriceBlock({ p, prices }: { p: Product; prices: ProductPrice[] }) {
   };
   return (
     <div className="mt-2 rounded-lg border border-line bg-paper px-2.5 py-2 text-[13px]">
-      {hasPrice ? (
-        <div>
-          {prices.map(pr => <div key={pr.unit} className="flex items-baseline justify-between gap-2"><b className="tabular-nums">{formatPrice(pr)}</b>{pr.effective_date && <span className="text-[11px] text-ink-3">as of {pr.effective_date}</span>}</div>)}
-          {prices[0]?.notes && <div className="text-[11.5px] text-ink-3">{prices[0].notes}</div>}
-        </div>
-      ) : (
-        <div className="flex items-center justify-between gap-2"><span className="font-semibold text-ink-2">Price on request</span></div>
-      )}
+      <span className="font-semibold text-ink-2">Price on request</span>
       {result?.ok ? (
         <div className="mt-1.5 rounded-md bg-cdi-soft px-2 py-1.5 text-[12.5px]">
-          {result.routedTo === 'rep'
-            ? (result.emailed ? 'Current price emailed to you.' : 'Current price is shown above.')
-            : (result.emailed ? 'Sent to pricing — Ben or David will get back to you.' : 'Logged for pricing — the team will follow up.')}
-          {!result.logged && !result.emailed && <span className="block text-amber">Not delivered: pricing is not configured on this deployment yet.</span>}
+          {result.emailed ? 'Sent to pricing — Ben or David will get back to you.' : result.logged ? 'Logged for pricing — the team will follow up.' : <span className="text-amber">Not delivered: pricing is not configured on this deployment yet.</span>}
         </div>
+      ) : !open ? (
+        <div className="mt-1.5"><button type="button" onClick={() => setOpen(true)} className="rounded-md border border-cdi px-2.5 py-1 text-[12.5px] font-bold text-cdi hover:bg-cdi-soft">Request a price</button></div>
       ) : (
-        <div className="mt-1.5">
-          {!open ? (
-            <button type="button" onClick={() => setOpen(true)} className="rounded-md border border-cdi px-2.5 py-1 text-[12.5px] font-bold text-cdi hover:bg-cdi-soft">{hasPrice ? 'Email me this price' : 'Request a price'}</button>
-          ) : (
-            <div className="grid gap-1.5">
-              <input className="input px-2 py-1 text-[12.5px]" value={quantity} onChange={e => setQuantity(e.target.value)} placeholder="Quantity (e.g. 4 × 275 gal totes)" />
-              <textarea className="input min-h-[52px] px-2 py-1 text-[12.5px]" value={note} onChange={e => setNote(e.target.value)} placeholder="Account, delivery, timing… (optional)" />
-              {result?.error && <div className="rounded-md bg-amber-soft px-2 py-1 text-[12px] text-amber">{result.error}</div>}
-              <div className="flex gap-1.5">
-                <button type="button" onClick={send} disabled={busy} className="rounded-md bg-cdi px-2.5 py-1 text-[12.5px] font-bold text-primary-foreground disabled:opacity-55">{busy ? 'Sending…' : hasPrice ? 'Send price to my email' : 'Send request'}</button>
-                <button type="button" onClick={() => setOpen(false)} className="rounded-md border border-line px-2.5 py-1 text-[12.5px] font-semibold">Cancel</button>
-              </div>
-            </div>
-          )}
+        <div className="mt-1.5 grid gap-1.5">
+          <input className="input px-2 py-1 text-[12.5px]" value={quantity} onChange={e => setQuantity(e.target.value)} placeholder="Quantity (e.g. 4 × 275 gal totes)" />
+          <textarea className="input min-h-[52px] px-2 py-1 text-[12.5px]" value={note} onChange={e => setNote(e.target.value)} placeholder="Account, delivery, timing… (optional)" />
+          {result?.error && <div className="rounded-md bg-amber-soft px-2 py-1 text-[12px] text-amber">{result.error}</div>}
+          <div className="flex gap-1.5">
+            <button type="button" onClick={send} disabled={busy} className="rounded-md bg-cdi px-2.5 py-1 text-[12.5px] font-bold text-primary-foreground disabled:opacity-55">{busy ? 'Sending…' : 'Send request'}</button>
+            <button type="button" onClick={() => setOpen(false)} className="rounded-md border border-line px-2.5 py-1 text-[12.5px] font-semibold">Cancel</button>
+          </div>
         </div>
       )}
     </div>

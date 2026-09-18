@@ -134,23 +134,54 @@ partner-portal Supabase project to create both tables with row-level security
 - `src/data/competitors.ts` — the researched competitor library (Howard, BRANDT, Plant Food Systems, Wedgworth's, Harrell's, ProPlus, Diamond R). Each entry records its `status` and the label PDF it was read from.
 - `src/data/competitorsMore.ts` — additional competitor labels. **Add new labels here.**
 
+### Loading the label backlog (bulk import)
+
+You do not need to attach labels one at a time. Put the files in a folder and let
+the importer read them:
+
+1. Collect the label files (JPG/PNG/WebP photos or scans, or PDFs). Subfolders
+   are fine; name a folder `tags/` or `branded/` to set the listing for everything
+   inside it. Optionally add a `products.csv` next to them (see
+   `labels-inbox/products.example.csv`) to pin the id, brand, grade, type or
+   weight per gallon for any file — the CSV wins over what is read from the label.
+2. Get them to the repo either way:
+   - zip the folder and upload it in a Claude Code session (like the codebase
+     was), or
+   - copy it into `labels-inbox/` on a checkout and run the import yourself.
+3. Run `bun run import:labels` with `ANTHROPIC_API_KEY` set. Every file is read by
+   Claude (guaranteed analysis, derived-from, rates, weight per gallon) and written
+   to `src/data/imported/index.ts`; the label file is copied into
+   `src/assets/product-labels/imported/` (or `public/labels/` for PDFs).
+   Extractions are cached in `labels-inbox/.extracted/`, so re-running only pays
+   for new files. `--dry-run` lists what would be read.
+4. Review the generated file — grades, product type and turf/ag segment are the
+   fields worth a glance — then commit it together with the copied label files.
+
+Imported products appear in the catalog under their listing (branded or tag),
+in _Match a competitor_ and in the mix calculator, exactly like the hand-entered
+ones. The raw inbox is git-ignored, so only what the script copies out ships.
+
+### The competitor library (internal)
+
+`src/data/competitors.ts` and `competitorsMore.ts` are never shown to reps. They
+exist so a label a rep photographs, pastes or types is recognised by name: the
+analysis is filled in from the library if the rep did not supply it, and any
+`recommend: [...]` product ids on the entry are pinned to the top of the results
+("with this label, send them to these"). Add curated picks there as you decide
+them, for example:
+
+```ts
+{ id: 'helena-coron-28-0-0', brand: 'Helena', name: 'CoRoN 28-0-0', grade: '28-0-0', …, recommend: ['heron-n28', 'dz-n28'] }
+```
+
 ### Adding competitor labels
 
-Three ways, from quickest to most rigorous:
-
-1. **In the app.** Read a label with Photo / Paste / Type it in, then click
-   _Copy as library entry_ above the results. Paste the JSON into
-   `src/data/competitorsMore.ts` and fill in `brand` and, ideally, `url`.
-2. **By hand.** Add an object to `MORE_COMPETITORS` following the existing
-   entries. Nutrients are percent by weight as printed (P as P₂O₅, K as K₂O);
-   leave zeros out. Useful flags: `srn`, `thio`, `acetate`, `wet`, `chelate`, `wt`.
-3. **From the label PDF.** Same as above, but set `status: "verified"` and put
-   the PDF link in `url`. Only verified entries get the green badge in the
-   picker; anything else shows "confirm" and a notice above the results so a
-   rep double-checks before quoting.
-
-Entries with `hasData: false` still appear in the picker (greyed out, "label
-needed") so it is obvious what is missing.
+Add an object to `MORE_COMPETITORS` following the existing entries. Nutrients are
+percent by weight as printed (P as P₂O₅, K as K₂O); leave zeros out. Useful flags:
+`srn`, `thio`, `acetate`, `wet`, `chelate`, `wt`, and `recommend` for the CDI
+products to lead with. Set `status: "verified"` with the PDF link in `url` when the
+numbers were read from the label; otherwise leave the "unverified" status so it is
+clear the entry still needs checking.
 
 ## Lovable dependencies (audit)
 
@@ -184,7 +215,9 @@ src/
   components/site/  chrome.tsx (header / footer)
   lib/              matcher.ts, parseLabel.ts, read-label.functions.ts (AI photo reader),
                     auth.tsx, supabase.ts, pricing.ts, price-request.functions.ts
-  data/             products.ts, fertilizerTags.ts, productLabels.ts, competitors.ts, competitorsMore.ts
+  data/             products.ts, fertilizerTags.ts, imported/ (generated), productLabels.ts,
+                    competitors.ts, competitorsMore.ts (internal)
   assets/product-labels/
-supabase/migrations/  pricing tables (product_prices, price_requests)
+scripts/import-labels.ts  bulk label import (labels-inbox/ → src/data/imported/)
+supabase/migrations/      pricing tables (product_prices, price_requests)
 ```

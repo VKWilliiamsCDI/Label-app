@@ -1,4 +1,5 @@
 import { FERTILIZER_TAGS } from './fertilizerTags';
+import { IMPORTED_PRODUCTS } from './imported';
 
 // Auto-generated from the CDI product dataset (T&O Label Book May 2026 + chemicaldynamics.com brand pages).
 // Percentages are label guaranteed-analysis values (% by weight). wt = pounds per gallon (null = TBD).
@@ -5441,6 +5442,6 @@ export const BRANDED_PRODUCTS: Product[] = [
 ] as Product[];
 
 /** Everything the catalog, matcher and mix calculator see: branded products plus fertilizer tags. */
-export const PRODUCTS: Product[] = [...BRANDED_PRODUCTS, ...FERTILIZER_TAGS];
+export const PRODUCTS: Product[] = [...BRANDED_PRODUCTS, ...FERTILIZER_TAGS, ...IMPORTED_PRODUCTS];
 
 export const byId = (id: string) => PRODUCTS.find(p => p.id === id);

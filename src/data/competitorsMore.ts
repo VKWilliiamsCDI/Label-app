@@ -153,6 +153,8 @@ export const MORE_COMPETITORS: readonly CompetitorEntry[] = [
     N: 28,
     srn: true,
     notes: "Controlled-release methylene urea N",
+    // Example of a curated pick: lead with Heron N28 (turf) and its ag twin.
+    recommend: ["heron-n28", "dz-n28"],
   },
   {
     id: "helena-coron-25-0-0",

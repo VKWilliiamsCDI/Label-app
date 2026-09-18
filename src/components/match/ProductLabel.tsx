@@ -10,7 +10,21 @@ interface ProductLabelProps {
 export function ProductLabel({ productId, productName, compact = false }: ProductLabelProps) {
   const label = productLabel(productId);
 
-  if (!label) {
+  if (label && !label.image && label.pdf) {
+    return (
+      <a
+        href={label.pdf}
+        target="_blank"
+        rel="noreferrer"
+        className={`flex items-center justify-center gap-2 border-line bg-paper px-4 text-[13px] font-semibold text-ink ${compact ? "h-12 border-y" : "min-h-36 border-b"}`}
+      >
+        <FileImage className="size-4" aria-hidden="true" /> View label (PDF){" "}
+        <ExternalLink className="size-3" aria-hidden="true" />
+      </a>
+    );
+  }
+
+  if (!label || !label.image) {
     return compact ? null : (
       <div className="flex min-h-36 items-center justify-center border-b border-line bg-paper px-4 text-center text-xs text-ink-3">
         Official label image not currently available

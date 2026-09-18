@@ -13,6 +13,8 @@ export interface CompetitorEntry {
   wt?: number;
   srn?: boolean; thio?: boolean; acetate?: boolean; wet?: boolean; chelate?: string;
   notes?: string;
+  /** CDI product ids to lead with when a rep brings in this label (curated "send them to these" picks). */
+  recommend?: string[];
 }
 
 /** Library researched from label PDFs (see `status`/`url` on each entry). */
@@ -2269,6 +2271,29 @@ export function toCompetitor(e: CompetitorEntry): Competitor {
 }
 
 const slug = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+
+const norm = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+
+/**
+ * Recognise a label a rep photographed, pasted or typed by its product name.
+ * The library itself is never shown to reps; it only powers this lookup so a
+ * known competitor label routes to the right CDI products (see `recommend`).
+ */
+export function recognizeCompetitor(name: string): CompetitorEntry | null {
+  const n = norm(name);
+  if (n.length < 3) return null;
+  let best: { e: CompetitorEntry; score: number } | null = null;
+  for (const e of COMPETITORS) {
+    if (!e.hasData) continue;
+    const full = norm(`${e.brand} ${e.name}`), short = norm(e.name);
+    let score = 0;
+    if (n === full || n === short) score = 3;
+    else if (n.includes(short) && short.length >= 4) score = 2 + short.length / 100;
+    else if (short.includes(n) && n.length >= 6) score = 1 + n.length / 100;
+    if (score > (best?.score ?? 0)) best = { e, score };
+  }
+  return best?.e ?? null;
+}
 
 /** Reverse of toCompetitor: turn a label a rep just read (photo / paste / typed) into a library entry ready to paste into competitorsMore.ts. */
 export function toLibraryEntry(c: Competitor, brand = ''): CompetitorEntry {
