@@ -243,6 +243,23 @@ plain TypeScript with no Lovable dependency.
 
 ## Deployment
 
+### Vercel (quickest way to get a test link)
+
+`vercel.json` is already in the repo, so:
+
+1. At vercel.com, **Add New → Project → Import** the `Chemical-Dynamics/Label-Matching-App`
+   repository. Leave the detected settings alone (`vercel.json` sets install and build).
+2. Under **Environment Variables** add, at minimum, `VITE_PARTNER_SUPABASE_URL` and
+   `VITE_PARTNER_SUPABASE_PUBLISHABLE_KEY` (see the table above; without them the login
+   page shows a configuration notice instead of a form). Add the server-side ones
+   (`ANTHROPIC_API_KEY`, `RESEND_API_KEY`, `PRICE_REQUEST_TO`, `STAFF_EMAILS`,
+   `SUPABASE_SERVICE_ROLE_KEY`) when you want photo reading, requests and Insights live.
+3. Click **Deploy**. Vercel gives you a `*.vercel.app` link; `main` is production and
+   every other branch gets its own preview link on push.
+
+The build runs Nitro with the `vercel` preset (Node 22 serverless function + static
+assets). Redeploys happen automatically on every push.
+
 `bun run build` produces a Nitro output in `.output/` targeting Cloudflare by
 default (see `vite.config.ts`, which wraps `@lovable.dev/vite-tanstack-config`).
 Publishing from Lovable works unchanged; connecting this GitHub repository to

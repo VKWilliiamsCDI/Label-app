@@ -37,3 +37,6 @@ labels-inbox/*
 !labels-inbox/README.md
 !labels-inbox/products.example.csv
 __pycache__/
+
+# Vercel build output
+.vercel/
