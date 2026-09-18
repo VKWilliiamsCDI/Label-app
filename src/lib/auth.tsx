@@ -2,6 +2,8 @@ import { useLocation, useNavigate } from "@tanstack/react-router";
 import type { Session, SupabaseClient, User } from "@supabase/supabase-js";
 import { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
 import { getSupabase } from "./supabase";
+import { setTrackingUser } from "./track";
+import { checkStaff } from "./insights.functions";
 
 export type AuthStatus = "loading" | "unconfigured" | "signed-out" | "signed-in";
 
@@ -9,6 +11,8 @@ interface AuthContextValue {
   status: AuthStatus;
   user: User | null;
   session: Session | null;
+  /** Chemical Dynamics staff (STAFF_EMAILS on the server) — unlocks Insights. */
+  staff: boolean;
   /** Resolves to an error message, or null on success. */
   signIn: (email: string, password: string) => Promise<string | null>;
   signOut: () => Promise<void>;
@@ -36,6 +40,27 @@ async function consumeHandoff(client: SupabaseClient) {
 export function AuthProvider({ children }: { children: ReactNode }) {
   const [status, setStatus] = useState<AuthStatus>("loading");
   const [session, setSession] = useState<Session | null>(null);
+  const [staff, setStaff] = useState(false);
+
+  // keep usage tracking and the staff flag in step with the session
+  useEffect(() => {
+    setTrackingUser(session?.user.id ?? null, session?.user.email ?? null);
+    if (!session) {
+      setStaff(false);
+      return;
+    }
+    let cancelled = false;
+    checkStaff({ data: { accessToken: session.access_token } })
+      .then((r) => {
+        if (!cancelled) setStaff(r.staff);
+      })
+      .catch(() => {
+        if (!cancelled) setStaff(false);
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [session]);
 
   useEffect(() => {
     const client = getSupabase();
@@ -67,6 +92,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     () => ({
       status,
       session,
+      staff,
       user: session?.user ?? null,
       signIn: async (email, password) => {
         const client = getSupabase();
@@ -83,7 +109,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         await getSupabase()?.auth.signOut();
       },
     }),
-    [status, session],
+    [status, session, staff],
   );
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;

@@ -487,12 +487,22 @@ async function main() {
   const report: {
     kept: string[];
     review: string[];
+    held: string[];
     existing: string[];
     versions: string[];
     proofs: string[];
     other: string[];
     errors: string[];
-  } = { kept: [], review: [], existing: [], versions: [], proofs: [], other: [], errors: [] };
+  } = {
+    kept: [],
+    review: [],
+    held: [],
+    existing: [],
+    versions: [],
+    proofs: [],
+    other: [],
+    errors: [],
+  };
   const groups = new Map<string, Candidate[]>();
   /** existing catalog products that have no label image yet → best inbox file to show for them */
   const imageForExisting = new Map<
@@ -551,6 +561,10 @@ async function main() {
         if (!prev || score > prev.score)
           imageForExisting.set(hit, { rel, file, render: ex.render, name: ex.name, score });
       }
+      continue;
+    }
+    if ((ex.warnings ?? []).length && !row["id"] && !row["grade"]) {
+      report.held.push(`${rel} — ${(ex.warnings ?? []).join("; ")}`);
       continue;
     }
     const mtime = statSync(file).mtimeMs;
@@ -738,6 +752,10 @@ ${labelLines.join("\n")}
     `# Label import report\n\nGenerated ${new Date().toISOString()} from ${files.length} file(s) in labels-inbox/.\n\n` +
       section("Added to the catalog", report.kept) +
       section("Review — the parser was unsure about these", report.review) +
+      section(
+        "Held back — the label's printed grade disagrees with its analysis table (fix the tag, or add a products.csv row with id + grade to force it in)",
+        report.held,
+      ) +
       section("Label images attached to catalog products that had none", attached) +
       section("Skipped — already in the catalog (catalog version kept)", report.existing) +
       section("Skipped — older version of a file that was kept", report.versions) +

@@ -1,24 +1,16 @@
 # Label import report
 
-Generated 2026-09-18T17:14:01.991Z from 500 file(s) in labels-inbox/.
+Generated 2026-09-18T17:32:56.127Z from 500 file(s) in labels-inbox/.
 
-## Added to the catalog (173)
+## Added to the catalog (154)
 
 - Citra Guard without Copper TAG.docx → **tag-citra-guard-without-copper** · Miscellaneous Citra Guard without Copper · 7-0-0 4.6Fe 3.8Mn 3.8Zn · tag · ag · 12.2 lb/gal
-- Citra Max Tag.pdf → **tag-citra-max** · Miscellaneous Citra Max · 6.6-0-2.8 3.95Ca 0.37Mg 1.33Fe 1.11Mn 1.11Zn 0.22Cu · tag · ag · 11.15 lb/gal
 - Citra-Gard 2 Flat Generic C.pdf → **tag-citra-gard-2** · Miscellaneous Citra-Gard 2 · 7-0-0 2.9Mg 2.4Fe 2Mn 2Zn 0.4Cu · branded · ag · 11.75 lb/gal
 - Dyna FLo Zinc 9% Tag.docx → **dyna-flo-zinc-9** · Dyna-Flo Zinc 9% · 0-0-0 4S 9Zn · tag · ag · 10.55 lb/gal
 - Dyna Flo 0-0-10 8 Si Tag.docx → **dyna-flo-0-0-10-8-si** · Dyna-Flo 0-0-10 8 Si · 0-0-10 8Si · tag · ag · 10.3 lb/gal
 - Dyna Flo 0-0-24 Tag.docx → **dyna-flo-0-0-24** · Dyna-Flo 0-0-24 · 0-0-24 16.32S 6Fe · tag · ag · 11.81 lb/gal
-- Dyna Flo 0-0-29 (Potassium Acetate Solution).pdf → **dyna-flo-0-0-29-potassium-acetate-solution** · Dyna-Flo 0-0-29 (Potassium Acetate Solution) · 0-0-28.8 · tag · ag · 11 lb/gal
 - Dyna Flo 0-20-20 Tag.pdf → **dyna-flo-0-20-20** · Dyna-Flo 0-20-20 · 0-20-20 · tag · ag · 11.7 lb/gal
-- Dyna Flo 0-4-4 Tank B Fruiting Mix 2018 Tag.docx → **dyna-flo-0-4-4-tank-b-fruiting-mix** · Dyna-Flo 0-4-4 Tank B Fruiting Mix · 0.4-4.1-4.1 0.12Mg 0.18S 0.045Mn 0.006Cu 0.006B 0.0025Mo · tag · ag · 9.05 lb/gal
-- Dyna Flo 0-4-4 Tank B Starter Mix 2018 version Tag.pdf → **dyna-flo-0-4-4-tank-b-starter-mix** · Dyna-Flo 0-4-4 Tank B Starter Mix · 0.4-4.5-4.5 0.31Mg 0.41S 0.046Mn 0.006Cu 0.0025B 0.0025Mo · tag · ag · 9 lb/gal
 - Dyna Flo 0-9-18 Tag.pdf → **dyna-flo-0-9-18** · Dyna-Flo 0-9-18 · 0-9-18 6S · tag · ag · 11 lb/gal
-- Dyna Flo 0.2-1.6-5.5 with minors (Fruiting Tank B 2020 Mix)Tag.docx → **dyna-flo-0-2-1-6-5-5-with-minors-fruiting-tank-b-mix** · Dyna-Flo 0.2-1.6-5.5 with minors (Fruiting Tank B Mix) · 0.22-1.68-5.5 0.63Mg 0.85S 0.04Mn 0.02Zn 0.004Cu 0.007B 0.002Mo · tag · ag · 9.05 lb/gal
-- Dyna Flo 1-3-6 Fruiting Tag.docx → **dyna-flo-1-3-6-fruiting** · Dyna-Flo 1-3-6 Fruiting · 1.2-3.7-6.6 0.6Mg 0.8S 0.036Mn 0.02Zn 0.0045Cu 0.0035B 0.002Mo · tag · ag · 9.36 lb/gal
-- Dyna Flo 1-4-8 w Minors.pdf → **dyna-flo-1-4-8-w-minors** · Dyna-Flo 1-4-8 w Minors · 1.15-3.8-8 0.29Mg 1S 0.034Mn 0.012Zn 0.005Cu 0.004B 0.002Mo · tag · ag · 9.5 lb/gal
-- Dyna Flo 1-5-7 w Minors Tag.pdf → **dyna-flo-1-5-7-w-minors** · Dyna-Flo 1-5-7 w Minors · 1.6-5.4-7.8 0.07Mg 0.82S 0.06Mn 0.019Zn 0.005Cu 0.007B 0.002Mo · tag · ag · 9.5 lb/gal
 - Dyna Flo 10-10-10 Specimen Tag.pdf → **dyna-flo-10-10-10** · Dyna-Flo 10-10-10 · 10-10-10 · tag · ag · 10.35 lb/gal
 - Dyna Flo 10-34-0 with Zinc Tag.docx → **dyna-flo-10-34-0-with-zinc** · Dyna-Flo 10-34-0 with Zinc · 10-34-0 1Zn · tag · ag · 11.65 lb/gal
 - Dyna Flo 10-8-8 Tag.docx → **dyna-flo-10-8-8** · Dyna-Flo 10-8-8 · 10-8-8 0.05Fe 0.04Mn 0.02Zn 0.02B · tag · ag · 10.15 lb/gal
@@ -28,7 +20,6 @@ Generated 2026-09-18T17:14:01.991Z from 500 file(s) in labels-inbox/.
 - Dyna Flo 14-7-7 Tag.docx → **dyna-flo-14-7-7** · Dyna-Flo 14-7-7 · 14-7-7 · tag · ag · 10.05 lb/gal
 - Dyna Flo 15-0-0 7Ca Tag.docx → **dyna-flo-15-0-0-7ca** · Dyna-Flo 15-0-0 7Ca · 15-0-0 7Ca 0.2B · tag · ag · 10.95 lb/gal
 - Dyna Flo 15-0-0 8Cl Specimen Tag.pdf → **dyna-flo-15-0-0-8cl** · Dyna-Flo 15-0-0 8Cl · 15-0-0 · tag · ag · 9.55 lb/gal
-- Dyna Flo 15-0-0 with Minors Specimen Tag.pdf → **dyna-flo-15-0-0-with-minors** · Dyna-Flo 15-0-0 with Minors · 15-0.33-0.4 0.04Mg 0.086S 0.133Fe 0.1Mn 0.133Zn 0.017Cu 0.05B 0.002Mo · tag · ag · 9.3 lb/gal
 - Dyna Flo 16-4-8 specimen.pdf → **dyna-flo-16-4-8** · Dyna-Flo 16-4-8 · 16-4-8 · tag · ag · 10.15 lb/gal
 - Dyna Flo 2-0-26 ACE Specimen tag.pdf → **dyna-flo-2-0-26-ace** · Dyna-Flo 2-0-26 ACE · 2-0-26 · tag · ag · 10.5 lb/gal
 - Dyna Flo 20-0-0 Tag.pdf → **dyna-flo-20-0-0** · Dyna-Flo 20-0-0 · 20-0-0 · tag · ag · 9.3 lb/gal
@@ -50,7 +41,6 @@ Generated 2026-09-18T17:14:01.991Z from 500 file(s) in labels-inbox/.
 - Dyna Flo 7-4-14 w Fulvic Specimen Tag.pdf → **dyna-flo-7-4-14-w-fulvic** · Dyna-Flo 7-4-14 w Fulvic · 7-4-14 · tag · ag · 10.8 lb/gal
 - Dyna Flo 8-10-8 Tag.docx → **dyna-flo-8-10-8** · Dyna-Flo 8-10-8 · 8-10-8 · tag · ag · 10 lb/gal
 - Dyna Flo 9-3-6 with Minors Specimen Tag.pdf → **dyna-flo-9-3-6-with-minors** · Dyna-Flo 9-3-6 with Minors · 9-3-6 0.03Ca 0.02Mg 0.009Fe 0.018Mn 0.037Zn 0.25Cu 0.012B 0.001Mo · tag · ag · 9.6 lb/gal
-- Dyna Flo Ammonium  Sulfate Specimen TAG.pdf → **dyna-flo-ammonium-sulfate** · Dyna-Flo Ammonium Sulfate · 8-0-0 9S · tag · ag · 10 lb/gal
 - Dyna Flo Ammonium Thiosulfate Specimen TAG.pdf → **dyna-flo-ammonium-thiosulfate** · Dyna-Flo Ammonium Thiosulfate · 12-0-0 26S · tag · ag · 11 lb/gal
 - Dyna Flo Calcium Chloride Specimen Tag.pdf → **dyna-flo-calcium-chloride** · Dyna-Flo Calcium Chloride · 0-0-0 12.2Ca · tag · ag · 11.01 lb/gal
 - Dyna Flo Calcium Thiosulfate Specimen TAG.pdf → **dyna-flo-calcium-thiosulfate** · Dyna-Flo Calcium Thiosulfate · 0-0-0 6Ca 10S · tag · ag · 10.2 lb/gal
@@ -58,7 +48,6 @@ Generated 2026-09-18T17:14:01.991Z from 500 file(s) in labels-inbox/.
 - Dyna Flo Fe 6% (Iron Sulfate Solution) Specimen Tag.pdf → **dyna-flo-fe-6-iron-sulfate-solution** · Dyna-Flo Fe 6% (Iron Sulfate Solution) · 0-0-0 3.3S 6Fe · tag · ag · 9.65 lb/gal
 - Dyna Flo Fish 3-1-1 Tag.docx → **dyna-flo-fish-3-1-1** · Dyna-Flo Fish 3-1-1 · 3-1-1 · tag · ag · 8.5 lb/gal
 - Dyna Flo Fulvic Acid Liquid 30%.pdf → **dyna-flo-fulvic-acid-liquid-30** · Dyna-Flo Fulvic Acid Liquid 30% · 0-0-0 · tag · ag · 9.5 lb/gal
-- Dyna Flo Hot Pepper Mix (Barnes) Plus Tag.docx → **dyna-flo-hot-pepper-mix-barnes-plus** · Dyna-Flo Hot Pepper Mix (Barnes) Plus · 3-3.5-6 1.3Mg 1.8S 0.02Mn 0.008Zn 0.006Cu 0.02B 0.0019Mo · tag · ag · 9.9 lb/gal
 - Dyna Flo Humic Molasses Tag.docx → **dyna-flo-humic-molasses** · Dyna-Flo Humic Molasses · 0-0-3 · tag · ag · 9.2 lb/gal
 - Dyna Flo Iron Plus (CAPS +3) (06-14-2023).pdf → **dyna-flo-iron-plus-caps-3** · Dyna-Flo Iron Plus (CAPS +3) · 0-0-0 0.5Mg 6Fe 0.5Mn · branded · ag · 10.2 lb/gal
 - Dyna Flo Manganese 10% Specimen Tag.pdf → **dyna-flo-manganese-10** · Dyna-Flo Manganese 10% · 0-0-0 10Mn · tag · ag · 11 lb/gal
@@ -67,7 +56,6 @@ Generated 2026-09-18T17:14:01.991Z from 500 file(s) in labels-inbox/.
 - Dyna Flo Molasses Specimen Tag.pdf → **dyna-flo-molasses** · Dyna-Flo Molasses · 0-0-0 · tag · ag · 11.35 lb/gal
 - Dyna Flo Nut 2416060 Specimen Tag.pdf → **dyna-flo-nutritional-2416060** · Dyna-Flo Nutritional #2416060 · 0-0-0 3S 0.25Fe 3Mn 3Zn 0.25Cu 0.5B 0.001Mo · tag · ag · 9.9 lb/gal
 - Dyna Flo Nutritional 2115023 Tag.pdf → **dyna-flo-nutritional-2115023** · Dyna-Flo Nutritional #2115023 · 0-0-0 1.9S 0.4Fe 1.2Mn 1.8Zn 0.3Cu · tag · ag · 9.15 lb/gal
-- Dyna Flo Nutritional 2516489 Specimen.pdf → **dyna-flo-nutritional-2516489** · Dyna-Flo Nutritional #2516489 · 0-0-0 6Fe · tag · ag · 9.72 lb/gal
 - Dyna Flo Nutritional 2516495 (12-0-0 6Fe no Mg) Tag.docx → **dyna-flo-nutritional-12-0-0-6fe-no-mg-2516495** · Dyna-Flo Nutritional (12-0-0 6Fe no Mg) #2516495 · 12-0-0 6Fe 2Mn · tag · ag · 11.11 lb/gal
 - Dyna Flo Nutritional 2516496 Tag.docx → **dyna-flo-nutritional-2516496** · Dyna-Flo Nutritional #2516496 · 0-0-0 0.5Mg 3.5S 5Fe 0.25Mn 0.1Zn · tag · ag · 10.23 lb/gal
 - Dyna Flo SA 10% Tag.docx → **dyna-flo-sa-10** · Dyna-Flo SA 10% · 0-0-0 · tag · ag · 8.6 lb/gal
@@ -118,22 +106,17 @@ Generated 2026-09-18T17:14:01.991Z from 500 file(s) in labels-inbox/.
 - Dyna Green Nutritional #1914386 Tag.docx → **dyna-green-nutritional-1914386** · Dyna Green Nutritional #1914386 · 0-0-0 3.8S 1Fe 1Mn 4Zn · tag · ag · 9.85 lb/gal
 - Dyna Green Nutritional 2014759 Tag.docx → **dyna-green-nutritional-2014759** · Dyna Green Nutritional #2014759 · 0-0-0 2Mg 6S 4Fe 2Mn · tag · ag · 10.8 lb/gal
 - Dyna Green Palm Mix Specimen Tag.pdf → **dyna-green-palm-mix** · Dyna Green Palm Mix · 0-0-0 1.7Mg 4.3S 1.25Fe 1Mn · tag · ag · 9.7 lb/gal
-- Dyna Gro 2415759 - off spec citra guard XP Tag.docx → **dyna-gro-off-spec-citra-guard-xp** · Dyna-Gro off spec citra guard XP · 6.4-0-0 4.04Fe 3.35Mn 3.35Zn 0.65Cu · tag · ag · 11.8 lb/gal
 - Dyna Gro 745 Tag.docx → **dyna-gro-745** · Dyna-Gro 745 · 5-0-0 0.5Fe 7Mn 4Zn 0.015B 0.005Mo · tag · ag · 11.41 lb/gal
 - Dyna Gro Calcium 11% Specimen Tag.pdf → **dyna-gro-calcium-11** · Dyna-Gro Calcium 11% · 9-0-0 11Ca · tag · ag · 12.2 lb/gal
 - Dyna Gro Calcium with Boron Specimen Tag.pdf → **dyna-gro-calcium-with-boron** · Dyna-Gro Calcium with Boron · 8-0-0 10Ca 0.185B · tag · ag · 11.75 lb/gal
 - Dyna Gro Calcium with Humic 2026 Tag.docx → **dyna-gro-calcium-with-humic** · Dyna-Gro Calcium with Humic · 5-0-0 8Ca · tag · ag · 10.62 lb/gal
 - Dyna Gro Iron 10% Tag.pdf → **dyna-gro-iron-10** · Dyna-Gro Iron 10% · 7.5-0-0 10Fe · tag · ag · 12 lb/gal
 - Dyna Gro Iron 7% Tag.pdf → **dyna-gro-iron-7** · Dyna-Gro Iron 7% · 5-0-0 7Fe · tag · ag · 10.65 lb/gal
-- Dyna Gro Manganese 10% SPECIMEN.pdf → **dyna-gro-manganese-10** · Dyna-Gro Manganese 10% · 5-0-0 10Mn · tag · ag · 10.77 lb/gal
 - Dyna Gro Nitrate Mix Specimen Tag.pdf → **dyna-gro-nitrate-mix** · Dyna-Gro Nitrate Mix · 7-0-0 3.5Mg 1.5Fe 3.5Mn · tag · ag · 11.4 lb/gal
 - Dyna Gro Nutritional 1512429 Specimen TAG.pdf → **dyna-gro-nutritional-1512429** · Dyna-Gro Nutritional #1512429 · 6.9-0-0 4.5Fe 3.5Mn 3.5Zn 0.75Cu · tag · ag · 12.05 lb/gal
 - Dyna Gro Nutritional 1512661 TAG.docx → **dyna-gro-nutritional-1512661** · Dyna-Gro Nutritional #1512661 · 7-0-0 2.9Mg 2.4Fe 2Mn 2Zn 0.4Cu · tag · ag · 11.75 lb/gal
 - Dyna Gro Nutritional 1713036 Tag.docx → **dyna-gro-nutritional-1713036** · Dyna-Gro Nutritional #1713036 · 7-0-0 4.6Fe 3.8Mn 3.8Zn · tag · ag · 12.2 lb/gal
-- Dyna Gro Nutritional 1914199 Specimen Tag.pdf → **dyna-gro-nutritional-1914199** · Dyna-Gro Nutritional #1914199 · 7.5-0-0 6.9Fe 4.6Mn · tag · ag · 12.15 lb/gal
-- Dyna Gro Nutritional 2114992 Tag Lot X2606-0062.pdf → **dyna-gro-nutritional-2114992** · Dyna-Gro Nutritional #2114992 · 6.5-0-0 2.4Fe 8Mn 2Zn · tag · ag · 11.87 lb/gal
 - Dyna Gro Nutritional 2516181 Tag.docx → **dyna-gro-nutritional-2516181** · Dyna-Gro Nutritional #2516181 · 6-0-8 1Ca 0.5Fe 0.5Mn 0.1Zn · tag · ag · 10 lb/gal
-- Dyna Gro Nutritional 2516472 Specimen Tag.pdf → **dyna-gro-nutritional-2516472** · Dyna-Gro Nutritional #2516472 · 7-0-0 2Mg 0.5Fe 5Mn 4.5Zn 0.04B 0.04Mo · tag · ag · 12.1 lb/gal
 - Dyna Gro Nutritional 484 Tag.docx → **dyna-gro-nutritional-484** · Dyna-Gro Nutritional 484 · 7-0-0 1.4Mg 0.75Fe 6Mn 4.5Zn · tag · ag · 12.3 lb/gal
 - Dyna Pro Copper EDTA 6% Tag.docx → **tag-dyna-pro-copper-edta-6** · Miscellaneous Dyna Pro Copper EDTA 6% · 0-0-0 6Cu · tag · ag · 10.65 lb/gal
 - Dyna Pro Nut 2516158 Tag.docx → **tag-dyna-pro-nutritional-2516158** · Miscellaneous Dyna Pro Nutritional #2516158 · 0-0-0 2Fe 2Cu 0.005Mo · tag · ag · 10.3 lb/gal
@@ -167,38 +150,55 @@ Generated 2026-09-18T17:14:01.991Z from 500 file(s) in labels-inbox/.
 - Nitro Gold Nutritional #1110243 Tag.pdf → **tag-nitro-gold-nutritional-1110243** · Miscellaneous Nitro Gold Nutritional #1110243 · 1.8-0-0 0.5Mg 3S 0.5Fe 6Mn 3Zn · tag · ag · 12 lb/gal
 - Nitro Gold Nutritional #1411954.docx → **tag-nitro-gold-nutritional-1411954** · Miscellaneous Nitro Gold Nutritional #1411954 · 2.2-0-0 0.5Mg 2.6S 0.5Fe 4Mn 4Zn · tag · ag · 11.5 lb/gal
 - Nitro Gold Nutritional #1512368 Tag.pdf → **tag-nitro-gold-nutritional-1512368** · Miscellaneous Nitro Gold Nutritional #1512368 · 1.7-0-0 2S 3.5Mn 4Zn 0.03Mo · tag · ag · 11.1 lb/gal
-- Nitro Gold Nutritional #2616853 Specimen Tag.pdf → **tag-nitro-gold-nutritional-2616853** · Miscellaneous Nitro Gold Nutritional #2616853 · 1.2-0-0 3S 5Mn 3Zn 0.03Mo · tag · ag · 11.43 lb/gal
 - Nitro Gold Nutritional 93927 Specimen Tag.pdf → **tag-nitro-gold-nutritional-93927** · Miscellaneous Nitro Gold Nutritional #93927 · 0-0-0 1.6Mn 0.8Zn 0.8B · tag · ag · 9.15 lb/gal
 - NitroGold 45 FLAT Generic 2015.pdf → **tag-nitrogold-45** · Miscellaneous NitroGold 45 · 0-0-0 0.5Fe 4Mn 4Zn · branded · ag · 11.5 lb/gal
 - NitroGold 635 Flat Generic 2015 B.pdf → **tag-nitrogold-635** · Miscellaneous NitroGold 635 · 0-0-0 0.5Fe 6Mn 3Zn · branded · ag · 11.5 lb/gal
 - Omega Grow 4-1-1 Generic label 092525.pdf → **tag-omega-grow-4-1-1** · Miscellaneous Omega Grow 4-1-1 · 4-1-1 · branded · ag · 9.3 lb/gal
 - Plant Hero Pro (Dyna Flo 8-4-8) tag.docx → **tag-plant-hero-pro-dyna-flo-8-4-8** · Miscellaneous Plant Hero Pro (Dyna Flo 8-4-8) · 8-4-8 5S 0.2Fe 0.1Mn 0.05Zn 0.05Cu · tag · ag · 10.25 lb/gal
-- Soar Field Mix Tag.docx → **soar-field-mix** · SOAR Field Mix · 3.5-0-0 2Ca 0.5Mg 0.5Fe 3Mn 0.25Zn 1B 0.04Mo · tag · ag · 11 lb/gal
 - Soar HLB Maintenance Tag.docx → **soar-hlb-maintenance** · SOAR HLB Maintenance · 0-0-0 1.5Mg 4S 0.25Fe 1.5Mn 2Zn 0.01Cu 0.5B 0.02Mo 0.01Ni · tag · ag · 10.6 lb/gal
 - Soar HLB Plus Tag.docx → **soar-hlb-plus** · SOAR HLB Plus · 0-0-0 2Ca 1Mg 0.02Fe 2Mn 3Zn 0.01Cu 1B 0.02Mo · tag · ag · 11.38 lb/gal
 - pHylo Plus Flat Generic label 2015 B.pdf → **tag-phylo-plus** · Miscellaneous pHylo Plus · 0-0-0 · branded · ag · 9.8 lb/gal
 
-## Review — the parser was unsure about these (19)
+## Held back — the label's printed grade disagrees with its analysis table (fix the tag, or add a products.csv row with id + grade to force it in) (38)
 
-- tag-citra-max (Citra Max Tag.pdf) — grade printed as 6-0-2 but the analysis reads 6.6-0-2.8
-- dyna-flo-0-0-29-potassium-acetate-solution (Dyna Flo 0-0-29 (Potassium Acetate Solution).pdf) — grade printed as 0-0-29 but the analysis reads 0-0-28.8
-- dyna-flo-0-4-4-tank-b-fruiting-mix (Dyna Flo 0-4-4 Tank B Fruiting Mix 2018 Tag.docx) — grade printed as 0-4-4 but the analysis reads 0.4-4.1-4.1
-- dyna-flo-0-4-4-tank-b-starter-mix (Dyna Flo 0-4-4 Tank B Starter Mix 2018 version Tag.pdf) — grade printed as 0-4-4 but the analysis reads 0.4-4.5-4.5
-- dyna-flo-0-2-1-6-5-5-with-minors-fruiting-tank-b-mix (Dyna Flo 0.2-1.6-5.5 with minors (Fruiting Tank B 2020 Mix)Tag.docx) — grade printed as 0.2-1.6-5.5 but the analysis reads 0.22-1.68-5.5
-- dyna-flo-1-3-6-fruiting (Dyna Flo 1-3-6 Fruiting Tag.docx) — grade printed as 1-3-6 but the analysis reads 1.2-3.7-6.6
-- dyna-flo-1-4-8-w-minors (Dyna Flo 1-4-8 w Minors.pdf) — grade printed as 1-4-8 but the analysis reads 1.15-3.8-8
-- dyna-flo-1-5-7-w-minors (Dyna Flo 1-5-7 w Minors Tag.pdf) — grade printed as 1-5-7 but the analysis reads 1.6-5.4-7.8
-- dyna-flo-15-0-0-with-minors (Dyna Flo 15-0-0 with Minors Specimen Tag.pdf) — grade printed as 15-0-0 but the analysis reads 15-0.33-0.4
-- dyna-flo-ammonium-sulfate (Dyna Flo Ammonium  Sulfate Specimen TAG.pdf) — grade printed as 12-0-0 but the analysis reads 8-0-0
-- dyna-flo-hot-pepper-mix-barnes-plus (Dyna Flo Hot Pepper Mix (Barnes) Plus Tag.docx) — grade printed as 3-3-6 but the analysis reads 3-3.5-6
-- dyna-flo-nutritional-2516489 (Dyna Flo Nutritional 2516489 Specimen.pdf) — grade printed as 0-5-4 but the analysis reads 0-0-0
-- dyna-gro-off-spec-citra-guard-xp (Dyna Gro 2415759 - off spec citra guard XP Tag.docx) — grade printed as 6-0-0 but the analysis reads 6.4-0-0
-- dyna-gro-manganese-10 (Dyna Gro Manganese 10% SPECIMEN.pdf) — grade printed as 7-0-0 but the analysis reads 5-0-0
-- dyna-gro-nutritional-1914199 (Dyna Gro Nutritional 1914199 Specimen Tag.pdf) — grade printed as 7-0-0 but the analysis reads 7.5-0-0
-- dyna-gro-nutritional-2114992 (Dyna Gro Nutritional 2114992 Tag Lot X2606-0062.pdf) — grade printed as 6-0-0 but the analysis reads 6.5-0-0
-- dyna-gro-nutritional-2516472 (Dyna Gro Nutritional 2516472 Specimen Tag.pdf) — grade printed as 6-0-8 but the analysis reads 7-0-0
-- tag-nitro-gold-nutritional-2616853 (Nitro Gold Nutritional #2616853 Specimen Tag.pdf) — grade printed as 1.7-0-0 but the analysis reads 1.2-0-0
-- soar-field-mix (Soar Field Mix Tag.docx) — grade printed as 3-0-0 but the analysis reads 3.5-0-0
+- Citra Max Tag.docx — grade printed as 6-0-2 but the analysis reads 6.6-0-2.8
+- Citra Max Tag.pdf — grade printed as 6-0-2 but the analysis reads 6.6-0-2.8
+- Dyna Flo 0-0-29 (Potassium Acetate Solution).docx — grade printed as 0-0-29 but the analysis reads 0-0-28.8
+- Dyna Flo 0-0-29 (Potassium Acetate Solution).pdf — grade printed as 0-0-29 but the analysis reads 0-0-28.8
+- Dyna Flo 0-4-4 Tank B Fruiting Mix 2018 Tag.docx — grade printed as 0-4-4 but the analysis reads 0.4-4.1-4.1
+- Dyna Flo 0-4-4 Tank B Fruiting Mix.docx — grade printed as 0-4-4 but the analysis reads 0.4-4.1-4.1
+- Dyna Flo 0-4-4 Tank B Fruiting Mix.pdf — grade printed as 0-4-4 but the analysis reads 0.4-4.1-4.1
+- Dyna Flo 0-4-4 Tank B Starter Mix 2018 version Tag.docx — grade printed as 0-4-4 but the analysis reads 0.4-4.5-4.5
+- Dyna Flo 0-4-4 Tank B Starter Mix 2018 version Tag.pdf — grade printed as 0-4-4 but the analysis reads 0.4-4.5-4.5
+- Dyna Flo 0-4-4 Tank B Starter Mix Specimen Tag.pdf — grade printed as 0-4-4 but the analysis reads 0.4-4.5-4.5
+- Dyna Flo 0-4-4 Tank B Starter Mix Tag.docx — grade printed as 0-4-4 but the analysis reads 0.4-4.5-4.5
+- Dyna Flo 0.2-1.6-5.5 with minors (Fruiting Tank B 2020 Mix)Tag.docx — grade printed as 0.2-1.6-5.5 but the analysis reads 0.22-1.68-5.5
+- Dyna Flo 1-3-6 Fruiting Tag.docx — grade printed as 1-3-6 but the analysis reads 1.2-3.7-6.6
+- Dyna Flo 1-4-8 w Minors.docx — grade printed as 1-4-8 but the analysis reads 1.15-3.8-8
+- Dyna Flo 1-4-8 w Minors.pdf — grade printed as 1-4-8 but the analysis reads 1.15-3.8-8
+- Dyna Flo 1-5-7 w Minors Tag.docx — grade printed as 1-5-7 but the analysis reads 1.6-5.4-7.8
+- Dyna Flo 1-5-7 w Minors Tag.pdf — grade printed as 1-5-7 but the analysis reads 1.6-5.4-7.8
+- Dyna Flo 15-0-0 with Minors Specimen Tag.pdf — grade printed as 15-0-0 but the analysis reads 15-0.33-0.4
+- Dyna Flo 15-0-0 with Minors Tag.docx — grade printed as 15-0-0 but the analysis reads 15-0.33-0.4
+- Dyna Flo Ammonium  Sulfate Specimen TAG.pdf — grade printed as 12-0-0 but the analysis reads 8-0-0
+- Dyna Flo Ammonium  Sulfate TAG.docx — grade printed as 12-0-0 but the analysis reads 8-0-0
+- Dyna Flo Ammonium  Sulfate TAG.pdf — grade printed as 12-0-0 but the analysis reads 8-0-0
+- Dyna Flo Hot Pepper Mix (Barnes) Plus Tag.docx — grade printed as 3-3-6 but the analysis reads 3-3.5-6
+- Dyna Flo Nutritional 2516489 Specimen.pdf — grade printed as 0-5-4 but the analysis reads 0-0-0
+- Dyna Flo Nutritional 2516489.docx — grade printed as 0-5-4 but the analysis reads 0-0-0
+- Dyna Gro 2415759 - off spec citra guard XP Tag.docx — grade printed as 6-0-0 but the analysis reads 6.4-0-0
+- Dyna Gro Manganese 10% SPECIMEN.pdf — grade printed as 7-0-0 but the analysis reads 5-0-0
+- Dyna Gro Manganese 10% Tag.docx — grade printed as 7-0-0 but the analysis reads 5-0-0
+- Dyna Gro Nutritional 1914199 Specimen Tag.pdf — grade printed as 7-0-0 but the analysis reads 7.5-0-0
+- Dyna Gro Nutritional 1914199 Tag.docx — grade printed as 7-0-0 but the analysis reads 7.5-0-0
+- Dyna Gro Nutritional 2114992 Tag Lot X2606-0062.pdf — grade printed as 6-0-0 but the analysis reads 6.5-0-0
+- Dyna Gro Nutritional 2114992 Tag.docx — grade printed as 6-0-0 but the analysis reads 6.5-0-0
+- Dyna Gro Nutritional 2516472 Specimen Tag.pdf — grade printed as 6-0-8 but the analysis reads 7-0-0
+- Dyna Gro Nutritional 2516472 Tag.docx — grade printed as 6-0-8 but the analysis reads 7-0-0
+- Nitro Gold Nutritional #2616853 Specimen Tag.pdf — grade printed as 1.7-0-0 but the analysis reads 1.2-0-0
+- Nitro Gold Nutritional #2616853 Tag.docx — grade printed as 1.7-0-0 but the analysis reads 1.2-0-0
+- Omega Grow 5-1-1 Generic label.pdf — grade printed as 5-1-1 but the analysis reads 4-1-1
+- Soar Field Mix Tag.docx — grade printed as 3-0-0 but the analysis reads 3.5-0-0
 
 ## Label images attached to catalog products that had none (8)
 
@@ -406,24 +406,13 @@ Generated 2026-09-18T17:14:01.991Z from 500 file(s) in labels-inbox/.
 - pHylo FLAT Generic label 2015 B.pdf — already in the catalog as misc-phylo (kept the catalog version)
 - pHylo JUG Roll label 2023.pdf — already in the catalog as misc-phylo (kept the catalog version)
 
-## Skipped — older version of a file that was kept (119)
+## Skipped — older version of a file that was kept (99)
 
-- Omega Grow 5-1-1 Generic label.pdf — same analysis and wording as Omega Grow 4-1-1 Generic label 092525.pdf; treated as one product
-- Citra Max Tag.docx — older version of Citra Max Tag.pdf
-- Dyna Flo 0-0-29 (Potassium Acetate Solution).docx — older version of Dyna Flo 0-0-29 (Potassium Acetate Solution).pdf
 - Dyna Flo 0-20-20 Tag.docx — older version of Dyna Flo 0-20-20 Tag.pdf
-- Dyna Flo 0-4-4 Tank B Fruiting Mix.pdf — older version of Dyna Flo 0-4-4 Tank B Fruiting Mix 2018 Tag.docx
-- Dyna Flo 0-4-4 Tank B Fruiting Mix.docx — older version of Dyna Flo 0-4-4 Tank B Fruiting Mix 2018 Tag.docx
-- Dyna Flo 0-4-4 Tank B Starter Mix 2018 version Tag.docx — older version of Dyna Flo 0-4-4 Tank B Starter Mix 2018 version Tag.pdf (2018 vs 2018)
-- Dyna Flo 0-4-4 Tank B Starter Mix Specimen Tag.pdf — older version of Dyna Flo 0-4-4 Tank B Starter Mix 2018 version Tag.pdf
-- Dyna Flo 0-4-4 Tank B Starter Mix Tag.docx — older version of Dyna Flo 0-4-4 Tank B Starter Mix 2018 version Tag.pdf
 - Dyna Flo 0-9-18 Specimen Tag.pdf — older version of Dyna Flo 0-9-18 Tag.pdf
 - Dyna Flo 0-9-18 Tag.docx — older version of Dyna Flo 0-9-18 Tag.pdf
-- Dyna Flo 1-4-8 w Minors.docx — older version of Dyna Flo 1-4-8 w Minors.pdf
-- Dyna Flo 1-5-7 w Minors Tag.docx — older version of Dyna Flo 1-5-7 w Minors Tag.pdf
 - Dyna Flo 10-10-10 Tag.docx — older version of Dyna Flo 10-10-10 Specimen Tag.pdf
 - Dyna Flo 15-0-0 8Cl.docx — older version of Dyna Flo 15-0-0 8Cl Specimen Tag.pdf
-- Dyna Flo 15-0-0 with Minors Tag.docx — older version of Dyna Flo 15-0-0 with Minors Specimen Tag.pdf
 - Dyna Flo 16-4-8 Specimen Tag.pdf — older version of Dyna Flo 16-4-8 specimen.pdf
 - Dyna Flo 16-4-8 Tag.pdf — older version of Dyna Flo 16-4-8 specimen.pdf
 - Dyna Flo 16-4-8 Tag.docx — older version of Dyna Flo 16-4-8 specimen.pdf
@@ -440,8 +429,6 @@ Generated 2026-09-18T17:14:01.991Z from 500 file(s) in labels-inbox/.
 - Dyna Flo 7-14-7 with Minors Tag.docx — older version of Dyna Flo 7-14-7 with Minors Tag.pdf
 - Dyna Flo 7-4-14 w Fulvic Tag.docx — older version of Dyna Flo 7-4-14 w Fulvic Specimen Tag.pdf
 - Dyna Flo 9-3-6 with Minors Tag.docx — older version of Dyna Flo 9-3-6 with Minors Specimen Tag.pdf
-- Dyna Flo Ammonium  Sulfate TAG.pdf — older version of Dyna Flo Ammonium  Sulfate Specimen TAG.pdf
-- Dyna Flo Ammonium  Sulfate TAG.docx — older version of Dyna Flo Ammonium  Sulfate Specimen TAG.pdf
 - Dyna Flo Ammonium Thiosulfate TAG.docx — older version of Dyna Flo Ammonium Thiosulfate Specimen TAG.pdf
 - Dyna Flo Calcium Chloride Tag.docx — older version of Dyna Flo Calcium Chloride Specimen Tag.pdf
 - Dyna Flo Calcium Thiosulfate TAG.docx — older version of Dyna Flo Calcium Thiosulfate Specimen TAG.pdf
@@ -454,7 +441,6 @@ Generated 2026-09-18T17:14:01.991Z from 500 file(s) in labels-inbox/.
 - Dyna Flo Molasses Tag.docx — older version of Dyna Flo Molasses Specimen Tag.pdf
 - Dyna Flo Nut 2416060 Tag.docx — older version of Dyna Flo Nut 2416060 Specimen Tag.pdf
 - Dyna Flo Nutritional 2115023 Tag.docx — older version of Dyna Flo Nutritional 2115023 Tag.pdf
-- Dyna Flo Nutritional 2516489.docx — older version of Dyna Flo Nutritional 2516489 Specimen.pdf
 - Dyna Flo Seaweed Tag.docx — older version of Dyna Flo Seaweed Specimen Tag.pdf
 - Dyna Flo Zinc 3%.docx — older version of Dyna Flo Zinc 3% Specimen.pdf
 - Dyna Gold 0-0-6 w minors Tag.docx — older version of Dyna Gold 0-0-6 w minors specimen Tag.pdf
@@ -488,12 +474,8 @@ Generated 2026-09-18T17:14:01.991Z from 500 file(s) in labels-inbox/.
 - Dyna Gro Calcium with Humic Tag.docx — older version of Dyna Gro Calcium with Humic 2026 Tag.docx
 - Dyna Gro Iron 10% Tag.docx — older version of Dyna Gro Iron 10% Tag.pdf
 - Dyna Gro Iron 7% Tag.docx — older version of Dyna Gro Iron 7% Tag.pdf
-- Dyna Gro Manganese 10% Tag.docx — older version of Dyna Gro Manganese 10% SPECIMEN.pdf
 - Dyna Gro Nitrate Mix Tag.docx — older version of Dyna Gro Nitrate Mix Specimen Tag.pdf
 - Dyna Gro Nutritional 1512429 TAG.docx — older version of Dyna Gro Nutritional 1512429 Specimen TAG.pdf
-- Dyna Gro Nutritional 1914199 Tag.docx — older version of Dyna Gro Nutritional 1914199 Specimen Tag.pdf
-- Dyna Gro Nutritional 2114992 Tag.docx — older version of Dyna Gro Nutritional 2114992 Tag Lot X2606-0062.pdf
-- Dyna Gro Nutritional 2516472 Tag.docx — older version of Dyna Gro Nutritional 2516472 Specimen Tag.pdf
 - Dyna Zone 10-0-10 ACE Tag.docx — older version of Dyna Zone 10-0-10 ACE Specimen Tag.pdf
 - Dyna Zone 10-0-3  Tag.docx — older version of Dyna Zone 10-0-3 Specimen Tag.pdf
 - Dyna Zone 11-7-7 Tag.docx — older version of Dyna Zone 11-7-7 Specimen Tag.pdf
@@ -521,9 +503,7 @@ Generated 2026-09-18T17:14:01.991Z from 500 file(s) in labels-inbox/.
 - Micro Guard TAG.docx — older version of Micro Guard Specimen TAG.pdf
 - Nitro Gold Nutritional #1110243 Tag.docx — older version of Nitro Gold Nutritional #1110243 Tag.pdf
 - Nitro Gold Nutritional #1512368 Tag.docx — older version of Nitro Gold Nutritional #1512368 Tag.pdf
-- Nitro Gold Nutritional #2616853 Tag.docx — older version of Nitro Gold Nutritional #2616853 Specimen Tag.pdf
 - Nitro Gold Nutritional 93927 Tag.docx — older version of Nitro Gold Nutritional 93927 Specimen Tag.pdf
-- Omega Grow 5-1-1 Generic label.pdf — older version of Omega Grow 4-1-1 Generic label 092525.pdf
 - Omega Grow 4-1-1.pdf — older version of Omega Grow 4-1-1 Generic label 092525.pdf
 - pHylo Plus JUG Roll label 2015 C.pdf — older version of pHylo Plus Flat Generic label 2015 B.pdf (2015 vs 2015)
 - pHylo Plus CASE Roll label 2015 D.pdf — older version of pHylo Plus Flat Generic label 2015 B.pdf (2015 vs 2015)

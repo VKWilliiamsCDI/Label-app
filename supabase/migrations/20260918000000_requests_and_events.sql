@@ -57,6 +57,7 @@ create table if not exists public.events (
   id         bigint generated always as identity primary key,
   created_at timestamptz not null default now(),
   user_id    uuid references auth.users (id) on delete set null,
+  user_email text,
   event      text  not null,          -- search | scope | product_view | label_open | match | request
   props      jsonb not null default '{}'::jsonb
 );

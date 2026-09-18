@@ -3,186 +3,167 @@
 import type { Product } from "../products";
 import type { ProductLabelAsset } from "../productLabels";
 import label0 from "@/assets/product-labels/imported/tag-citra-guard-without-copper.jpg"; // tag-citra-guard-without-copper
-import label1 from "@/assets/product-labels/imported/tag-citra-max.jpg"; // tag-citra-max
-import label2 from "@/assets/product-labels/imported/tag-citra-gard-2.jpg"; // tag-citra-gard-2
-import label3 from "@/assets/product-labels/imported/dyna-flo-zinc-9.jpg"; // dyna-flo-zinc-9
-import label4 from "@/assets/product-labels/imported/dyna-flo-0-0-10-8-si.jpg"; // dyna-flo-0-0-10-8-si
-import label5 from "@/assets/product-labels/imported/dyna-flo-0-0-24.jpg"; // dyna-flo-0-0-24
-import label6 from "@/assets/product-labels/imported/dyna-flo-0-0-29-potassium-acetate-solution.jpg"; // dyna-flo-0-0-29-potassium-acetate-solution
-import label7 from "@/assets/product-labels/imported/dyna-flo-0-20-20.jpg"; // dyna-flo-0-20-20
-import label8 from "@/assets/product-labels/imported/dyna-flo-0-4-4-tank-b-fruiting-mix.jpg"; // dyna-flo-0-4-4-tank-b-fruiting-mix
-import label9 from "@/assets/product-labels/imported/dyna-flo-0-4-4-tank-b-starter-mix.jpg"; // dyna-flo-0-4-4-tank-b-starter-mix
-import label10 from "@/assets/product-labels/imported/dyna-flo-0-9-18.jpg"; // dyna-flo-0-9-18
-import label11 from "@/assets/product-labels/imported/dyna-flo-0-2-1-6-5-5-with-minors-fruiting-tank-b-mix.jpg"; // dyna-flo-0-2-1-6-5-5-with-minors-fruiting-tank-b-mix
-import label12 from "@/assets/product-labels/imported/dyna-flo-1-3-6-fruiting.jpg"; // dyna-flo-1-3-6-fruiting
-import label13 from "@/assets/product-labels/imported/dyna-flo-1-4-8-w-minors.jpg"; // dyna-flo-1-4-8-w-minors
-import label14 from "@/assets/product-labels/imported/dyna-flo-1-5-7-w-minors.jpg"; // dyna-flo-1-5-7-w-minors
-import label15 from "@/assets/product-labels/imported/dyna-flo-10-10-10.jpg"; // dyna-flo-10-10-10
-import label16 from "@/assets/product-labels/imported/dyna-flo-10-34-0-with-zinc.jpg"; // dyna-flo-10-34-0-with-zinc
-import label17 from "@/assets/product-labels/imported/dyna-flo-10-8-8.jpg"; // dyna-flo-10-8-8
-import label18 from "@/assets/product-labels/imported/dyna-flo-12-0-0-6fe-2mn-no-mg.jpg"; // dyna-flo-12-0-0-6fe-2mn-no-mg
-import label19 from "@/assets/product-labels/imported/dyna-flo-12-0-0-6mn-2fe-plus-citric.jpg"; // dyna-flo-12-0-0-6mn-2fe-plus-citric
-import label20 from "@/assets/product-labels/imported/dyna-flo-14-7-7-plus.jpg"; // dyna-flo-14-7-7-plus
-import label21 from "@/assets/product-labels/imported/dyna-flo-14-7-7.jpg"; // dyna-flo-14-7-7
-import label22 from "@/assets/product-labels/imported/dyna-flo-15-0-0-7ca.jpg"; // dyna-flo-15-0-0-7ca
-import label23 from "@/assets/product-labels/imported/dyna-flo-15-0-0-8cl.jpg"; // dyna-flo-15-0-0-8cl
-import label24 from "@/assets/product-labels/imported/dyna-flo-15-0-0-with-minors.jpg"; // dyna-flo-15-0-0-with-minors
-import label25 from "@/assets/product-labels/imported/dyna-flo-16-4-8.jpg"; // dyna-flo-16-4-8
-import label26 from "@/assets/product-labels/imported/dyna-flo-2-0-26-ace.jpg"; // dyna-flo-2-0-26-ace
-import label27 from "@/assets/product-labels/imported/dyna-flo-20-0-0.jpg"; // dyna-flo-20-0-0
-import label28 from "@/assets/product-labels/imported/dyna-flo-28-0-0-5s.jpg"; // dyna-flo-28-0-0-5s
-import label29 from "@/assets/product-labels/imported/dyna-flo-3-0-5-6.jpg"; // dyna-flo-3-0-5-6
-import label30 from "@/assets/product-labels/imported/dyna-flo-32-0-0.jpg"; // dyna-flo-32-0-0
-import label31 from "@/assets/product-labels/imported/dyna-flo-4-12-0.jpg"; // dyna-flo-4-12-0
-import label32 from "@/assets/product-labels/imported/dyna-flo-4-12-12.jpg"; // dyna-flo-4-12-12
-import label33 from "@/assets/product-labels/imported/dyna-flo-4-2-8-mars-a-mix.jpg"; // dyna-flo-4-2-8-mars-a-mix
-import label34 from "@/assets/product-labels/imported/dyna-flo-4-4-10-with-amino-acids.jpg"; // dyna-flo-4-4-10-with-amino-acids
-import label35 from "@/assets/product-labels/imported/dyna-flo-5-0-1-with-minors.jpg"; // dyna-flo-5-0-1-with-minors
-import label36 from "@/assets/product-labels/imported/dyna-flo-6-0-10-palm-mix.jpg"; // dyna-flo-6-0-10-palm-mix
-import label37 from "@/assets/product-labels/imported/dyna-flo-6-0-12-21s.jpg"; // dyna-flo-6-0-12-21s
-import label38 from "@/assets/product-labels/imported/dyna-flo-6-0-4.jpg"; // dyna-flo-6-0-4
-import label39 from "@/assets/product-labels/imported/dyna-flo-6-20-0.jpg"; // dyna-flo-6-20-0
-import label40 from "@/assets/product-labels/imported/dyna-flo-7-0-1-8-ca.jpg"; // dyna-flo-7-0-1-8-ca
-import label41 from "@/assets/product-labels/imported/dyna-flo-7-12-1.jpg"; // dyna-flo-7-12-1
-import label42 from "@/assets/product-labels/imported/dyna-flo-7-14-7-with-minors.jpg"; // dyna-flo-7-14-7-with-minors
-import label43 from "@/assets/product-labels/imported/dyna-flo-7-4-14-w-fulvic.jpg"; // dyna-flo-7-4-14-w-fulvic
-import label44 from "@/assets/product-labels/imported/dyna-flo-8-10-8.jpg"; // dyna-flo-8-10-8
-import label45 from "@/assets/product-labels/imported/dyna-flo-9-3-6-with-minors.jpg"; // dyna-flo-9-3-6-with-minors
-import label46 from "@/assets/product-labels/imported/dyna-flo-ammonium-sulfate.jpg"; // dyna-flo-ammonium-sulfate
-import label47 from "@/assets/product-labels/imported/dyna-flo-ammonium-thiosulfate.jpg"; // dyna-flo-ammonium-thiosulfate
-import label48 from "@/assets/product-labels/imported/dyna-flo-calcium-chloride.jpg"; // dyna-flo-calcium-chloride
-import label49 from "@/assets/product-labels/imported/dyna-flo-calcium-thiosulfate.jpg"; // dyna-flo-calcium-thiosulfate
-import label50 from "@/assets/product-labels/imported/dyna-flo-fe-10-iron-sulfate-solution.jpg"; // dyna-flo-fe-10-iron-sulfate-solution
-import label51 from "@/assets/product-labels/imported/dyna-flo-fe-6-iron-sulfate-solution.jpg"; // dyna-flo-fe-6-iron-sulfate-solution
-import label52 from "@/assets/product-labels/imported/dyna-flo-fish-3-1-1.jpg"; // dyna-flo-fish-3-1-1
-import label53 from "@/assets/product-labels/imported/dyna-flo-fulvic-acid-liquid-30.jpg"; // dyna-flo-fulvic-acid-liquid-30
-import label54 from "@/assets/product-labels/imported/dyna-flo-hot-pepper-mix-barnes-plus.jpg"; // dyna-flo-hot-pepper-mix-barnes-plus
-import label55 from "@/assets/product-labels/imported/dyna-flo-humic-molasses.jpg"; // dyna-flo-humic-molasses
-import label56 from "@/assets/product-labels/imported/dyna-flo-iron-plus-caps-3.jpg"; // dyna-flo-iron-plus-caps-3
-import label57 from "@/assets/product-labels/imported/dyna-flo-manganese-10.jpg"; // dyna-flo-manganese-10
-import label58 from "@/assets/product-labels/imported/dyna-flo-manganese-6.jpg"; // dyna-flo-manganese-6
-import label59 from "@/assets/product-labels/imported/dyna-flo-mg.jpg"; // dyna-flo-mg
-import label60 from "@/assets/product-labels/imported/dyna-flo-molasses.jpg"; // dyna-flo-molasses
-import label61 from "@/assets/product-labels/imported/dyna-flo-nutritional-2416060.jpg"; // dyna-flo-nutritional-2416060
-import label62 from "@/assets/product-labels/imported/dyna-flo-nutritional-2115023.jpg"; // dyna-flo-nutritional-2115023
-import label63 from "@/assets/product-labels/imported/dyna-flo-nutritional-2516489.jpg"; // dyna-flo-nutritional-2516489
-import label64 from "@/assets/product-labels/imported/dyna-flo-nutritional-12-0-0-6fe-no-mg-2516495.jpg"; // dyna-flo-nutritional-12-0-0-6fe-no-mg-2516495
-import label65 from "@/assets/product-labels/imported/dyna-flo-nutritional-2516496.jpg"; // dyna-flo-nutritional-2516496
-import label66 from "@/assets/product-labels/imported/dyna-flo-sa-10.jpg"; // dyna-flo-sa-10
-import label67 from "@/assets/product-labels/imported/dyna-flo-seaweed.jpg"; // dyna-flo-seaweed
-import label68 from "@/assets/product-labels/imported/dyna-flo-sulfur-15-with-minors.jpg"; // dyna-flo-sulfur-15-with-minors
-import label69 from "@/assets/product-labels/imported/dyna-flo-zinc-3.jpg"; // dyna-flo-zinc-3
-import label70 from "@/assets/product-labels/imported/dyna-flo-zinc-chloride-solution.jpg"; // dyna-flo-zinc-chloride-solution
-import label71 from "@/assets/product-labels/imported/dyna-flo-0-5-4.jpg"; // dyna-flo-0-5-4
-import label72 from "@/assets/product-labels/imported/dyna-gold-0-0-6-w-minors.jpg"; // dyna-gold-0-0-6-w-minors
-import label73 from "@/assets/product-labels/imported/dyna-gold-0-0-7-with-minors.jpg"; // dyna-gold-0-0-7-with-minors
-import label74 from "@/assets/product-labels/imported/dyna-gold-6-0-6-w-minors.jpg"; // dyna-gold-6-0-6-w-minors
-import label75 from "@/assets/product-labels/imported/dyna-gold-cal-mag.jpg"; // dyna-gold-cal-mag
-import label76 from "@/assets/product-labels/imported/dyna-gold-cal-n-b-with-zn-for-taiwan.jpg"; // dyna-gold-cal-n-b-with-zn-for-taiwan
-import label77 from "@/assets/product-labels/imported/dyna-gold-cane-mix.jpg"; // dyna-gold-cane-mix
-import label78 from "@/assets/product-labels/imported/dyna-gold-chelated-micro-mix.jpg"; // dyna-gold-chelated-micro-mix
-import label79 from "@/assets/product-labels/imported/dyna-gold-huma-sil.jpg"; // dyna-gold-huma-sil
-import label80 from "@/assets/product-labels/imported/dyna-gold-iron-humate.jpg"; // dyna-gold-iron-humate
-import label81 from "@/assets/product-labels/imported/dyna-gold-magnesium-with-amino-acids.jpg"; // dyna-gold-magnesium-with-amino-acids
-import label82 from "@/assets/product-labels/imported/dyna-gold-mars-b-mix.jpg"; // dyna-gold-mars-b-mix
-import label83 from "@/assets/product-labels/imported/dyna-gold-moly-5.jpg"; // dyna-gold-moly-5
-import label84 from "@/assets/product-labels/imported/dyna-gold-nickel-plus.jpg"; // dyna-gold-nickel-plus
-import label85 from "@/assets/product-labels/imported/dyna-gold-nutritional-southern-gardens-b-mix-1412146.jpg"; // dyna-gold-nutritional-southern-gardens-b-mix-1412146
-import label86 from "@/assets/product-labels/imported/dyna-gold-nutritional-1712973.jpg"; // dyna-gold-nutritional-1712973
-import label87 from "@/assets/product-labels/imported/dyna-gold-nutritional-fern-mix-1914166.jpg"; // dyna-gold-nutritional-fern-mix-1914166
-import label88 from "@/assets/product-labels/imported/dyna-gold-nutritional-1914193.jpg"; // dyna-gold-nutritional-1914193
-import label89 from "@/assets/product-labels/imported/dyna-gold-nutritional-1914202.jpg"; // dyna-gold-nutritional-1914202
-import label90 from "@/assets/product-labels/imported/dyna-gold-nutritional-recover-it-1914289.jpg"; // dyna-gold-nutritional-recover-it-1914289
-import label91 from "@/assets/product-labels/imported/dyna-gold-nutritional-amino-20-20-1914293.jpg"; // dyna-gold-nutritional-amino-20-20-1914293
-import label92 from "@/assets/product-labels/imported/dyna-gold-nutritional-2014533.jpg"; // dyna-gold-nutritional-2014533
-import label93 from "@/assets/product-labels/imported/dyna-gold-nutritional-2114894.jpg"; // dyna-gold-nutritional-2114894
-import label94 from "@/assets/product-labels/imported/dyna-gold-nutritional-2315614.jpg"; // dyna-gold-nutritional-2315614
-import label95 from "@/assets/product-labels/imported/dyna-gold-nutritional-2415857.jpg"; // dyna-gold-nutritional-2415857
-import label96 from "@/assets/product-labels/imported/dyna-gold-nutritional-2516487.jpg"; // dyna-gold-nutritional-2516487
-import label97 from "@/assets/product-labels/imported/dyna-gold-nutritional-058290.jpg"; // dyna-gold-nutritional-058290
-import label98 from "@/assets/product-labels/imported/dyna-gold-nutritional-068581.jpg"; // dyna-gold-nutritional-068581
-import label99 from "@/assets/product-labels/imported/dyna-gold-nutritional-068640.jpg"; // dyna-gold-nutritional-068640
-import label100 from "@/assets/product-labels/imported/dyna-gold-nutritional-1311515.jpg"; // dyna-gold-nutritional-1311515
-import label101 from "@/assets/product-labels/imported/dyna-gold-nutritional-1311523.jpg"; // dyna-gold-nutritional-1311523
-import label102 from "@/assets/product-labels/imported/dyna-gold-nutritional-1813297.jpg"; // dyna-gold-nutritional-1813297
-import label103 from "@/assets/product-labels/imported/dyna-gold-nutritional-2014519.jpg"; // dyna-gold-nutritional-2014519
-import label104 from "@/assets/product-labels/imported/dyna-gold-nutritional-mzb-95307.jpg"; // dyna-gold-nutritional-mzb-95307
-import label105 from "@/assets/product-labels/imported/dyna-gold-packers-mix.jpg"; // dyna-gold-packers-mix
-import label106 from "@/assets/product-labels/imported/dyna-green-corn-mix.jpg"; // dyna-green-corn-mix
-import label107 from "@/assets/product-labels/imported/dyna-green-hi-manganese-iron-combo-dyna-green-nutritional-068681.jpg"; // dyna-green-hi-manganese-iron-combo-dyna-green-nutritional-068681
-import label108 from "@/assets/product-labels/imported/dyna-green-iron-plus.jpg"; // dyna-green-iron-plus
-import label109 from "@/assets/product-labels/imported/dyna-green-nutritional-068681.jpg"; // dyna-green-nutritional-068681
-import label110 from "@/assets/product-labels/imported/dyna-green-nutritional-1813346.jpg"; // dyna-green-nutritional-1813346
-import label111 from "@/assets/product-labels/imported/dyna-green-nutritional-1914386.jpg"; // dyna-green-nutritional-1914386
-import label112 from "@/assets/product-labels/imported/dyna-green-nutritional-2014759.jpg"; // dyna-green-nutritional-2014759
-import label113 from "@/assets/product-labels/imported/dyna-green-palm-mix.jpg"; // dyna-green-palm-mix
-import label114 from "@/assets/product-labels/imported/dyna-gro-off-spec-citra-guard-xp.jpg"; // dyna-gro-off-spec-citra-guard-xp
-import label115 from "@/assets/product-labels/imported/dyna-gro-745.jpg"; // dyna-gro-745
-import label116 from "@/assets/product-labels/imported/dyna-gro-calcium-11.jpg"; // dyna-gro-calcium-11
-import label117 from "@/assets/product-labels/imported/dyna-gro-calcium-with-boron.jpg"; // dyna-gro-calcium-with-boron
-import label118 from "@/assets/product-labels/imported/dyna-gro-calcium-with-humic.jpg"; // dyna-gro-calcium-with-humic
-import label119 from "@/assets/product-labels/imported/dyna-gro-iron-10.jpg"; // dyna-gro-iron-10
-import label120 from "@/assets/product-labels/imported/dyna-gro-iron-7.jpg"; // dyna-gro-iron-7
-import label121 from "@/assets/product-labels/imported/dyna-gro-manganese-10.jpg"; // dyna-gro-manganese-10
-import label122 from "@/assets/product-labels/imported/dyna-gro-nitrate-mix.jpg"; // dyna-gro-nitrate-mix
-import label123 from "@/assets/product-labels/imported/dyna-gro-nutritional-1512429.jpg"; // dyna-gro-nutritional-1512429
-import label124 from "@/assets/product-labels/imported/dyna-gro-nutritional-1512661.jpg"; // dyna-gro-nutritional-1512661
-import label125 from "@/assets/product-labels/imported/dyna-gro-nutritional-1713036.jpg"; // dyna-gro-nutritional-1713036
-import label126 from "@/assets/product-labels/imported/dyna-gro-nutritional-1914199.jpg"; // dyna-gro-nutritional-1914199
-import label127 from "@/assets/product-labels/imported/dyna-gro-nutritional-2114992.jpg"; // dyna-gro-nutritional-2114992
-import label128 from "@/assets/product-labels/imported/dyna-gro-nutritional-2516181.jpg"; // dyna-gro-nutritional-2516181
-import label129 from "@/assets/product-labels/imported/dyna-gro-nutritional-2516472.jpg"; // dyna-gro-nutritional-2516472
-import label130 from "@/assets/product-labels/imported/dyna-gro-nutritional-484.jpg"; // dyna-gro-nutritional-484
-import label131 from "@/assets/product-labels/imported/tag-dyna-pro-copper-edta-6.jpg"; // tag-dyna-pro-copper-edta-6
-import label132 from "@/assets/product-labels/imported/tag-dyna-pro-nutritional-2516158.jpg"; // tag-dyna-pro-nutritional-2516158
-import label133 from "@/assets/product-labels/imported/dynazone-10-0-10-ace.jpg"; // dynazone-10-0-10-ace
-import label134 from "@/assets/product-labels/imported/dynazone-10-0-3.jpg"; // dynazone-10-0-3
-import label135 from "@/assets/product-labels/imported/dynazone-11-7-7.jpg"; // dynazone-11-7-7
-import label136 from "@/assets/product-labels/imported/dynazone-11-8-8.jpg"; // dynazone-11-8-8
-import label137 from "@/assets/product-labels/imported/dynazone-12-0-12.jpg"; // dynazone-12-0-12
-import label138 from "@/assets/product-labels/imported/dynazone-14-4-10-tree-and-shrub.jpg"; // dynazone-14-4-10-tree-and-shrub
-import label139 from "@/assets/product-labels/imported/dynazone-14-7-7.jpg"; // dynazone-14-7-7
-import label140 from "@/assets/product-labels/imported/dynazone-15-0-7.jpg"; // dynazone-15-0-7
-import label141 from "@/assets/product-labels/imported/dynazone-18-0-6-w-minors.jpg"; // dynazone-18-0-6-w-minors
-import label142 from "@/assets/product-labels/imported/dynazone-18-5-9.jpg"; // dynazone-18-5-9
-import label143 from "@/assets/product-labels/imported/dynazone-20-0-0-with-minors.jpg"; // dynazone-20-0-0-with-minors
-import label144 from "@/assets/product-labels/imported/dynazone-5-0-0.jpg"; // dynazone-5-0-0
-import label145 from "@/assets/product-labels/imported/dynazone-5-0-20-ace.jpg"; // dynazone-5-0-20-ace
-import label146 from "@/assets/product-labels/imported/dynazone-5-0-20.jpg"; // dynazone-5-0-20
-import label147 from "@/assets/product-labels/imported/dynazone-5-5-20.jpg"; // dynazone-5-5-20
-import label148 from "@/assets/product-labels/imported/dynazone-6-0-18.jpg"; // dynazone-6-0-18
-import label149 from "@/assets/product-labels/imported/dynazone-6-12-12.jpg"; // dynazone-6-12-12
-import label150 from "@/assets/product-labels/imported/dynazone-8-0-16.jpg"; // dynazone-8-0-16
-import label151 from "@/assets/product-labels/imported/dynazone-9-3-6-with-minors.jpg"; // dynazone-9-3-6-with-minors
-import label152 from "@/assets/product-labels/imported/tag-dyna-pro-lsm-0-0-2.jpg"; // tag-dyna-pro-lsm-0-0-2
-import label153 from "@/assets/product-labels/imported/tag-dyna-pro-pca.jpg"; // tag-dyna-pro-pca
-import label154 from "@/assets/product-labels/imported/dyna-flo-iron-plus.jpg"; // dyna-flo-iron-plus
-import label155 from "@/assets/product-labels/imported/tag-dyna-pro-mn-edta6.jpg"; // tag-dyna-pro-mn-edta6
-import label156 from "@/assets/product-labels/imported/tag-fern-mix.jpg"; // tag-fern-mix
-import label157 from "@/assets/product-labels/imported/tag-gv-12-0-0-6-plus.jpg"; // tag-gv-12-0-0-6-plus
-import label158 from "@/assets/product-labels/imported/tag-jungle-juice-5-15-1.jpg"; // tag-jungle-juice-5-15-1
-import label159 from "@/assets/product-labels/imported/tag-micro-guard.jpg"; // tag-micro-guard
-import label160 from "@/assets/product-labels/imported/tag-nitro-gold-nutritional-1110243.jpg"; // tag-nitro-gold-nutritional-1110243
-import label161 from "@/assets/product-labels/imported/tag-nitro-gold-nutritional-1411954.jpg"; // tag-nitro-gold-nutritional-1411954
-import label162 from "@/assets/product-labels/imported/tag-nitro-gold-nutritional-1512368.jpg"; // tag-nitro-gold-nutritional-1512368
-import label163 from "@/assets/product-labels/imported/tag-nitro-gold-nutritional-2616853.jpg"; // tag-nitro-gold-nutritional-2616853
-import label164 from "@/assets/product-labels/imported/tag-nitro-gold-nutritional-93927.jpg"; // tag-nitro-gold-nutritional-93927
-import label165 from "@/assets/product-labels/imported/tag-nitrogold-45.jpg"; // tag-nitrogold-45
-import label166 from "@/assets/product-labels/imported/tag-nitrogold-635.jpg"; // tag-nitrogold-635
-import label167 from "@/assets/product-labels/imported/tag-omega-grow-4-1-1.jpg"; // tag-omega-grow-4-1-1
-import label168 from "@/assets/product-labels/imported/tag-plant-hero-pro-dyna-flo-8-4-8.jpg"; // tag-plant-hero-pro-dyna-flo-8-4-8
-import label169 from "@/assets/product-labels/imported/soar-field-mix.jpg"; // soar-field-mix
-import label170 from "@/assets/product-labels/imported/soar-hlb-maintenance.jpg"; // soar-hlb-maintenance
-import label171 from "@/assets/product-labels/imported/soar-hlb-plus.jpg"; // soar-hlb-plus
-import label172 from "@/assets/product-labels/imported/tag-phylo-plus.jpg"; // tag-phylo-plus
-import label173 from "@/assets/product-labels/imported/misc-citra-guard.jpg"; // misc-citra-guard
-import label174 from "@/assets/product-labels/imported/df-0-0-15.jpg"; // df-0-0-15
-import label175 from "@/assets/product-labels/imported/df-0-0-37.jpg"; // df-0-0-37
-import label176 from "@/assets/product-labels/imported/misc-zinc-edta.jpg"; // misc-zinc-edta
-import label177 from "@/assets/product-labels/imported/misc-dyna-boron.jpg"; // misc-dyna-boron
-import label178 from "@/assets/product-labels/imported/misc-dyna-phos.jpg"; // misc-dyna-phos
-import label179 from "@/assets/product-labels/imported/df-3-0-6.jpg"; // df-3-0-6
-import label180 from "@/assets/product-labels/imported/misc-phylo.jpg"; // misc-phylo
+import label1 from "@/assets/product-labels/imported/tag-citra-gard-2.jpg"; // tag-citra-gard-2
+import label2 from "@/assets/product-labels/imported/dyna-flo-zinc-9.jpg"; // dyna-flo-zinc-9
+import label3 from "@/assets/product-labels/imported/dyna-flo-0-0-10-8-si.jpg"; // dyna-flo-0-0-10-8-si
+import label4 from "@/assets/product-labels/imported/dyna-flo-0-0-24.jpg"; // dyna-flo-0-0-24
+import label5 from "@/assets/product-labels/imported/dyna-flo-0-20-20.jpg"; // dyna-flo-0-20-20
+import label6 from "@/assets/product-labels/imported/dyna-flo-0-9-18.jpg"; // dyna-flo-0-9-18
+import label7 from "@/assets/product-labels/imported/dyna-flo-10-10-10.jpg"; // dyna-flo-10-10-10
+import label8 from "@/assets/product-labels/imported/dyna-flo-10-34-0-with-zinc.jpg"; // dyna-flo-10-34-0-with-zinc
+import label9 from "@/assets/product-labels/imported/dyna-flo-10-8-8.jpg"; // dyna-flo-10-8-8
+import label10 from "@/assets/product-labels/imported/dyna-flo-12-0-0-6fe-2mn-no-mg.jpg"; // dyna-flo-12-0-0-6fe-2mn-no-mg
+import label11 from "@/assets/product-labels/imported/dyna-flo-12-0-0-6mn-2fe-plus-citric.jpg"; // dyna-flo-12-0-0-6mn-2fe-plus-citric
+import label12 from "@/assets/product-labels/imported/dyna-flo-14-7-7-plus.jpg"; // dyna-flo-14-7-7-plus
+import label13 from "@/assets/product-labels/imported/dyna-flo-14-7-7.jpg"; // dyna-flo-14-7-7
+import label14 from "@/assets/product-labels/imported/dyna-flo-15-0-0-7ca.jpg"; // dyna-flo-15-0-0-7ca
+import label15 from "@/assets/product-labels/imported/dyna-flo-15-0-0-8cl.jpg"; // dyna-flo-15-0-0-8cl
+import label16 from "@/assets/product-labels/imported/dyna-flo-16-4-8.jpg"; // dyna-flo-16-4-8
+import label17 from "@/assets/product-labels/imported/dyna-flo-2-0-26-ace.jpg"; // dyna-flo-2-0-26-ace
+import label18 from "@/assets/product-labels/imported/dyna-flo-20-0-0.jpg"; // dyna-flo-20-0-0
+import label19 from "@/assets/product-labels/imported/dyna-flo-28-0-0-5s.jpg"; // dyna-flo-28-0-0-5s
+import label20 from "@/assets/product-labels/imported/dyna-flo-3-0-5-6.jpg"; // dyna-flo-3-0-5-6
+import label21 from "@/assets/product-labels/imported/dyna-flo-32-0-0.jpg"; // dyna-flo-32-0-0
+import label22 from "@/assets/product-labels/imported/dyna-flo-4-12-0.jpg"; // dyna-flo-4-12-0
+import label23 from "@/assets/product-labels/imported/dyna-flo-4-12-12.jpg"; // dyna-flo-4-12-12
+import label24 from "@/assets/product-labels/imported/dyna-flo-4-2-8-mars-a-mix.jpg"; // dyna-flo-4-2-8-mars-a-mix
+import label25 from "@/assets/product-labels/imported/dyna-flo-4-4-10-with-amino-acids.jpg"; // dyna-flo-4-4-10-with-amino-acids
+import label26 from "@/assets/product-labels/imported/dyna-flo-5-0-1-with-minors.jpg"; // dyna-flo-5-0-1-with-minors
+import label27 from "@/assets/product-labels/imported/dyna-flo-6-0-10-palm-mix.jpg"; // dyna-flo-6-0-10-palm-mix
+import label28 from "@/assets/product-labels/imported/dyna-flo-6-0-12-21s.jpg"; // dyna-flo-6-0-12-21s
+import label29 from "@/assets/product-labels/imported/dyna-flo-6-0-4.jpg"; // dyna-flo-6-0-4
+import label30 from "@/assets/product-labels/imported/dyna-flo-6-20-0.jpg"; // dyna-flo-6-20-0
+import label31 from "@/assets/product-labels/imported/dyna-flo-7-0-1-8-ca.jpg"; // dyna-flo-7-0-1-8-ca
+import label32 from "@/assets/product-labels/imported/dyna-flo-7-12-1.jpg"; // dyna-flo-7-12-1
+import label33 from "@/assets/product-labels/imported/dyna-flo-7-14-7-with-minors.jpg"; // dyna-flo-7-14-7-with-minors
+import label34 from "@/assets/product-labels/imported/dyna-flo-7-4-14-w-fulvic.jpg"; // dyna-flo-7-4-14-w-fulvic
+import label35 from "@/assets/product-labels/imported/dyna-flo-8-10-8.jpg"; // dyna-flo-8-10-8
+import label36 from "@/assets/product-labels/imported/dyna-flo-9-3-6-with-minors.jpg"; // dyna-flo-9-3-6-with-minors
+import label37 from "@/assets/product-labels/imported/dyna-flo-ammonium-thiosulfate.jpg"; // dyna-flo-ammonium-thiosulfate
+import label38 from "@/assets/product-labels/imported/dyna-flo-calcium-chloride.jpg"; // dyna-flo-calcium-chloride
+import label39 from "@/assets/product-labels/imported/dyna-flo-calcium-thiosulfate.jpg"; // dyna-flo-calcium-thiosulfate
+import label40 from "@/assets/product-labels/imported/dyna-flo-fe-10-iron-sulfate-solution.jpg"; // dyna-flo-fe-10-iron-sulfate-solution
+import label41 from "@/assets/product-labels/imported/dyna-flo-fe-6-iron-sulfate-solution.jpg"; // dyna-flo-fe-6-iron-sulfate-solution
+import label42 from "@/assets/product-labels/imported/dyna-flo-fish-3-1-1.jpg"; // dyna-flo-fish-3-1-1
+import label43 from "@/assets/product-labels/imported/dyna-flo-fulvic-acid-liquid-30.jpg"; // dyna-flo-fulvic-acid-liquid-30
+import label44 from "@/assets/product-labels/imported/dyna-flo-humic-molasses.jpg"; // dyna-flo-humic-molasses
+import label45 from "@/assets/product-labels/imported/dyna-flo-iron-plus-caps-3.jpg"; // dyna-flo-iron-plus-caps-3
+import label46 from "@/assets/product-labels/imported/dyna-flo-manganese-10.jpg"; // dyna-flo-manganese-10
+import label47 from "@/assets/product-labels/imported/dyna-flo-manganese-6.jpg"; // dyna-flo-manganese-6
+import label48 from "@/assets/product-labels/imported/dyna-flo-mg.jpg"; // dyna-flo-mg
+import label49 from "@/assets/product-labels/imported/dyna-flo-molasses.jpg"; // dyna-flo-molasses
+import label50 from "@/assets/product-labels/imported/dyna-flo-nutritional-2416060.jpg"; // dyna-flo-nutritional-2416060
+import label51 from "@/assets/product-labels/imported/dyna-flo-nutritional-2115023.jpg"; // dyna-flo-nutritional-2115023
+import label52 from "@/assets/product-labels/imported/dyna-flo-nutritional-12-0-0-6fe-no-mg-2516495.jpg"; // dyna-flo-nutritional-12-0-0-6fe-no-mg-2516495
+import label53 from "@/assets/product-labels/imported/dyna-flo-nutritional-2516496.jpg"; // dyna-flo-nutritional-2516496
+import label54 from "@/assets/product-labels/imported/dyna-flo-sa-10.jpg"; // dyna-flo-sa-10
+import label55 from "@/assets/product-labels/imported/dyna-flo-seaweed.jpg"; // dyna-flo-seaweed
+import label56 from "@/assets/product-labels/imported/dyna-flo-sulfur-15-with-minors.jpg"; // dyna-flo-sulfur-15-with-minors
+import label57 from "@/assets/product-labels/imported/dyna-flo-zinc-3.jpg"; // dyna-flo-zinc-3
+import label58 from "@/assets/product-labels/imported/dyna-flo-zinc-chloride-solution.jpg"; // dyna-flo-zinc-chloride-solution
+import label59 from "@/assets/product-labels/imported/dyna-flo-0-5-4.jpg"; // dyna-flo-0-5-4
+import label60 from "@/assets/product-labels/imported/dyna-gold-0-0-6-w-minors.jpg"; // dyna-gold-0-0-6-w-minors
+import label61 from "@/assets/product-labels/imported/dyna-gold-0-0-7-with-minors.jpg"; // dyna-gold-0-0-7-with-minors
+import label62 from "@/assets/product-labels/imported/dyna-gold-6-0-6-w-minors.jpg"; // dyna-gold-6-0-6-w-minors
+import label63 from "@/assets/product-labels/imported/dyna-gold-cal-mag.jpg"; // dyna-gold-cal-mag
+import label64 from "@/assets/product-labels/imported/dyna-gold-cal-n-b-with-zn-for-taiwan.jpg"; // dyna-gold-cal-n-b-with-zn-for-taiwan
+import label65 from "@/assets/product-labels/imported/dyna-gold-cane-mix.jpg"; // dyna-gold-cane-mix
+import label66 from "@/assets/product-labels/imported/dyna-gold-chelated-micro-mix.jpg"; // dyna-gold-chelated-micro-mix
+import label67 from "@/assets/product-labels/imported/dyna-gold-huma-sil.jpg"; // dyna-gold-huma-sil
+import label68 from "@/assets/product-labels/imported/dyna-gold-iron-humate.jpg"; // dyna-gold-iron-humate
+import label69 from "@/assets/product-labels/imported/dyna-gold-magnesium-with-amino-acids.jpg"; // dyna-gold-magnesium-with-amino-acids
+import label70 from "@/assets/product-labels/imported/dyna-gold-mars-b-mix.jpg"; // dyna-gold-mars-b-mix
+import label71 from "@/assets/product-labels/imported/dyna-gold-moly-5.jpg"; // dyna-gold-moly-5
+import label72 from "@/assets/product-labels/imported/dyna-gold-nickel-plus.jpg"; // dyna-gold-nickel-plus
+import label73 from "@/assets/product-labels/imported/dyna-gold-nutritional-southern-gardens-b-mix-1412146.jpg"; // dyna-gold-nutritional-southern-gardens-b-mix-1412146
+import label74 from "@/assets/product-labels/imported/dyna-gold-nutritional-1712973.jpg"; // dyna-gold-nutritional-1712973
+import label75 from "@/assets/product-labels/imported/dyna-gold-nutritional-fern-mix-1914166.jpg"; // dyna-gold-nutritional-fern-mix-1914166
+import label76 from "@/assets/product-labels/imported/dyna-gold-nutritional-1914193.jpg"; // dyna-gold-nutritional-1914193
+import label77 from "@/assets/product-labels/imported/dyna-gold-nutritional-1914202.jpg"; // dyna-gold-nutritional-1914202
+import label78 from "@/assets/product-labels/imported/dyna-gold-nutritional-recover-it-1914289.jpg"; // dyna-gold-nutritional-recover-it-1914289
+import label79 from "@/assets/product-labels/imported/dyna-gold-nutritional-amino-20-20-1914293.jpg"; // dyna-gold-nutritional-amino-20-20-1914293
+import label80 from "@/assets/product-labels/imported/dyna-gold-nutritional-2014533.jpg"; // dyna-gold-nutritional-2014533
+import label81 from "@/assets/product-labels/imported/dyna-gold-nutritional-2114894.jpg"; // dyna-gold-nutritional-2114894
+import label82 from "@/assets/product-labels/imported/dyna-gold-nutritional-2315614.jpg"; // dyna-gold-nutritional-2315614
+import label83 from "@/assets/product-labels/imported/dyna-gold-nutritional-2415857.jpg"; // dyna-gold-nutritional-2415857
+import label84 from "@/assets/product-labels/imported/dyna-gold-nutritional-2516487.jpg"; // dyna-gold-nutritional-2516487
+import label85 from "@/assets/product-labels/imported/dyna-gold-nutritional-058290.jpg"; // dyna-gold-nutritional-058290
+import label86 from "@/assets/product-labels/imported/dyna-gold-nutritional-068581.jpg"; // dyna-gold-nutritional-068581
+import label87 from "@/assets/product-labels/imported/dyna-gold-nutritional-068640.jpg"; // dyna-gold-nutritional-068640
+import label88 from "@/assets/product-labels/imported/dyna-gold-nutritional-1311515.jpg"; // dyna-gold-nutritional-1311515
+import label89 from "@/assets/product-labels/imported/dyna-gold-nutritional-1311523.jpg"; // dyna-gold-nutritional-1311523
+import label90 from "@/assets/product-labels/imported/dyna-gold-nutritional-1813297.jpg"; // dyna-gold-nutritional-1813297
+import label91 from "@/assets/product-labels/imported/dyna-gold-nutritional-2014519.jpg"; // dyna-gold-nutritional-2014519
+import label92 from "@/assets/product-labels/imported/dyna-gold-nutritional-mzb-95307.jpg"; // dyna-gold-nutritional-mzb-95307
+import label93 from "@/assets/product-labels/imported/dyna-gold-packers-mix.jpg"; // dyna-gold-packers-mix
+import label94 from "@/assets/product-labels/imported/dyna-green-corn-mix.jpg"; // dyna-green-corn-mix
+import label95 from "@/assets/product-labels/imported/dyna-green-hi-manganese-iron-combo-dyna-green-nutritional-068681.jpg"; // dyna-green-hi-manganese-iron-combo-dyna-green-nutritional-068681
+import label96 from "@/assets/product-labels/imported/dyna-green-iron-plus.jpg"; // dyna-green-iron-plus
+import label97 from "@/assets/product-labels/imported/dyna-green-nutritional-068681.jpg"; // dyna-green-nutritional-068681
+import label98 from "@/assets/product-labels/imported/dyna-green-nutritional-1813346.jpg"; // dyna-green-nutritional-1813346
+import label99 from "@/assets/product-labels/imported/dyna-green-nutritional-1914386.jpg"; // dyna-green-nutritional-1914386
+import label100 from "@/assets/product-labels/imported/dyna-green-nutritional-2014759.jpg"; // dyna-green-nutritional-2014759
+import label101 from "@/assets/product-labels/imported/dyna-green-palm-mix.jpg"; // dyna-green-palm-mix
+import label102 from "@/assets/product-labels/imported/dyna-gro-745.jpg"; // dyna-gro-745
+import label103 from "@/assets/product-labels/imported/dyna-gro-calcium-11.jpg"; // dyna-gro-calcium-11
+import label104 from "@/assets/product-labels/imported/dyna-gro-calcium-with-boron.jpg"; // dyna-gro-calcium-with-boron
+import label105 from "@/assets/product-labels/imported/dyna-gro-calcium-with-humic.jpg"; // dyna-gro-calcium-with-humic
+import label106 from "@/assets/product-labels/imported/dyna-gro-iron-10.jpg"; // dyna-gro-iron-10
+import label107 from "@/assets/product-labels/imported/dyna-gro-iron-7.jpg"; // dyna-gro-iron-7
+import label108 from "@/assets/product-labels/imported/dyna-gro-nitrate-mix.jpg"; // dyna-gro-nitrate-mix
+import label109 from "@/assets/product-labels/imported/dyna-gro-nutritional-1512429.jpg"; // dyna-gro-nutritional-1512429
+import label110 from "@/assets/product-labels/imported/dyna-gro-nutritional-1512661.jpg"; // dyna-gro-nutritional-1512661
+import label111 from "@/assets/product-labels/imported/dyna-gro-nutritional-1713036.jpg"; // dyna-gro-nutritional-1713036
+import label112 from "@/assets/product-labels/imported/dyna-gro-nutritional-2516181.jpg"; // dyna-gro-nutritional-2516181
+import label113 from "@/assets/product-labels/imported/dyna-gro-nutritional-484.jpg"; // dyna-gro-nutritional-484
+import label114 from "@/assets/product-labels/imported/tag-dyna-pro-copper-edta-6.jpg"; // tag-dyna-pro-copper-edta-6
+import label115 from "@/assets/product-labels/imported/tag-dyna-pro-nutritional-2516158.jpg"; // tag-dyna-pro-nutritional-2516158
+import label116 from "@/assets/product-labels/imported/dynazone-10-0-10-ace.jpg"; // dynazone-10-0-10-ace
+import label117 from "@/assets/product-labels/imported/dynazone-10-0-3.jpg"; // dynazone-10-0-3
+import label118 from "@/assets/product-labels/imported/dynazone-11-7-7.jpg"; // dynazone-11-7-7
+import label119 from "@/assets/product-labels/imported/dynazone-11-8-8.jpg"; // dynazone-11-8-8
+import label120 from "@/assets/product-labels/imported/dynazone-12-0-12.jpg"; // dynazone-12-0-12
+import label121 from "@/assets/product-labels/imported/dynazone-14-4-10-tree-and-shrub.jpg"; // dynazone-14-4-10-tree-and-shrub
+import label122 from "@/assets/product-labels/imported/dynazone-14-7-7.jpg"; // dynazone-14-7-7
+import label123 from "@/assets/product-labels/imported/dynazone-15-0-7.jpg"; // dynazone-15-0-7
+import label124 from "@/assets/product-labels/imported/dynazone-18-0-6-w-minors.jpg"; // dynazone-18-0-6-w-minors
+import label125 from "@/assets/product-labels/imported/dynazone-18-5-9.jpg"; // dynazone-18-5-9
+import label126 from "@/assets/product-labels/imported/dynazone-20-0-0-with-minors.jpg"; // dynazone-20-0-0-with-minors
+import label127 from "@/assets/product-labels/imported/dynazone-5-0-0.jpg"; // dynazone-5-0-0
+import label128 from "@/assets/product-labels/imported/dynazone-5-0-20-ace.jpg"; // dynazone-5-0-20-ace
+import label129 from "@/assets/product-labels/imported/dynazone-5-0-20.jpg"; // dynazone-5-0-20
+import label130 from "@/assets/product-labels/imported/dynazone-5-5-20.jpg"; // dynazone-5-5-20
+import label131 from "@/assets/product-labels/imported/dynazone-6-0-18.jpg"; // dynazone-6-0-18
+import label132 from "@/assets/product-labels/imported/dynazone-6-12-12.jpg"; // dynazone-6-12-12
+import label133 from "@/assets/product-labels/imported/dynazone-8-0-16.jpg"; // dynazone-8-0-16
+import label134 from "@/assets/product-labels/imported/dynazone-9-3-6-with-minors.jpg"; // dynazone-9-3-6-with-minors
+import label135 from "@/assets/product-labels/imported/tag-dyna-pro-lsm-0-0-2.jpg"; // tag-dyna-pro-lsm-0-0-2
+import label136 from "@/assets/product-labels/imported/tag-dyna-pro-pca.jpg"; // tag-dyna-pro-pca
+import label137 from "@/assets/product-labels/imported/dyna-flo-iron-plus.jpg"; // dyna-flo-iron-plus
+import label138 from "@/assets/product-labels/imported/tag-dyna-pro-mn-edta6.jpg"; // tag-dyna-pro-mn-edta6
+import label139 from "@/assets/product-labels/imported/tag-fern-mix.jpg"; // tag-fern-mix
+import label140 from "@/assets/product-labels/imported/tag-gv-12-0-0-6-plus.jpg"; // tag-gv-12-0-0-6-plus
+import label141 from "@/assets/product-labels/imported/tag-jungle-juice-5-15-1.jpg"; // tag-jungle-juice-5-15-1
+import label142 from "@/assets/product-labels/imported/tag-micro-guard.jpg"; // tag-micro-guard
+import label143 from "@/assets/product-labels/imported/tag-nitro-gold-nutritional-1110243.jpg"; // tag-nitro-gold-nutritional-1110243
+import label144 from "@/assets/product-labels/imported/tag-nitro-gold-nutritional-1411954.jpg"; // tag-nitro-gold-nutritional-1411954
+import label145 from "@/assets/product-labels/imported/tag-nitro-gold-nutritional-1512368.jpg"; // tag-nitro-gold-nutritional-1512368
+import label146 from "@/assets/product-labels/imported/tag-nitro-gold-nutritional-93927.jpg"; // tag-nitro-gold-nutritional-93927
+import label147 from "@/assets/product-labels/imported/tag-nitrogold-45.jpg"; // tag-nitrogold-45
+import label148 from "@/assets/product-labels/imported/tag-nitrogold-635.jpg"; // tag-nitrogold-635
+import label149 from "@/assets/product-labels/imported/tag-omega-grow-4-1-1.jpg"; // tag-omega-grow-4-1-1
+import label150 from "@/assets/product-labels/imported/tag-plant-hero-pro-dyna-flo-8-4-8.jpg"; // tag-plant-hero-pro-dyna-flo-8-4-8
+import label151 from "@/assets/product-labels/imported/soar-hlb-maintenance.jpg"; // soar-hlb-maintenance
+import label152 from "@/assets/product-labels/imported/soar-hlb-plus.jpg"; // soar-hlb-plus
+import label153 from "@/assets/product-labels/imported/tag-phylo-plus.jpg"; // tag-phylo-plus
+import label154 from "@/assets/product-labels/imported/misc-citra-guard.jpg"; // misc-citra-guard
+import label155 from "@/assets/product-labels/imported/df-0-0-15.jpg"; // df-0-0-15
+import label156 from "@/assets/product-labels/imported/df-0-0-37.jpg"; // df-0-0-37
+import label157 from "@/assets/product-labels/imported/misc-zinc-edta.jpg"; // misc-zinc-edta
+import label158 from "@/assets/product-labels/imported/misc-dyna-boron.jpg"; // misc-dyna-boron
+import label159 from "@/assets/product-labels/imported/misc-dyna-phos.jpg"; // misc-dyna-phos
+import label160 from "@/assets/product-labels/imported/df-3-0-6.jpg"; // df-3-0-6
+import label161 from "@/assets/product-labels/imported/misc-phylo.jpg"; // misc-phylo
 
 export const IMPORTED_PRODUCTS: Product[] = [
  {
@@ -227,49 +208,6 @@ export const IMPORTED_PRODUCTS: Product[] = [
   "desc": "",
   "rates": "Per label.",
   "src": "Label file Citra Guard without Copper TAG.docx"
- },
- {
-  "id": "tag-citra-max",
-  "brand": "Miscellaneous",
-  "name": "Citra Max",
-  "grade": "6.6-0-2.8 3.95Ca 0.37Mg 1.33Fe 1.11Mn 1.11Zn 0.22Cu",
-  "type": "npk-micro",
-  "segment": "ag",
-  "listing": "tag",
-  "tno_equiv": null,
-  "wt": 11.15,
-  "form": "liquid",
-  "N": 6.6,
-  "P": 0,
-  "K": 2.8,
-  "Ca": 3.95,
-  "Mg": 0.37,
-  "S": 0,
-  "Fe": 1.33,
-  "Mn": 1.11,
-  "Zn": 1.11,
-  "Cu": 0.22,
-  "B": 0,
-  "Mo": 0,
-  "Si": 0,
-  "n_urea": 0,
-  "n_amm": 0,
-  "n_nitrate": 0,
-  "n_srn": 0,
-  "humic": 0,
-  "fulvic": 0,
-  "molasses": 0,
-  "seaweed": 0,
-  "amino": 0,
-  "polyol": 0,
-  "bacillus": 0,
-  "chelate": "none",
-  "k_source": "nitrate",
-  "s_source": "none",
-  "derived": "Potassium Nitrate, Calcium Nitrate, Copper Nitrate, Iron Nitrate, Magnesium Nitrate, Manganese Nitrate, Zinc Nitrate.",
-  "desc": "",
-  "rates": "Per label.",
-  "src": "Label file Citra Max Tag.pdf"
  },
  {
   "id": "tag-citra-gard-2",
@@ -444,49 +382,6 @@ export const IMPORTED_PRODUCTS: Product[] = [
   "src": "Label file Dyna Flo 0-0-24 Tag.docx"
  },
  {
-  "id": "dyna-flo-0-0-29-potassium-acetate-solution",
-  "brand": "Dyna-Flo",
-  "name": "0-0-29 (Potassium Acetate Solution)",
-  "grade": "0-0-28.8",
-  "type": "potassium",
-  "segment": "ag",
-  "listing": "tag",
-  "tno_equiv": null,
-  "wt": 11,
-  "form": "liquid",
-  "N": 0,
-  "P": 0,
-  "K": 28.8,
-  "Ca": 0,
-  "Mg": 0,
-  "S": 0,
-  "Fe": 0,
-  "Mn": 0,
-  "Zn": 0,
-  "Cu": 0,
-  "B": 0,
-  "Mo": 0,
-  "Si": 0,
-  "n_urea": 0,
-  "n_amm": 0,
-  "n_nitrate": 0,
-  "n_srn": 0,
-  "humic": 0,
-  "fulvic": 0,
-  "molasses": 0,
-  "seaweed": 0,
-  "amino": 0,
-  "polyol": 0,
-  "bacillus": 0,
-  "chelate": "none",
-  "k_source": "acetate",
-  "s_source": "none",
-  "derived": "Potassium Acetate.",
-  "desc": "",
-  "rates": "Per label.",
-  "src": "Label file Dyna Flo 0-0-29 (Potassium Acetate Solution).pdf"
- },
- {
   "id": "dyna-flo-0-20-20",
   "brand": "Dyna-Flo",
   "name": "0-20-20",
@@ -530,92 +425,6 @@ export const IMPORTED_PRODUCTS: Product[] = [
   "src": "Label file Dyna Flo 0-20-20 Tag.pdf"
  },
  {
-  "id": "dyna-flo-0-4-4-tank-b-fruiting-mix",
-  "brand": "Dyna-Flo",
-  "name": "0-4-4 Tank B Fruiting Mix",
-  "grade": "0.4-4.1-4.1 0.12Mg 0.18S 0.045Mn 0.006Cu 0.006B 0.0025Mo",
-  "type": "npk",
-  "segment": "ag",
-  "listing": "tag",
-  "tno_equiv": null,
-  "wt": 9.05,
-  "form": "liquid",
-  "N": 0.4,
-  "P": 4.1,
-  "K": 4.1,
-  "Ca": 0,
-  "Mg": 0.12,
-  "S": 0.18,
-  "Fe": 0,
-  "Mn": 0.045,
-  "Zn": 0,
-  "Cu": 0.006,
-  "B": 0.006,
-  "Mo": 0.0025,
-  "Si": 0,
-  "n_urea": 0,
-  "n_amm": 0,
-  "n_nitrate": 0,
-  "n_srn": 0,
-  "humic": 0,
-  "fulvic": 0,
-  "molasses": 0,
-  "seaweed": 0,
-  "amino": 0,
-  "polyol": 0,
-  "bacillus": 0,
-  "chelate": "EDTA",
-  "k_source": "phosphate",
-  "s_source": "sulfate",
-  "derived": "Potassium Nitrate, Monopotassium Phosphate, Magnesium Sulfate, Copper Sulfate, Manganese Sulfate, Manganese EDTA, Sodium Borate, Sodium Molybdate.",
-  "desc": "",
-  "rates": "Per label.",
-  "src": "Label file Dyna Flo 0-4-4 Tank B Fruiting Mix 2018 Tag.docx (2018)"
- },
- {
-  "id": "dyna-flo-0-4-4-tank-b-starter-mix",
-  "brand": "Dyna-Flo",
-  "name": "0-4-4 Tank B Starter Mix",
-  "grade": "0.4-4.5-4.5 0.31Mg 0.41S 0.046Mn 0.006Cu 0.0025B 0.0025Mo",
-  "type": "npk",
-  "segment": "ag",
-  "listing": "tag",
-  "tno_equiv": null,
-  "wt": 9,
-  "form": "liquid",
-  "N": 0.4,
-  "P": 4.5,
-  "K": 4.5,
-  "Ca": 0,
-  "Mg": 0.31,
-  "S": 0.41,
-  "Fe": 0,
-  "Mn": 0.046,
-  "Zn": 0,
-  "Cu": 0.006,
-  "B": 0.0025,
-  "Mo": 0.0025,
-  "Si": 0,
-  "n_urea": 0,
-  "n_amm": 0,
-  "n_nitrate": 0,
-  "n_srn": 0,
-  "humic": 0,
-  "fulvic": 0,
-  "molasses": 0,
-  "seaweed": 0,
-  "amino": 0,
-  "polyol": 0,
-  "bacillus": 0,
-  "chelate": "EDTA",
-  "k_source": "phosphate",
-  "s_source": "sulfate",
-  "derived": "Potassium Nitrate, Monopotassium Phosphate, Magnesium Sulfate, Copper Sulfate, Manganese Sulfate, Manganese EDTA, Sodium Borate, Sodium Molybdate.",
-  "desc": "",
-  "rates": "Per label.",
-  "src": "Label file Dyna Flo 0-4-4 Tank B Starter Mix 2018 version Tag.pdf (2018)"
- },
- {
   "id": "dyna-flo-0-9-18",
   "brand": "Dyna-Flo",
   "name": "0-9-18",
@@ -657,178 +466,6 @@ export const IMPORTED_PRODUCTS: Product[] = [
   "desc": "",
   "rates": "Per label.",
   "src": "Label file Dyna Flo 0-9-18 Tag.pdf (2/25/2015)"
- },
- {
-  "id": "dyna-flo-0-2-1-6-5-5-with-minors-fruiting-tank-b-mix",
-  "brand": "Dyna-Flo",
-  "name": "0.2-1.6-5.5 with minors (Fruiting Tank B Mix)",
-  "grade": "0.22-1.68-5.5 0.63Mg 0.85S 0.04Mn 0.02Zn 0.004Cu 0.007B 0.002Mo",
-  "type": "npk",
-  "segment": "ag",
-  "listing": "tag",
-  "tno_equiv": null,
-  "wt": 9.05,
-  "form": "liquid",
-  "N": 0.22,
-  "P": 1.68,
-  "K": 5.5,
-  "Ca": 0,
-  "Mg": 0.63,
-  "S": 0.85,
-  "Fe": 0,
-  "Mn": 0.04,
-  "Zn": 0.02,
-  "Cu": 0.004,
-  "B": 0.007,
-  "Mo": 0.002,
-  "Si": 0,
-  "n_urea": 0,
-  "n_amm": 0,
-  "n_nitrate": 0,
-  "n_srn": 0,
-  "humic": 0,
-  "fulvic": 0,
-  "molasses": 0,
-  "seaweed": 0,
-  "amino": 0,
-  "polyol": 0,
-  "bacillus": 0,
-  "chelate": "EDTA",
-  "k_source": "chloride",
-  "s_source": "sulfate",
-  "derived": "Potassium Nitrate, Monopotassium Phosphate, Potassium Chloride, Magnesium Sulfate, Copper Sulfate, Manganese Sulfate, Manganese EDTA, Sodium Borate, Sodium Molybdate.",
-  "desc": "",
-  "rates": "Per label.",
-  "src": "Label file Dyna Flo 0.2-1.6-5.5 with minors (Fruiting Tank B 2020 Mix)Tag.docx (2020)"
- },
- {
-  "id": "dyna-flo-1-3-6-fruiting",
-  "brand": "Dyna-Flo",
-  "name": "1-3-6 Fruiting",
-  "grade": "1.2-3.7-6.6 0.6Mg 0.8S 0.036Mn 0.02Zn 0.0045Cu 0.0035B 0.002Mo",
-  "type": "npk",
-  "segment": "ag",
-  "listing": "tag",
-  "tno_equiv": null,
-  "wt": 9.36,
-  "form": "liquid",
-  "N": 1.2,
-  "P": 3.7,
-  "K": 6.6,
-  "Ca": 0,
-  "Mg": 0.6,
-  "S": 0.8,
-  "Fe": 0,
-  "Mn": 0.036,
-  "Zn": 0.02,
-  "Cu": 0.0045,
-  "B": 0.0035,
-  "Mo": 0.002,
-  "Si": 0,
-  "n_urea": 0,
-  "n_amm": 0,
-  "n_nitrate": 0,
-  "n_srn": 0,
-  "humic": 0,
-  "fulvic": 0,
-  "molasses": 0,
-  "seaweed": 0,
-  "amino": 0,
-  "polyol": 0,
-  "bacillus": 0,
-  "chelate": "EDTA",
-  "k_source": "phosphate",
-  "s_source": "sulfate",
-  "derived": "Potassium Nitrate, Monopotassium Phosphate, Copper Sulfate, Manganese Sulfate, Manganese EDTA, Sodium Borate, Sodium Molybdate, Zinc Sulfate Causes skin and serious eye irritation.",
-  "desc": "",
-  "rates": "Per label.",
-  "src": "Label file Dyna Flo 1-3-6 Fruiting Tag.docx"
- },
- {
-  "id": "dyna-flo-1-4-8-w-minors",
-  "brand": "Dyna-Flo",
-  "name": "1-4-8 w Minors",
-  "grade": "1.15-3.8-8 0.29Mg 1S 0.034Mn 0.012Zn 0.005Cu 0.004B 0.002Mo",
-  "type": "npk",
-  "segment": "ag",
-  "listing": "tag",
-  "tno_equiv": null,
-  "wt": 9.5,
-  "form": "liquid",
-  "N": 1.15,
-  "P": 3.8,
-  "K": 8,
-  "Ca": 0,
-  "Mg": 0.29,
-  "S": 1,
-  "Fe": 0,
-  "Mn": 0.034,
-  "Zn": 0.012,
-  "Cu": 0.005,
-  "B": 0.004,
-  "Mo": 0.002,
-  "Si": 0,
-  "n_urea": 0,
-  "n_amm": 0,
-  "n_nitrate": 0,
-  "n_srn": 0,
-  "humic": 0,
-  "fulvic": 0,
-  "molasses": 0,
-  "seaweed": 0,
-  "amino": 0,
-  "polyol": 0,
-  "bacillus": 0,
-  "chelate": "EDTA",
-  "k_source": "phosphate",
-  "s_source": "sulfate",
-  "derived": "Potassium Nitrate, Monopotassium Phosphate, Copper Sulfate, Manganese Sulfate, Manganese EDTA, Sodium Borate, Sodium Molybdate, Zinc Sulfate Causes skin and serious eye irritation.",
-  "desc": "",
-  "rates": "Per label.",
-  "src": "Label file Dyna Flo 1-4-8 w Minors.pdf"
- },
- {
-  "id": "dyna-flo-1-5-7-w-minors",
-  "brand": "Dyna-Flo",
-  "name": "1-5-7 w Minors",
-  "grade": "1.6-5.4-7.8 0.07Mg 0.82S 0.06Mn 0.019Zn 0.005Cu 0.007B 0.002Mo",
-  "type": "npk",
-  "segment": "ag",
-  "listing": "tag",
-  "tno_equiv": null,
-  "wt": 9.5,
-  "form": "liquid",
-  "N": 1.6,
-  "P": 5.4,
-  "K": 7.8,
-  "Ca": 0,
-  "Mg": 0.07,
-  "S": 0.82,
-  "Fe": 0,
-  "Mn": 0.06,
-  "Zn": 0.019,
-  "Cu": 0.005,
-  "B": 0.007,
-  "Mo": 0.002,
-  "Si": 0,
-  "n_urea": 0,
-  "n_amm": 0,
-  "n_nitrate": 0.3,
-  "n_srn": 0,
-  "humic": 0,
-  "fulvic": 0,
-  "molasses": 0,
-  "seaweed": 0,
-  "amino": 0,
-  "polyol": 0,
-  "bacillus": 0,
-  "chelate": "EDTA",
-  "k_source": "phosphate",
-  "s_source": "sulfate",
-  "derived": "Ammonium Sulfate, Potassium Nitrate, Monopotassium Phosphate, Copper EDTA, Magnesium Sulfate, Manganese EDTA, Sodium Borate, Sodium Molybdate, Zinc EDTA Causes skin and serious eye irritation.",
-  "desc": "",
-  "rates": "Per label.",
-  "src": "Label file Dyna Flo 1-5-7 w Minors Tag.pdf"
  },
  {
   "id": "dyna-flo-10-10-10",
@@ -1216,49 +853,6 @@ export const IMPORTED_PRODUCTS: Product[] = [
   "desc": "",
   "rates": "Per label.",
   "src": "Label file Dyna Flo 15-0-0 8Cl Specimen Tag.pdf"
- },
- {
-  "id": "dyna-flo-15-0-0-with-minors",
-  "brand": "Dyna-Flo",
-  "name": "15-0-0 with Minors",
-  "grade": "15-0.33-0.4 0.04Mg 0.086S 0.133Fe 0.1Mn 0.133Zn 0.017Cu 0.05B 0.002Mo",
-  "type": "n-k",
-  "segment": "ag",
-  "listing": "tag",
-  "tno_equiv": null,
-  "wt": 9.3,
-  "form": "liquid",
-  "N": 15,
-  "P": 0.33,
-  "K": 0.4,
-  "Ca": 0,
-  "Mg": 0.04,
-  "S": 0.086,
-  "Fe": 0.133,
-  "Mn": 0.1,
-  "Zn": 0.133,
-  "Cu": 0.017,
-  "B": 0.05,
-  "Mo": 0.002,
-  "Si": 0,
-  "n_urea": 0,
-  "n_amm": 0,
-  "n_nitrate": 0,
-  "n_srn": 0,
-  "humic": 0,
-  "fulvic": 0,
-  "molasses": 0,
-  "seaweed": 0,
-  "amino": 0,
-  "polyol": 0,
-  "bacillus": 0,
-  "chelate": "EDTA",
-  "k_source": "thiosulfate",
-  "s_source": "thiosulfate",
-  "derived": "Urea, Monopotassium Phosphate, Dipotassium Phosphate, Potassium Thiosulfate, Cobalt Sulfate, Copper EDTA, Iron HEDTA, Magnesium EDTA, Manganese EDTA, Sodium Borate, Sodium Molybdate, Zinc EDTA.",
-  "desc": "",
-  "rates": "Per label.",
-  "src": "Label file Dyna Flo 15-0-0 with Minors Specimen Tag.pdf"
  },
  {
   "id": "dyna-flo-16-4-8",
@@ -2164,49 +1758,6 @@ export const IMPORTED_PRODUCTS: Product[] = [
   "src": "Label file Dyna Flo 9-3-6 with Minors Specimen Tag.pdf"
  },
  {
-  "id": "dyna-flo-ammonium-sulfate",
-  "brand": "Dyna-Flo",
-  "name": "Ammonium Sulfate",
-  "grade": "8-0-0 9S",
-  "type": "n-k",
-  "segment": "ag",
-  "listing": "tag",
-  "tno_equiv": null,
-  "wt": 10,
-  "form": "liquid",
-  "N": 8,
-  "P": 0,
-  "K": 0,
-  "Ca": 0,
-  "Mg": 0,
-  "S": 9,
-  "Fe": 0,
-  "Mn": 0,
-  "Zn": 0,
-  "Cu": 0,
-  "B": 0,
-  "Mo": 0,
-  "Si": 0,
-  "n_urea": 0,
-  "n_amm": 0,
-  "n_nitrate": 8,
-  "n_srn": 0,
-  "humic": 0,
-  "fulvic": 0,
-  "molasses": 0,
-  "seaweed": 0,
-  "amino": 0,
-  "polyol": 0,
-  "bacillus": 0,
-  "chelate": "none",
-  "k_source": "none",
-  "s_source": "thiosulfate",
-  "derived": "Calcium Thiosulfate.",
-  "desc": "",
-  "rates": "Per label.",
-  "src": "Label file Dyna Flo Ammonium  Sulfate Specimen TAG.pdf"
- },
- {
   "id": "dyna-flo-ammonium-thiosulfate",
   "brand": "Dyna-Flo",
   "name": "Ammonium Thiosulfate",
@@ -2506,49 +2057,6 @@ export const IMPORTED_PRODUCTS: Product[] = [
   "desc": "",
   "rates": "Per label.",
   "src": "Label file Dyna Flo Fulvic Acid Liquid 30%.pdf"
- },
- {
-  "id": "dyna-flo-hot-pepper-mix-barnes-plus",
-  "brand": "Dyna-Flo",
-  "name": "Hot Pepper Mix (Barnes) Plus",
-  "grade": "3-3.5-6 1.3Mg 1.8S 0.02Mn 0.008Zn 0.006Cu 0.02B 0.0019Mo",
-  "type": "npk",
-  "segment": "ag",
-  "listing": "tag",
-  "tno_equiv": null,
-  "wt": 9.9,
-  "form": "liquid",
-  "N": 3,
-  "P": 3.5,
-  "K": 6,
-  "Ca": 0,
-  "Mg": 1.3,
-  "S": 1.8,
-  "Fe": 0,
-  "Mn": 0.02,
-  "Zn": 0.008,
-  "Cu": 0.006,
-  "B": 0.02,
-  "Mo": 0.0019,
-  "Si": 0,
-  "n_urea": 0,
-  "n_amm": 0,
-  "n_nitrate": 0.29,
-  "n_srn": 0,
-  "humic": 0,
-  "fulvic": 0,
-  "molasses": 0,
-  "seaweed": 0,
-  "amino": 0,
-  "polyol": 0,
-  "bacillus": 0,
-  "chelate": "none",
-  "k_source": "nitrate",
-  "s_source": "sulfate",
-  "derived": "Urea Ammonium Nitrate, Potassium Nitrate, Phosphoric Acid, Copper Sulfate, Manganese Sulfate, Sodium Borate, Sodium Molybdate, Zinc Sulfate Causes skin and serious eye irritation. May be corrosive to metals.",
-  "desc": "",
-  "rates": "Per label.",
-  "src": "Label file Dyna Flo Hot Pepper Mix (Barnes) Plus Tag.docx"
  },
  {
   "id": "dyna-flo-humic-molasses",
@@ -2893,49 +2401,6 @@ export const IMPORTED_PRODUCTS: Product[] = [
   "desc": "",
   "rates": "Per label.",
   "src": "Label file Dyna Flo Nutritional 2115023 Tag.pdf"
- },
- {
-  "id": "dyna-flo-nutritional-2516489",
-  "brand": "Dyna-Flo",
-  "name": "Nutritional #2516489",
-  "grade": "0-0-0 6Fe",
-  "type": "iron",
-  "segment": "ag",
-  "listing": "tag",
-  "tno_equiv": null,
-  "wt": 9.72,
-  "form": "liquid",
-  "N": 0,
-  "P": 0,
-  "K": 0,
-  "Ca": 0,
-  "Mg": 0,
-  "S": 0,
-  "Fe": 6,
-  "Mn": 0,
-  "Zn": 0,
-  "Cu": 0,
-  "B": 0,
-  "Mo": 0,
-  "Si": 0,
-  "n_urea": 0,
-  "n_amm": 0,
-  "n_nitrate": 0,
-  "n_srn": 0,
-  "humic": 0,
-  "fulvic": 0,
-  "molasses": 0,
-  "seaweed": 0,
-  "amino": 0,
-  "polyol": 0,
-  "bacillus": 0,
-  "chelate": "citrate",
-  "k_source": "none",
-  "s_source": "none",
-  "derived": "Iron Citrate Causes skin and serious eye irritation.",
-  "desc": "",
-  "rates": "Per label.",
-  "src": "Label file Dyna Flo Nutritional 2516489 Specimen.pdf"
  },
  {
   "id": "dyna-flo-nutritional-12-0-0-6fe-no-mg-2516495",
@@ -5088,49 +4553,6 @@ export const IMPORTED_PRODUCTS: Product[] = [
   "src": "Label file Dyna Green Palm Mix Specimen Tag.pdf"
  },
  {
-  "id": "dyna-gro-off-spec-citra-guard-xp",
-  "brand": "Dyna-Gro",
-  "name": "off spec citra guard XP",
-  "grade": "6.4-0-0 4.04Fe 3.35Mn 3.35Zn 0.65Cu",
-  "type": "npk-micro",
-  "segment": "ag",
-  "listing": "tag",
-  "tno_equiv": null,
-  "wt": 11.8,
-  "form": "liquid",
-  "N": 6.4,
-  "P": 0,
-  "K": 0,
-  "Ca": 0,
-  "Mg": 0,
-  "S": 0,
-  "Fe": 4.04,
-  "Mn": 3.35,
-  "Zn": 3.35,
-  "Cu": 0.65,
-  "B": 0,
-  "Mo": 0,
-  "Si": 0,
-  "n_urea": 0,
-  "n_amm": 0,
-  "n_nitrate": 0,
-  "n_srn": 0,
-  "humic": 0,
-  "fulvic": 0,
-  "molasses": 0,
-  "seaweed": 0,
-  "amino": 0,
-  "polyol": 0,
-  "bacillus": 0,
-  "chelate": "none",
-  "k_source": "none",
-  "s_source": "none",
-  "derived": "Copper Nitrate, Iron Nitrate, Manganese Nitrate, Zinc Nitrate May intensify fire; oxidizer Causes severe skin burns and eye damage May be corrosive to metals May cause damage to central nervous system and lungs through prolonged or repeat exposure.",
-  "desc": "",
-  "rates": "Per label.",
-  "src": "Label file Dyna Gro 2415759 - off spec citra guard XP Tag.docx"
- },
- {
   "id": "dyna-gro-745",
   "brand": "Dyna-Gro",
   "name": "745",
@@ -5389,49 +4811,6 @@ export const IMPORTED_PRODUCTS: Product[] = [
   "src": "Label file Dyna Gro Iron 7% Tag.pdf"
  },
  {
-  "id": "dyna-gro-manganese-10",
-  "brand": "Dyna-Gro",
-  "name": "Manganese 10%",
-  "grade": "5-0-0 10Mn",
-  "type": "npk-micro",
-  "segment": "ag",
-  "listing": "tag",
-  "tno_equiv": null,
-  "wt": 10.77,
-  "form": "liquid",
-  "N": 5,
-  "P": 0,
-  "K": 0,
-  "Ca": 0,
-  "Mg": 0,
-  "S": 0,
-  "Fe": 0,
-  "Mn": 10,
-  "Zn": 0,
-  "Cu": 0,
-  "B": 0,
-  "Mo": 0,
-  "Si": 0,
-  "n_urea": 0,
-  "n_amm": 0,
-  "n_nitrate": 0,
-  "n_srn": 0,
-  "humic": 0,
-  "fulvic": 0,
-  "molasses": 0,
-  "seaweed": 0,
-  "amino": 0,
-  "polyol": 0,
-  "bacillus": 0,
-  "chelate": "none",
-  "k_source": "none",
-  "s_source": "none",
-  "derived": "Iron Nitrate, Manganese Nitrate, Magnesium Nitrate.",
-  "desc": "",
-  "rates": "Per label.",
-  "src": "Label file Dyna Gro Manganese 10% SPECIMEN.pdf"
- },
- {
   "id": "dyna-gro-nitrate-mix",
   "brand": "Dyna-Gro",
   "name": "Nitrate Mix",
@@ -5604,92 +4983,6 @@ export const IMPORTED_PRODUCTS: Product[] = [
   "src": "Label file Dyna Gro Nutritional 1713036 Tag.docx"
  },
  {
-  "id": "dyna-gro-nutritional-1914199",
-  "brand": "Dyna-Gro",
-  "name": "Nutritional #1914199",
-  "grade": "7.5-0-0 6.9Fe 4.6Mn",
-  "type": "npk-micro",
-  "segment": "ag",
-  "listing": "tag",
-  "tno_equiv": null,
-  "wt": 12.15,
-  "form": "liquid",
-  "N": 7.5,
-  "P": 0,
-  "K": 0,
-  "Ca": 0,
-  "Mg": 0,
-  "S": 0,
-  "Fe": 6.9,
-  "Mn": 4.6,
-  "Zn": 0,
-  "Cu": 0,
-  "B": 0,
-  "Mo": 0,
-  "Si": 0,
-  "n_urea": 0,
-  "n_amm": 0,
-  "n_nitrate": 0,
-  "n_srn": 0,
-  "humic": 0,
-  "fulvic": 0,
-  "molasses": 0,
-  "seaweed": 0,
-  "amino": 0,
-  "polyol": 0,
-  "bacillus": 0,
-  "chelate": "none",
-  "k_source": "none",
-  "s_source": "none",
-  "derived": "Iron Nitrate, Manganese Nitrate.",
-  "desc": "",
-  "rates": "Per label.",
-  "src": "Label file Dyna Gro Nutritional 1914199 Specimen Tag.pdf"
- },
- {
-  "id": "dyna-gro-nutritional-2114992",
-  "brand": "Dyna-Gro",
-  "name": "Nutritional #2114992",
-  "grade": "6.5-0-0 2.4Fe 8Mn 2Zn",
-  "type": "npk-micro",
-  "segment": "ag",
-  "listing": "tag",
-  "tno_equiv": null,
-  "wt": 11.87,
-  "form": "liquid",
-  "N": 6.5,
-  "P": 0,
-  "K": 0,
-  "Ca": 0,
-  "Mg": 0,
-  "S": 0,
-  "Fe": 2.4,
-  "Mn": 8,
-  "Zn": 2,
-  "Cu": 0,
-  "B": 0,
-  "Mo": 0,
-  "Si": 0,
-  "n_urea": 0,
-  "n_amm": 0,
-  "n_nitrate": 0,
-  "n_srn": 0,
-  "humic": 0,
-  "fulvic": 0,
-  "molasses": 0,
-  "seaweed": 0,
-  "amino": 0,
-  "polyol": 0,
-  "bacillus": 0,
-  "chelate": "none",
-  "k_source": "none",
-  "s_source": "none",
-  "derived": "Iron Nitrate, Manganese Nitrate, Zinc Nitrate.",
-  "desc": "",
-  "rates": "Per label.",
-  "src": "Label file Dyna Gro Nutritional 2114992 Tag Lot X2606-0062.pdf"
- },
- {
   "id": "dyna-gro-nutritional-2516181",
   "brand": "Dyna-Gro",
   "name": "Nutritional #2516181",
@@ -5731,49 +5024,6 @@ export const IMPORTED_PRODUCTS: Product[] = [
   "desc": "",
   "rates": "Per label.",
   "src": "Label file Dyna Gro Nutritional 2516181 Tag.docx"
- },
- {
-  "id": "dyna-gro-nutritional-2516472",
-  "brand": "Dyna-Gro",
-  "name": "Nutritional #2516472",
-  "grade": "7-0-0 2Mg 0.5Fe 5Mn 4.5Zn 0.04B 0.04Mo",
-  "type": "npk-micro",
-  "segment": "ag",
-  "listing": "tag",
-  "tno_equiv": null,
-  "wt": 12.1,
-  "form": "liquid",
-  "N": 7,
-  "P": 0,
-  "K": 0,
-  "Ca": 0,
-  "Mg": 2,
-  "S": 0,
-  "Fe": 0.5,
-  "Mn": 5,
-  "Zn": 4.5,
-  "Cu": 0,
-  "B": 0.04,
-  "Mo": 0.04,
-  "Si": 0,
-  "n_urea": 0,
-  "n_amm": 0,
-  "n_nitrate": 0,
-  "n_srn": 0,
-  "humic": 0,
-  "fulvic": 0,
-  "molasses": 0,
-  "seaweed": 0,
-  "amino": 0,
-  "polyol": 0,
-  "bacillus": 0,
-  "chelate": "none",
-  "k_source": "none",
-  "s_source": "none",
-  "derived": "Iron Nitrate, Magnesium Manganese Nitrate, Zinc Nitrate, Sodium Borate Sodium Molybdate May intensify fire; oxidizer.",
-  "desc": "",
-  "rates": "Per label.",
-  "src": "Label file Dyna Gro Nutritional 2516472 Specimen Tag.pdf"
  },
  {
   "id": "dyna-gro-nutritional-484",
@@ -7195,49 +6445,6 @@ export const IMPORTED_PRODUCTS: Product[] = [
   "src": "Label file Nitro Gold Nutritional #1512368 Tag.pdf"
  },
  {
-  "id": "tag-nitro-gold-nutritional-2616853",
-  "brand": "Miscellaneous",
-  "name": "Nitro Gold Nutritional #2616853",
-  "grade": "1.2-0-0 3S 5Mn 3Zn 0.03Mo",
-  "type": "npk-micro",
-  "segment": "ag",
-  "listing": "tag",
-  "tno_equiv": null,
-  "wt": 11.43,
-  "form": "liquid",
-  "N": 1.2,
-  "P": 0,
-  "K": 0,
-  "Ca": 0,
-  "Mg": 0,
-  "S": 3,
-  "Fe": 0,
-  "Mn": 5,
-  "Zn": 3,
-  "Cu": 0,
-  "B": 0,
-  "Mo": 0.03,
-  "Si": 0,
-  "n_urea": 0,
-  "n_amm": 0,
-  "n_nitrate": 0,
-  "n_srn": 0,
-  "humic": 0,
-  "fulvic": 0.17,
-  "molasses": 0,
-  "seaweed": 0,
-  "amino": 0,
-  "polyol": 0,
-  "bacillus": 0,
-  "chelate": "glucoheptonate",
-  "k_source": "none",
-  "s_source": "none",
-  "derived": "Manganese Glucoheptonate, Zinc Glucoheptonate, Sodium Molybdate Non Plant Food Ingredients: Fulvic Acid 0.17% May intensify fire; oxidizer.",
-  "desc": "",
-  "rates": "Per label.",
-  "src": "Label file Nitro Gold Nutritional #2616853 Specimen Tag.pdf"
- },
- {
   "id": "tag-nitro-gold-nutritional-93927",
   "brand": "Miscellaneous",
   "name": "Nitro Gold Nutritional #93927",
@@ -7453,49 +6660,6 @@ export const IMPORTED_PRODUCTS: Product[] = [
   "src": "Label file Plant Hero Pro (Dyna Flo 8-4-8) tag.docx"
  },
  {
-  "id": "soar-field-mix",
-  "brand": "SOAR",
-  "name": "Field Mix",
-  "grade": "3.5-0-0 2Ca 0.5Mg 0.5Fe 3Mn 0.25Zn 1B 0.04Mo",
-  "type": "npk-micro",
-  "segment": "ag",
-  "listing": "tag",
-  "tno_equiv": null,
-  "wt": 11,
-  "form": "liquid",
-  "N": 3.5,
-  "P": 0,
-  "K": 0,
-  "Ca": 2,
-  "Mg": 0.5,
-  "S": 0,
-  "Fe": 0.5,
-  "Mn": 3,
-  "Zn": 0.25,
-  "Cu": 0,
-  "B": 1,
-  "Mo": 0.04,
-  "Si": 0,
-  "n_urea": 0,
-  "n_amm": 0,
-  "n_nitrate": 0,
-  "n_srn": 0,
-  "humic": 0.5,
-  "fulvic": 0.2,
-  "molasses": 0,
-  "seaweed": 1,
-  "amino": 0,
-  "polyol": 0,
-  "bacillus": 0,
-  "chelate": "glucoheptonate",
-  "k_source": "none",
-  "s_source": "none",
-  "derived": "Calcium nitrate, Magnesium glucoheptonate, Iron glucoheptonate, Manganese glucoheptonate, Zinc glucoheptonate, Sodium molybdate and Sodium borate. Non Plant Food Ingredients: Humic and Fulvic Acid from Leonardite Shale, Ascophyllum Nodosum May intensify fire; oxidizer. Causes skin and serious eye irritation May cause respiratory Irritation. May cause damage to central nervous system and lungs thro",
-  "desc": "",
-  "rates": "Per label.",
-  "src": "Label file Soar Field Mix Tag.docx"
- },
- {
   "id": "soar-hlb-maintenance",
   "brand": "SOAR",
   "name": "HLB Maintenance",
@@ -7628,184 +6792,165 @@ export const IMPORTED_PRODUCTS: Product[] = [
 
 export const IMPORTED_LABELS: Record<string, ProductLabelAsset> = {
   "tag-citra-guard-without-copper": { image: label0, officialName: "Citra Guard without Copper", sourceUrl: "" },
-  "tag-citra-max": { image: label1, officialName: "Citra Max", sourceUrl: "" },
-  "tag-citra-gard-2": { image: label2, officialName: "Citra-Gard 2", sourceUrl: "" },
-  "dyna-flo-zinc-9": { image: label3, officialName: "Zinc 9%", sourceUrl: "" },
-  "dyna-flo-0-0-10-8-si": { image: label4, officialName: "0-0-10 8 Si", sourceUrl: "" },
-  "dyna-flo-0-0-24": { image: label5, officialName: "0-0-24", sourceUrl: "" },
-  "dyna-flo-0-0-29-potassium-acetate-solution": { image: label6, officialName: "0-0-29 (Potassium Acetate Solution)", sourceUrl: "" },
-  "dyna-flo-0-20-20": { image: label7, officialName: "0-20-20", sourceUrl: "" },
-  "dyna-flo-0-4-4-tank-b-fruiting-mix": { image: label8, officialName: "0-4-4 Tank B Fruiting Mix", sourceUrl: "" },
-  "dyna-flo-0-4-4-tank-b-starter-mix": { image: label9, officialName: "0-4-4 Tank B Starter Mix", sourceUrl: "" },
-  "dyna-flo-0-9-18": { image: label10, officialName: "0-9-18", sourceUrl: "" },
-  "dyna-flo-0-2-1-6-5-5-with-minors-fruiting-tank-b-mix": { image: label11, officialName: "0.2-1.6-5.5 with minors (Fruiting Tank B Mix)", sourceUrl: "" },
-  "dyna-flo-1-3-6-fruiting": { image: label12, officialName: "1-3-6 Fruiting", sourceUrl: "" },
-  "dyna-flo-1-4-8-w-minors": { image: label13, officialName: "1-4-8 w Minors", sourceUrl: "" },
-  "dyna-flo-1-5-7-w-minors": { image: label14, officialName: "1-5-7 w Minors", sourceUrl: "" },
-  "dyna-flo-10-10-10": { image: label15, officialName: "10-10-10", sourceUrl: "" },
-  "dyna-flo-10-34-0-with-zinc": { image: label16, officialName: "10-34-0 with Zinc", sourceUrl: "" },
-  "dyna-flo-10-8-8": { image: label17, officialName: "10-8-8", sourceUrl: "" },
-  "dyna-flo-12-0-0-6fe-2mn-no-mg": { image: label18, officialName: "12-0-0 6Fe 2Mn no Mg", sourceUrl: "" },
-  "dyna-flo-12-0-0-6mn-2fe-plus-citric": { image: label19, officialName: "12-0-0 6Mn 2Fe Plus (Citric)", sourceUrl: "" },
-  "dyna-flo-14-7-7-plus": { image: label20, officialName: "14-7-7 Plus", sourceUrl: "" },
-  "dyna-flo-14-7-7": { image: label21, officialName: "14-7-7", sourceUrl: "" },
-  "dyna-flo-15-0-0-7ca": { image: label22, officialName: "15-0-0 7Ca", sourceUrl: "" },
-  "dyna-flo-15-0-0-8cl": { image: label23, officialName: "15-0-0 8Cl", sourceUrl: "" },
-  "dyna-flo-15-0-0-with-minors": { image: label24, officialName: "15-0-0 with Minors", sourceUrl: "" },
-  "dyna-flo-16-4-8": { image: label25, officialName: "16-4-8", sourceUrl: "" },
-  "dyna-flo-2-0-26-ace": { image: label26, officialName: "2-0-26 ACE", sourceUrl: "" },
-  "dyna-flo-20-0-0": { image: label27, officialName: "20-0-0", sourceUrl: "" },
-  "dyna-flo-28-0-0-5s": { image: label28, officialName: "28-0-0 5S", sourceUrl: "" },
-  "dyna-flo-3-0-5-6": { image: label29, officialName: "3-0.5-6", sourceUrl: "" },
-  "dyna-flo-32-0-0": { image: label30, officialName: "32-0-0", sourceUrl: "" },
-  "dyna-flo-4-12-0": { image: label31, officialName: "4-12-0", sourceUrl: "" },
-  "dyna-flo-4-12-12": { image: label32, officialName: "4-12-12", sourceUrl: "" },
-  "dyna-flo-4-2-8-mars-a-mix": { image: label33, officialName: "4-2-8 Mars A Mix", sourceUrl: "" },
-  "dyna-flo-4-4-10-with-amino-acids": { image: label34, officialName: "4-4-10 with Amino Acids", sourceUrl: "" },
-  "dyna-flo-5-0-1-with-minors": { image: label35, officialName: "5-0-1 with Minors", sourceUrl: "" },
-  "dyna-flo-6-0-10-palm-mix": { image: label36, officialName: "6-0-10 Palm Mix", sourceUrl: "" },
-  "dyna-flo-6-0-12-21s": { image: label37, officialName: "6-0-12 21S", sourceUrl: "" },
-  "dyna-flo-6-0-4": { image: label38, officialName: "6-0-4", sourceUrl: "" },
-  "dyna-flo-6-20-0": { image: label39, officialName: "6-20-0", sourceUrl: "" },
-  "dyna-flo-7-0-1-8-ca": { image: label40, officialName: "7-0-1 8%Ca", sourceUrl: "" },
-  "dyna-flo-7-12-1": { image: label41, officialName: "7-12-1", sourceUrl: "" },
-  "dyna-flo-7-14-7-with-minors": { image: label42, officialName: "7-14-7 with Minors", sourceUrl: "" },
-  "dyna-flo-7-4-14-w-fulvic": { image: label43, officialName: "7-4-14 w Fulvic", sourceUrl: "" },
-  "dyna-flo-8-10-8": { image: label44, officialName: "8-10-8", sourceUrl: "" },
-  "dyna-flo-9-3-6-with-minors": { image: label45, officialName: "9-3-6 with Minors", sourceUrl: "" },
-  "dyna-flo-ammonium-sulfate": { image: label46, officialName: "Ammonium Sulfate", sourceUrl: "" },
-  "dyna-flo-ammonium-thiosulfate": { image: label47, officialName: "Ammonium Thiosulfate", sourceUrl: "" },
-  "dyna-flo-calcium-chloride": { image: label48, officialName: "Calcium Chloride", sourceUrl: "" },
-  "dyna-flo-calcium-thiosulfate": { image: label49, officialName: "Calcium Thiosulfate", sourceUrl: "" },
-  "dyna-flo-fe-10-iron-sulfate-solution": { image: label50, officialName: "Fe 10% (Iron Sulfate Solution)", sourceUrl: "" },
-  "dyna-flo-fe-6-iron-sulfate-solution": { image: label51, officialName: "Fe 6% (Iron Sulfate Solution)", sourceUrl: "" },
-  "dyna-flo-fish-3-1-1": { image: label52, officialName: "Fish 3-1-1", sourceUrl: "" },
-  "dyna-flo-fulvic-acid-liquid-30": { image: label53, officialName: "Fulvic Acid Liquid 30%", sourceUrl: "" },
-  "dyna-flo-hot-pepper-mix-barnes-plus": { image: label54, officialName: "Hot Pepper Mix (Barnes) Plus", sourceUrl: "" },
-  "dyna-flo-humic-molasses": { image: label55, officialName: "Humic Molasses", sourceUrl: "" },
-  "dyna-flo-iron-plus-caps-3": { image: label56, officialName: "Iron Plus (CAPS +3)", sourceUrl: "" },
-  "dyna-flo-manganese-10": { image: label57, officialName: "Manganese 10%", sourceUrl: "" },
-  "dyna-flo-manganese-6": { image: label58, officialName: "Manganese 6%", sourceUrl: "" },
-  "dyna-flo-mg": { image: label59, officialName: "Mg", sourceUrl: "" },
-  "dyna-flo-molasses": { image: label60, officialName: "Molasses", sourceUrl: "" },
-  "dyna-flo-nutritional-2416060": { image: label61, officialName: "Nutritional #2416060", sourceUrl: "" },
-  "dyna-flo-nutritional-2115023": { image: label62, officialName: "Nutritional #2115023", sourceUrl: "" },
-  "dyna-flo-nutritional-2516489": { image: label63, officialName: "Nutritional #2516489", sourceUrl: "" },
-  "dyna-flo-nutritional-12-0-0-6fe-no-mg-2516495": { image: label64, officialName: "Nutritional (12-0-0 6Fe no Mg) #2516495", sourceUrl: "" },
-  "dyna-flo-nutritional-2516496": { image: label65, officialName: "Nutritional #2516496", sourceUrl: "" },
-  "dyna-flo-sa-10": { image: label66, officialName: "SA 10%", sourceUrl: "" },
-  "dyna-flo-seaweed": { image: label67, officialName: "Seaweed", sourceUrl: "" },
-  "dyna-flo-sulfur-15-with-minors": { image: label68, officialName: "Sulfur 15% with minors", sourceUrl: "" },
-  "dyna-flo-zinc-3": { image: label69, officialName: "Zinc 3%", sourceUrl: "" },
-  "dyna-flo-zinc-chloride-solution": { image: label70, officialName: "Zinc Chloride Solution", sourceUrl: "" },
-  "dyna-flo-0-5-4": { image: label71, officialName: "0-5-4", sourceUrl: "" },
-  "dyna-gold-0-0-6-w-minors": { image: label72, officialName: "0-0-6 w minors", sourceUrl: "" },
-  "dyna-gold-0-0-7-with-minors": { image: label73, officialName: "0-0-7 with Minors", sourceUrl: "" },
-  "dyna-gold-6-0-6-w-minors": { image: label74, officialName: "6-0-6 w minors", sourceUrl: "" },
-  "dyna-gold-cal-mag": { image: label75, officialName: "Cal Mag", sourceUrl: "" },
-  "dyna-gold-cal-n-b-with-zn-for-taiwan": { image: label76, officialName: "Cal-N-B (with Zn for Taiwan)", sourceUrl: "" },
-  "dyna-gold-cane-mix": { image: label77, officialName: "Cane Mix", sourceUrl: "" },
-  "dyna-gold-chelated-micro-mix": { image: label78, officialName: "Chelated Micro Mix", sourceUrl: "" },
-  "dyna-gold-huma-sil": { image: label79, officialName: "Huma Sil", sourceUrl: "" },
-  "dyna-gold-iron-humate": { image: label80, officialName: "Iron Humate", sourceUrl: "" },
-  "dyna-gold-magnesium-with-amino-acids": { image: label81, officialName: "Magnesium with Amino Acids", sourceUrl: "" },
-  "dyna-gold-mars-b-mix": { image: label82, officialName: "Mars B Mix", sourceUrl: "" },
-  "dyna-gold-moly-5": { image: label83, officialName: "Moly 5%", sourceUrl: "" },
-  "dyna-gold-nickel-plus": { image: label84, officialName: "Nickel Plus", sourceUrl: "" },
-  "dyna-gold-nutritional-southern-gardens-b-mix-1412146": { image: label85, officialName: "Nutritional Southern Gardens B Mix #1412146", sourceUrl: "" },
-  "dyna-gold-nutritional-1712973": { image: label86, officialName: "Nutritional #1712973", sourceUrl: "" },
-  "dyna-gold-nutritional-fern-mix-1914166": { image: label87, officialName: "Nutritional Fern Mix #1914166", sourceUrl: "" },
-  "dyna-gold-nutritional-1914193": { image: label88, officialName: "Nutritional #1914193", sourceUrl: "" },
-  "dyna-gold-nutritional-1914202": { image: label89, officialName: "Nutritional #1914202", sourceUrl: "" },
-  "dyna-gold-nutritional-recover-it-1914289": { image: label90, officialName: "Nutritional (Recover-It) #1914289", sourceUrl: "" },
-  "dyna-gold-nutritional-amino-20-20-1914293": { image: label91, officialName: "Nutritional (Amino 20-20) #1914293", sourceUrl: "" },
-  "dyna-gold-nutritional-2014533": { image: label92, officialName: "Nutritional #2014533", sourceUrl: "" },
-  "dyna-gold-nutritional-2114894": { image: label93, officialName: "Nutritional #2114894", sourceUrl: "" },
-  "dyna-gold-nutritional-2315614": { image: label94, officialName: "Nutritional #2315614", sourceUrl: "" },
-  "dyna-gold-nutritional-2415857": { image: label95, officialName: "Nutritional #2415857", sourceUrl: "" },
-  "dyna-gold-nutritional-2516487": { image: label96, officialName: "Nutritional #2516487", sourceUrl: "" },
-  "dyna-gold-nutritional-058290": { image: label97, officialName: "Nutritional #058290", sourceUrl: "" },
-  "dyna-gold-nutritional-068581": { image: label98, officialName: "Nutritional #068581", sourceUrl: "" },
-  "dyna-gold-nutritional-068640": { image: label99, officialName: "Nutritional #068640", sourceUrl: "" },
-  "dyna-gold-nutritional-1311515": { image: label100, officialName: "Nutritional #1311515", sourceUrl: "" },
-  "dyna-gold-nutritional-1311523": { image: label101, officialName: "Nutritional #1311523", sourceUrl: "" },
-  "dyna-gold-nutritional-1813297": { image: label102, officialName: "Nutritional #1813297", sourceUrl: "" },
-  "dyna-gold-nutritional-2014519": { image: label103, officialName: "Nutritional #2014519", sourceUrl: "" },
-  "dyna-gold-nutritional-mzb-95307": { image: label104, officialName: "Nutritional MZB #95307", sourceUrl: "" },
-  "dyna-gold-packers-mix": { image: label105, officialName: "Packers Mix", sourceUrl: "" },
-  "dyna-green-corn-mix": { image: label106, officialName: "Corn Mix", sourceUrl: "" },
-  "dyna-green-hi-manganese-iron-combo-dyna-green-nutritional-068681": { image: label107, officialName: "Hi Manganese Iron Combo (Dyna Green Nutritional #068681)", sourceUrl: "" },
-  "dyna-green-iron-plus": { image: label108, officialName: "Iron Plus", sourceUrl: "" },
-  "dyna-green-nutritional-068681": { image: label109, officialName: "Nutritional #068681", sourceUrl: "" },
-  "dyna-green-nutritional-1813346": { image: label110, officialName: "Nutritional #1813346", sourceUrl: "" },
-  "dyna-green-nutritional-1914386": { image: label111, officialName: "Nutritional #1914386", sourceUrl: "" },
-  "dyna-green-nutritional-2014759": { image: label112, officialName: "Nutritional #2014759", sourceUrl: "" },
-  "dyna-green-palm-mix": { image: label113, officialName: "Palm Mix", sourceUrl: "" },
-  "dyna-gro-off-spec-citra-guard-xp": { image: label114, officialName: "off spec citra guard XP", sourceUrl: "" },
-  "dyna-gro-745": { image: label115, officialName: "745", sourceUrl: "" },
-  "dyna-gro-calcium-11": { image: label116, officialName: "Calcium 11%", sourceUrl: "" },
-  "dyna-gro-calcium-with-boron": { image: label117, officialName: "Calcium with Boron", sourceUrl: "" },
-  "dyna-gro-calcium-with-humic": { image: label118, officialName: "Calcium with Humic", sourceUrl: "" },
-  "dyna-gro-iron-10": { image: label119, officialName: "Iron 10%", sourceUrl: "" },
-  "dyna-gro-iron-7": { image: label120, officialName: "Iron 7%", sourceUrl: "" },
-  "dyna-gro-manganese-10": { image: label121, officialName: "Manganese 10%", sourceUrl: "" },
-  "dyna-gro-nitrate-mix": { image: label122, officialName: "Nitrate Mix", sourceUrl: "" },
-  "dyna-gro-nutritional-1512429": { image: label123, officialName: "Nutritional #1512429", sourceUrl: "" },
-  "dyna-gro-nutritional-1512661": { image: label124, officialName: "Nutritional #1512661", sourceUrl: "" },
-  "dyna-gro-nutritional-1713036": { image: label125, officialName: "Nutritional #1713036", sourceUrl: "" },
-  "dyna-gro-nutritional-1914199": { image: label126, officialName: "Nutritional #1914199", sourceUrl: "" },
-  "dyna-gro-nutritional-2114992": { image: label127, officialName: "Nutritional #2114992", sourceUrl: "" },
-  "dyna-gro-nutritional-2516181": { image: label128, officialName: "Nutritional #2516181", sourceUrl: "" },
-  "dyna-gro-nutritional-2516472": { image: label129, officialName: "Nutritional #2516472", sourceUrl: "" },
-  "dyna-gro-nutritional-484": { image: label130, officialName: "Nutritional 484", sourceUrl: "" },
-  "tag-dyna-pro-copper-edta-6": { image: label131, officialName: "Dyna Pro Copper EDTA 6%", sourceUrl: "" },
-  "tag-dyna-pro-nutritional-2516158": { image: label132, officialName: "Dyna Pro Nutritional #2516158", sourceUrl: "" },
-  "dynazone-10-0-10-ace": { image: label133, officialName: "10-0-10 ACE", sourceUrl: "" },
-  "dynazone-10-0-3": { image: label134, officialName: "10-0-3", sourceUrl: "" },
-  "dynazone-11-7-7": { image: label135, officialName: "11-7-7", sourceUrl: "" },
-  "dynazone-11-8-8": { image: label136, officialName: "11-8-8", sourceUrl: "" },
-  "dynazone-12-0-12": { image: label137, officialName: "12-0-12", sourceUrl: "" },
-  "dynazone-14-4-10-tree-and-shrub": { image: label138, officialName: "14-4-10 Tree and Shrub", sourceUrl: "" },
-  "dynazone-14-7-7": { image: label139, officialName: "14-7-7", sourceUrl: "" },
-  "dynazone-15-0-7": { image: label140, officialName: "15-0-7", sourceUrl: "" },
-  "dynazone-18-0-6-w-minors": { image: label141, officialName: "18-0-6 w minors", sourceUrl: "" },
-  "dynazone-18-5-9": { image: label142, officialName: "18-5-9", sourceUrl: "" },
-  "dynazone-20-0-0-with-minors": { image: label143, officialName: "20-0-0 with Minors", sourceUrl: "" },
-  "dynazone-5-0-0": { image: label144, officialName: "5-0-0", sourceUrl: "" },
-  "dynazone-5-0-20-ace": { image: label145, officialName: "5-0-20 ACE", sourceUrl: "" },
-  "dynazone-5-0-20": { image: label146, officialName: "5-0-20", sourceUrl: "" },
-  "dynazone-5-5-20": { image: label147, officialName: "5-5-20", sourceUrl: "" },
-  "dynazone-6-0-18": { image: label148, officialName: "6-0-18", sourceUrl: "" },
-  "dynazone-6-12-12": { image: label149, officialName: "6-12-12", sourceUrl: "" },
-  "dynazone-8-0-16": { image: label150, officialName: "8-0-16", sourceUrl: "" },
-  "dynazone-9-3-6-with-minors": { image: label151, officialName: "9-3-6 with Minors", sourceUrl: "" },
-  "tag-dyna-pro-lsm-0-0-2": { image: label152, officialName: "Dyna-Pro LSM 0-0-2", sourceUrl: "" },
-  "tag-dyna-pro-pca": { image: label153, officialName: "Dyna-Pro PCA", sourceUrl: "" },
-  "dyna-flo-iron-plus": { image: label154, officialName: "Iron Plus", sourceUrl: "" },
-  "tag-dyna-pro-mn-edta6": { image: label155, officialName: "Dyna Pro Mn EDTA6%", sourceUrl: "" },
-  "tag-fern-mix": { image: label156, officialName: "Fern Mix", sourceUrl: "" },
-  "tag-gv-12-0-0-6-plus": { image: label157, officialName: "GV 12-0-0-6 Plus", sourceUrl: "" },
-  "tag-jungle-juice-5-15-1": { image: label158, officialName: "Jungle Juice 5-15-1", sourceUrl: "" },
-  "tag-micro-guard": { image: label159, officialName: "Micro Guard", sourceUrl: "" },
-  "tag-nitro-gold-nutritional-1110243": { image: label160, officialName: "Nitro Gold Nutritional #1110243", sourceUrl: "" },
-  "tag-nitro-gold-nutritional-1411954": { image: label161, officialName: "Nitro Gold Nutritional #1411954", sourceUrl: "" },
-  "tag-nitro-gold-nutritional-1512368": { image: label162, officialName: "Nitro Gold Nutritional #1512368", sourceUrl: "" },
-  "tag-nitro-gold-nutritional-2616853": { image: label163, officialName: "Nitro Gold Nutritional #2616853", sourceUrl: "" },
-  "tag-nitro-gold-nutritional-93927": { image: label164, officialName: "Nitro Gold Nutritional #93927", sourceUrl: "" },
-  "tag-nitrogold-45": { image: label165, officialName: "NitroGold 45", sourceUrl: "" },
-  "tag-nitrogold-635": { image: label166, officialName: "NitroGold 635", sourceUrl: "" },
-  "tag-omega-grow-4-1-1": { image: label167, officialName: "Omega Grow 4-1-1", sourceUrl: "" },
-  "tag-plant-hero-pro-dyna-flo-8-4-8": { image: label168, officialName: "Plant Hero Pro (Dyna Flo 8-4-8)", sourceUrl: "" },
-  "soar-field-mix": { image: label169, officialName: "Field Mix", sourceUrl: "" },
-  "soar-hlb-maintenance": { image: label170, officialName: "HLB Maintenance", sourceUrl: "" },
-  "soar-hlb-plus": { image: label171, officialName: "HLB Plus", sourceUrl: "" },
-  "tag-phylo-plus": { image: label172, officialName: "pHylo Plus", sourceUrl: "" },
-  "misc-citra-guard": { image: label173, officialName: "Citra-Gard XP", sourceUrl: "" },
-  "df-0-0-15": { image: label174, officialName: "0-0-15", sourceUrl: "" },
-  "df-0-0-37": { image: label175, officialName: "0-0-37", sourceUrl: "" },
-  "misc-zinc-edta": { image: label176, officialName: "Dyna Pro Zinc EDTA", sourceUrl: "" },
-  "misc-dyna-boron": { image: label177, officialName: "Dyna-Boron 10", sourceUrl: "" },
-  "misc-dyna-phos": { image: label178, officialName: "Dyna-Phos 0-54-0", sourceUrl: "" },
-  "df-3-0-6": { image: label179, officialName: "3-0-6", sourceUrl: "" },
-  "misc-phylo": { image: label180, officialName: "pHylo", sourceUrl: "" },
+  "tag-citra-gard-2": { image: label1, officialName: "Citra-Gard 2", sourceUrl: "" },
+  "dyna-flo-zinc-9": { image: label2, officialName: "Zinc 9%", sourceUrl: "" },
+  "dyna-flo-0-0-10-8-si": { image: label3, officialName: "0-0-10 8 Si", sourceUrl: "" },
+  "dyna-flo-0-0-24": { image: label4, officialName: "0-0-24", sourceUrl: "" },
+  "dyna-flo-0-20-20": { image: label5, officialName: "0-20-20", sourceUrl: "" },
+  "dyna-flo-0-9-18": { image: label6, officialName: "0-9-18", sourceUrl: "" },
+  "dyna-flo-10-10-10": { image: label7, officialName: "10-10-10", sourceUrl: "" },
+  "dyna-flo-10-34-0-with-zinc": { image: label8, officialName: "10-34-0 with Zinc", sourceUrl: "" },
+  "dyna-flo-10-8-8": { image: label9, officialName: "10-8-8", sourceUrl: "" },
+  "dyna-flo-12-0-0-6fe-2mn-no-mg": { image: label10, officialName: "12-0-0 6Fe 2Mn no Mg", sourceUrl: "" },
+  "dyna-flo-12-0-0-6mn-2fe-plus-citric": { image: label11, officialName: "12-0-0 6Mn 2Fe Plus (Citric)", sourceUrl: "" },
+  "dyna-flo-14-7-7-plus": { image: label12, officialName: "14-7-7 Plus", sourceUrl: "" },
+  "dyna-flo-14-7-7": { image: label13, officialName: "14-7-7", sourceUrl: "" },
+  "dyna-flo-15-0-0-7ca": { image: label14, officialName: "15-0-0 7Ca", sourceUrl: "" },
+  "dyna-flo-15-0-0-8cl": { image: label15, officialName: "15-0-0 8Cl", sourceUrl: "" },
+  "dyna-flo-16-4-8": { image: label16, officialName: "16-4-8", sourceUrl: "" },
+  "dyna-flo-2-0-26-ace": { image: label17, officialName: "2-0-26 ACE", sourceUrl: "" },
+  "dyna-flo-20-0-0": { image: label18, officialName: "20-0-0", sourceUrl: "" },
+  "dyna-flo-28-0-0-5s": { image: label19, officialName: "28-0-0 5S", sourceUrl: "" },
+  "dyna-flo-3-0-5-6": { image: label20, officialName: "3-0.5-6", sourceUrl: "" },
+  "dyna-flo-32-0-0": { image: label21, officialName: "32-0-0", sourceUrl: "" },
+  "dyna-flo-4-12-0": { image: label22, officialName: "4-12-0", sourceUrl: "" },
+  "dyna-flo-4-12-12": { image: label23, officialName: "4-12-12", sourceUrl: "" },
+  "dyna-flo-4-2-8-mars-a-mix": { image: label24, officialName: "4-2-8 Mars A Mix", sourceUrl: "" },
+  "dyna-flo-4-4-10-with-amino-acids": { image: label25, officialName: "4-4-10 with Amino Acids", sourceUrl: "" },
+  "dyna-flo-5-0-1-with-minors": { image: label26, officialName: "5-0-1 with Minors", sourceUrl: "" },
+  "dyna-flo-6-0-10-palm-mix": { image: label27, officialName: "6-0-10 Palm Mix", sourceUrl: "" },
+  "dyna-flo-6-0-12-21s": { image: label28, officialName: "6-0-12 21S", sourceUrl: "" },
+  "dyna-flo-6-0-4": { image: label29, officialName: "6-0-4", sourceUrl: "" },
+  "dyna-flo-6-20-0": { image: label30, officialName: "6-20-0", sourceUrl: "" },
+  "dyna-flo-7-0-1-8-ca": { image: label31, officialName: "7-0-1 8%Ca", sourceUrl: "" },
+  "dyna-flo-7-12-1": { image: label32, officialName: "7-12-1", sourceUrl: "" },
+  "dyna-flo-7-14-7-with-minors": { image: label33, officialName: "7-14-7 with Minors", sourceUrl: "" },
+  "dyna-flo-7-4-14-w-fulvic": { image: label34, officialName: "7-4-14 w Fulvic", sourceUrl: "" },
+  "dyna-flo-8-10-8": { image: label35, officialName: "8-10-8", sourceUrl: "" },
+  "dyna-flo-9-3-6-with-minors": { image: label36, officialName: "9-3-6 with Minors", sourceUrl: "" },
+  "dyna-flo-ammonium-thiosulfate": { image: label37, officialName: "Ammonium Thiosulfate", sourceUrl: "" },
+  "dyna-flo-calcium-chloride": { image: label38, officialName: "Calcium Chloride", sourceUrl: "" },
+  "dyna-flo-calcium-thiosulfate": { image: label39, officialName: "Calcium Thiosulfate", sourceUrl: "" },
+  "dyna-flo-fe-10-iron-sulfate-solution": { image: label40, officialName: "Fe 10% (Iron Sulfate Solution)", sourceUrl: "" },
+  "dyna-flo-fe-6-iron-sulfate-solution": { image: label41, officialName: "Fe 6% (Iron Sulfate Solution)", sourceUrl: "" },
+  "dyna-flo-fish-3-1-1": { image: label42, officialName: "Fish 3-1-1", sourceUrl: "" },
+  "dyna-flo-fulvic-acid-liquid-30": { image: label43, officialName: "Fulvic Acid Liquid 30%", sourceUrl: "" },
+  "dyna-flo-humic-molasses": { image: label44, officialName: "Humic Molasses", sourceUrl: "" },
+  "dyna-flo-iron-plus-caps-3": { image: label45, officialName: "Iron Plus (CAPS +3)", sourceUrl: "" },
+  "dyna-flo-manganese-10": { image: label46, officialName: "Manganese 10%", sourceUrl: "" },
+  "dyna-flo-manganese-6": { image: label47, officialName: "Manganese 6%", sourceUrl: "" },
+  "dyna-flo-mg": { image: label48, officialName: "Mg", sourceUrl: "" },
+  "dyna-flo-molasses": { image: label49, officialName: "Molasses", sourceUrl: "" },
+  "dyna-flo-nutritional-2416060": { image: label50, officialName: "Nutritional #2416060", sourceUrl: "" },
+  "dyna-flo-nutritional-2115023": { image: label51, officialName: "Nutritional #2115023", sourceUrl: "" },
+  "dyna-flo-nutritional-12-0-0-6fe-no-mg-2516495": { image: label52, officialName: "Nutritional (12-0-0 6Fe no Mg) #2516495", sourceUrl: "" },
+  "dyna-flo-nutritional-2516496": { image: label53, officialName: "Nutritional #2516496", sourceUrl: "" },
+  "dyna-flo-sa-10": { image: label54, officialName: "SA 10%", sourceUrl: "" },
+  "dyna-flo-seaweed": { image: label55, officialName: "Seaweed", sourceUrl: "" },
+  "dyna-flo-sulfur-15-with-minors": { image: label56, officialName: "Sulfur 15% with minors", sourceUrl: "" },
+  "dyna-flo-zinc-3": { image: label57, officialName: "Zinc 3%", sourceUrl: "" },
+  "dyna-flo-zinc-chloride-solution": { image: label58, officialName: "Zinc Chloride Solution", sourceUrl: "" },
+  "dyna-flo-0-5-4": { image: label59, officialName: "0-5-4", sourceUrl: "" },
+  "dyna-gold-0-0-6-w-minors": { image: label60, officialName: "0-0-6 w minors", sourceUrl: "" },
+  "dyna-gold-0-0-7-with-minors": { image: label61, officialName: "0-0-7 with Minors", sourceUrl: "" },
+  "dyna-gold-6-0-6-w-minors": { image: label62, officialName: "6-0-6 w minors", sourceUrl: "" },
+  "dyna-gold-cal-mag": { image: label63, officialName: "Cal Mag", sourceUrl: "" },
+  "dyna-gold-cal-n-b-with-zn-for-taiwan": { image: label64, officialName: "Cal-N-B (with Zn for Taiwan)", sourceUrl: "" },
+  "dyna-gold-cane-mix": { image: label65, officialName: "Cane Mix", sourceUrl: "" },
+  "dyna-gold-chelated-micro-mix": { image: label66, officialName: "Chelated Micro Mix", sourceUrl: "" },
+  "dyna-gold-huma-sil": { image: label67, officialName: "Huma Sil", sourceUrl: "" },
+  "dyna-gold-iron-humate": { image: label68, officialName: "Iron Humate", sourceUrl: "" },
+  "dyna-gold-magnesium-with-amino-acids": { image: label69, officialName: "Magnesium with Amino Acids", sourceUrl: "" },
+  "dyna-gold-mars-b-mix": { image: label70, officialName: "Mars B Mix", sourceUrl: "" },
+  "dyna-gold-moly-5": { image: label71, officialName: "Moly 5%", sourceUrl: "" },
+  "dyna-gold-nickel-plus": { image: label72, officialName: "Nickel Plus", sourceUrl: "" },
+  "dyna-gold-nutritional-southern-gardens-b-mix-1412146": { image: label73, officialName: "Nutritional Southern Gardens B Mix #1412146", sourceUrl: "" },
+  "dyna-gold-nutritional-1712973": { image: label74, officialName: "Nutritional #1712973", sourceUrl: "" },
+  "dyna-gold-nutritional-fern-mix-1914166": { image: label75, officialName: "Nutritional Fern Mix #1914166", sourceUrl: "" },
+  "dyna-gold-nutritional-1914193": { image: label76, officialName: "Nutritional #1914193", sourceUrl: "" },
+  "dyna-gold-nutritional-1914202": { image: label77, officialName: "Nutritional #1914202", sourceUrl: "" },
+  "dyna-gold-nutritional-recover-it-1914289": { image: label78, officialName: "Nutritional (Recover-It) #1914289", sourceUrl: "" },
+  "dyna-gold-nutritional-amino-20-20-1914293": { image: label79, officialName: "Nutritional (Amino 20-20) #1914293", sourceUrl: "" },
+  "dyna-gold-nutritional-2014533": { image: label80, officialName: "Nutritional #2014533", sourceUrl: "" },
+  "dyna-gold-nutritional-2114894": { image: label81, officialName: "Nutritional #2114894", sourceUrl: "" },
+  "dyna-gold-nutritional-2315614": { image: label82, officialName: "Nutritional #2315614", sourceUrl: "" },
+  "dyna-gold-nutritional-2415857": { image: label83, officialName: "Nutritional #2415857", sourceUrl: "" },
+  "dyna-gold-nutritional-2516487": { image: label84, officialName: "Nutritional #2516487", sourceUrl: "" },
+  "dyna-gold-nutritional-058290": { image: label85, officialName: "Nutritional #058290", sourceUrl: "" },
+  "dyna-gold-nutritional-068581": { image: label86, officialName: "Nutritional #068581", sourceUrl: "" },
+  "dyna-gold-nutritional-068640": { image: label87, officialName: "Nutritional #068640", sourceUrl: "" },
+  "dyna-gold-nutritional-1311515": { image: label88, officialName: "Nutritional #1311515", sourceUrl: "" },
+  "dyna-gold-nutritional-1311523": { image: label89, officialName: "Nutritional #1311523", sourceUrl: "" },
+  "dyna-gold-nutritional-1813297": { image: label90, officialName: "Nutritional #1813297", sourceUrl: "" },
+  "dyna-gold-nutritional-2014519": { image: label91, officialName: "Nutritional #2014519", sourceUrl: "" },
+  "dyna-gold-nutritional-mzb-95307": { image: label92, officialName: "Nutritional MZB #95307", sourceUrl: "" },
+  "dyna-gold-packers-mix": { image: label93, officialName: "Packers Mix", sourceUrl: "" },
+  "dyna-green-corn-mix": { image: label94, officialName: "Corn Mix", sourceUrl: "" },
+  "dyna-green-hi-manganese-iron-combo-dyna-green-nutritional-068681": { image: label95, officialName: "Hi Manganese Iron Combo (Dyna Green Nutritional #068681)", sourceUrl: "" },
+  "dyna-green-iron-plus": { image: label96, officialName: "Iron Plus", sourceUrl: "" },
+  "dyna-green-nutritional-068681": { image: label97, officialName: "Nutritional #068681", sourceUrl: "" },
+  "dyna-green-nutritional-1813346": { image: label98, officialName: "Nutritional #1813346", sourceUrl: "" },
+  "dyna-green-nutritional-1914386": { image: label99, officialName: "Nutritional #1914386", sourceUrl: "" },
+  "dyna-green-nutritional-2014759": { image: label100, officialName: "Nutritional #2014759", sourceUrl: "" },
+  "dyna-green-palm-mix": { image: label101, officialName: "Palm Mix", sourceUrl: "" },
+  "dyna-gro-745": { image: label102, officialName: "745", sourceUrl: "" },
+  "dyna-gro-calcium-11": { image: label103, officialName: "Calcium 11%", sourceUrl: "" },
+  "dyna-gro-calcium-with-boron": { image: label104, officialName: "Calcium with Boron", sourceUrl: "" },
+  "dyna-gro-calcium-with-humic": { image: label105, officialName: "Calcium with Humic", sourceUrl: "" },
+  "dyna-gro-iron-10": { image: label106, officialName: "Iron 10%", sourceUrl: "" },
+  "dyna-gro-iron-7": { image: label107, officialName: "Iron 7%", sourceUrl: "" },
+  "dyna-gro-nitrate-mix": { image: label108, officialName: "Nitrate Mix", sourceUrl: "" },
+  "dyna-gro-nutritional-1512429": { image: label109, officialName: "Nutritional #1512429", sourceUrl: "" },
+  "dyna-gro-nutritional-1512661": { image: label110, officialName: "Nutritional #1512661", sourceUrl: "" },
+  "dyna-gro-nutritional-1713036": { image: label111, officialName: "Nutritional #1713036", sourceUrl: "" },
+  "dyna-gro-nutritional-2516181": { image: label112, officialName: "Nutritional #2516181", sourceUrl: "" },
+  "dyna-gro-nutritional-484": { image: label113, officialName: "Nutritional 484", sourceUrl: "" },
+  "tag-dyna-pro-copper-edta-6": { image: label114, officialName: "Dyna Pro Copper EDTA 6%", sourceUrl: "" },
+  "tag-dyna-pro-nutritional-2516158": { image: label115, officialName: "Dyna Pro Nutritional #2516158", sourceUrl: "" },
+  "dynazone-10-0-10-ace": { image: label116, officialName: "10-0-10 ACE", sourceUrl: "" },
+  "dynazone-10-0-3": { image: label117, officialName: "10-0-3", sourceUrl: "" },
+  "dynazone-11-7-7": { image: label118, officialName: "11-7-7", sourceUrl: "" },
+  "dynazone-11-8-8": { image: label119, officialName: "11-8-8", sourceUrl: "" },
+  "dynazone-12-0-12": { image: label120, officialName: "12-0-12", sourceUrl: "" },
+  "dynazone-14-4-10-tree-and-shrub": { image: label121, officialName: "14-4-10 Tree and Shrub", sourceUrl: "" },
+  "dynazone-14-7-7": { image: label122, officialName: "14-7-7", sourceUrl: "" },
+  "dynazone-15-0-7": { image: label123, officialName: "15-0-7", sourceUrl: "" },
+  "dynazone-18-0-6-w-minors": { image: label124, officialName: "18-0-6 w minors", sourceUrl: "" },
+  "dynazone-18-5-9": { image: label125, officialName: "18-5-9", sourceUrl: "" },
+  "dynazone-20-0-0-with-minors": { image: label126, officialName: "20-0-0 with Minors", sourceUrl: "" },
+  "dynazone-5-0-0": { image: label127, officialName: "5-0-0", sourceUrl: "" },
+  "dynazone-5-0-20-ace": { image: label128, officialName: "5-0-20 ACE", sourceUrl: "" },
+  "dynazone-5-0-20": { image: label129, officialName: "5-0-20", sourceUrl: "" },
+  "dynazone-5-5-20": { image: label130, officialName: "5-5-20", sourceUrl: "" },
+  "dynazone-6-0-18": { image: label131, officialName: "6-0-18", sourceUrl: "" },
+  "dynazone-6-12-12": { image: label132, officialName: "6-12-12", sourceUrl: "" },
+  "dynazone-8-0-16": { image: label133, officialName: "8-0-16", sourceUrl: "" },
+  "dynazone-9-3-6-with-minors": { image: label134, officialName: "9-3-6 with Minors", sourceUrl: "" },
+  "tag-dyna-pro-lsm-0-0-2": { image: label135, officialName: "Dyna-Pro LSM 0-0-2", sourceUrl: "" },
+  "tag-dyna-pro-pca": { image: label136, officialName: "Dyna-Pro PCA", sourceUrl: "" },
+  "dyna-flo-iron-plus": { image: label137, officialName: "Iron Plus", sourceUrl: "" },
+  "tag-dyna-pro-mn-edta6": { image: label138, officialName: "Dyna Pro Mn EDTA6%", sourceUrl: "" },
+  "tag-fern-mix": { image: label139, officialName: "Fern Mix", sourceUrl: "" },
+  "tag-gv-12-0-0-6-plus": { image: label140, officialName: "GV 12-0-0-6 Plus", sourceUrl: "" },
+  "tag-jungle-juice-5-15-1": { image: label141, officialName: "Jungle Juice 5-15-1", sourceUrl: "" },
+  "tag-micro-guard": { image: label142, officialName: "Micro Guard", sourceUrl: "" },
+  "tag-nitro-gold-nutritional-1110243": { image: label143, officialName: "Nitro Gold Nutritional #1110243", sourceUrl: "" },
+  "tag-nitro-gold-nutritional-1411954": { image: label144, officialName: "Nitro Gold Nutritional #1411954", sourceUrl: "" },
+  "tag-nitro-gold-nutritional-1512368": { image: label145, officialName: "Nitro Gold Nutritional #1512368", sourceUrl: "" },
+  "tag-nitro-gold-nutritional-93927": { image: label146, officialName: "Nitro Gold Nutritional #93927", sourceUrl: "" },
+  "tag-nitrogold-45": { image: label147, officialName: "NitroGold 45", sourceUrl: "" },
+  "tag-nitrogold-635": { image: label148, officialName: "NitroGold 635", sourceUrl: "" },
+  "tag-omega-grow-4-1-1": { image: label149, officialName: "Omega Grow 4-1-1", sourceUrl: "" },
+  "tag-plant-hero-pro-dyna-flo-8-4-8": { image: label150, officialName: "Plant Hero Pro (Dyna Flo 8-4-8)", sourceUrl: "" },
+  "soar-hlb-maintenance": { image: label151, officialName: "HLB Maintenance", sourceUrl: "" },
+  "soar-hlb-plus": { image: label152, officialName: "HLB Plus", sourceUrl: "" },
+  "tag-phylo-plus": { image: label153, officialName: "pHylo Plus", sourceUrl: "" },
+  "misc-citra-guard": { image: label154, officialName: "Citra-Gard XP", sourceUrl: "" },
+  "df-0-0-15": { image: label155, officialName: "0-0-15", sourceUrl: "" },
+  "df-0-0-37": { image: label156, officialName: "0-0-37", sourceUrl: "" },
+  "misc-zinc-edta": { image: label157, officialName: "Dyna Pro Zinc EDTA", sourceUrl: "" },
+  "misc-dyna-boron": { image: label158, officialName: "Dyna-Boron 10", sourceUrl: "" },
+  "misc-dyna-phos": { image: label159, officialName: "Dyna-Phos 0-54-0", sourceUrl: "" },
+  "df-3-0-6": { image: label160, officialName: "3-0-6", sourceUrl: "" },
+  "misc-phylo": { image: label161, officialName: "pHylo", sourceUrl: "" },
 };

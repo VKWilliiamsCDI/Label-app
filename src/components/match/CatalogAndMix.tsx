@@ -5,6 +5,7 @@ import { useAuth } from '@/lib/auth';
 import { usePrices, formatPrice, ProductPrice } from '@/lib/pricing';
 import { requestPrice, PriceRequestResult } from '@/lib/price-request.functions';
 import { ProductLabel } from './ProductLabel';
+import { track, trackSearch } from '@/lib/track';
 
 export function Catalog() {
   const [scope, setScope] = useState<CatalogScope>('turf');
@@ -24,11 +25,11 @@ export function Catalog() {
     <section>
       <div className="my-1.5 flex flex-wrap gap-1.5">
         {CATALOG_SCOPES.map(([key, label, hint]) => (
-          <button key={key} onClick={() => { setScope(key); setOff({}); }} title={hint} className={`rounded-lg border px-3 py-1.5 text-[13px] font-bold ${scope === key ? 'border-cdi bg-cdi text-primary-foreground' : 'border-line bg-panel'}`}>{label}</button>
+          <button key={key} onClick={() => { setScope(key); setOff({}); track('scope', { scope: key }); }} title={hint} className={`rounded-lg border px-3 py-1.5 text-[13px] font-bold ${scope === key ? 'border-cdi bg-cdi text-primary-foreground' : 'border-line bg-panel'}`}>{label}</button>
         ))}
       </div>
       <div className="my-2 mb-3.5 flex flex-wrap items-center gap-2">
-        <input value={q} onChange={e => setQ(e.target.value)} className="input w-auto min-w-[180px]" placeholder="Search product, grade, nutrient, ingredient…" />
+        <input value={q} onChange={e => { setQ(e.target.value); trackSearch(e.target.value, scope, scoped.filter(p => [p.brand, p.name, p.grade, p.derived, p.desc, p.type, p.chelate].join(' ').toLowerCase().includes(e.target.value.toLowerCase())).length); }} className="input w-auto min-w-[180px]" placeholder="Search product, grade, nutrient, ingredient…" />
         <select value={priceFilter} onChange={e => setPriceFilter(e.target.value as typeof priceFilter)} className="input w-auto text-[13px]" aria-label="Filter by pricing">
           <option value="any">Priced or not</option>
           <option value="priced">Has a list price</option>
@@ -62,7 +63,7 @@ function PriceBlock({ p, prices }: { p: Product; prices: ProductPrice[] }) {
     const accessToken = session?.access_token;
     if (!accessToken) { setResult({ ok: false, error: 'Sign in again to request a price.' }); return; }
     setBusy(true);
-    try { setResult(await requestPrice({ data: { productId: p.id, accessToken, quantity, note } })); }
+    try { setResult(await requestPrice({ data: { productId: p.id, accessToken, quantity, note } })); track('request', { kind: 'price', product_id: p.id }); }
     catch (e) { setResult({ ok: false, error: e instanceof Error ? e.message : 'Could not send the request.' }); }
     finally { setBusy(false); }
   };

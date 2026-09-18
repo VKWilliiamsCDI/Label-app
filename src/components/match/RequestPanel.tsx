@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { useAuth } from "@/lib/auth";
+import { track } from "@/lib/track";
 import {
   submitRequest,
   type RequestKind,
@@ -43,6 +44,7 @@ export function RequestPanel({
     }
     setBusy(true);
     try {
+      track("request", { kind, product_id: productId ?? null });
       setResult(
         await submitRequest({
           data: {

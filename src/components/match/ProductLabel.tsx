@@ -1,5 +1,6 @@
 import { ExternalLink, FileImage } from "lucide-react";
 import { productLabel } from "@/data/productLabels";
+import { track } from "@/lib/track";
 
 interface ProductLabelProps {
   productId: string;
@@ -39,6 +40,7 @@ export function ProductLabel({ productId, productName, compact = false }: Produc
       rel="noreferrer"
       className={`group relative block overflow-hidden border-line bg-paper ${compact ? "border-y" : "border-b"}`}
       aria-label={`Open the full ${productName} product label`}
+      onClick={() => track("label_open", { product_id: productId })}
     >
       <img
         src={label.image}

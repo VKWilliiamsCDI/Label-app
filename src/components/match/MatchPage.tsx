@@ -5,6 +5,7 @@ import { CompetitorEntry, recognizeCompetitor, toCompetitor } from '@/data/compe
 import { byId } from '@/data/products';
 import { MatchCard } from './MatchCard';
 import { RequestPanel } from './RequestPanel';
+import { track } from '@/lib/track';
 
 type Mode = 'photo' | 'paste' | 'manual';
 const MODES: [Mode, string][] = [['photo', 'Photo'], ['paste', 'Paste text'], ['manual', 'Type it in']];
@@ -45,7 +46,13 @@ export function MatchPage() {
   };
   const run = (comp: Competitor = c, entry: CompetitorEntry | null = known) => {
     if (!KEYS.some(k => comp[k] > 0)) { setWarn('Enter at least one analysis value (or tick Wetting agent).'); return; }
-    setWarn(''); setFormOpen(false); setResult(rank(comp, entry));
+    const res = rank(comp, entry);
+    setWarn(''); setFormOpen(false); setResult(res);
+    track('match', {
+      competitor: comp.name || null, recognized: entry?.id ?? null, mode,
+      weak: res.weak, top: res.list.map(r => r.p.id), scores: res.list.map(r => Math.round(r.s * 100)),
+      analysis: KEYS.filter(k => comp[k] > 0).map(k => `${k} ${fmt(comp[k])}%`).join(', ') || null,
+    });
   };
   /**
    * A label we already have on file: fill any analysis values the rep didn't

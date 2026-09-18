@@ -127,6 +127,26 @@ a code change. Run `supabase/migrations/20260918000000_requests_and_events.sql` 
 partner-portal Supabase project to create both tables with row-level security
 (partners can read prices and only their own requests).
 
+## Usage tracking and the Insights page
+
+Every meaningful action a rep takes is logged to the `events` table (fire-and-forget,
+never blocks the tool): catalog searches, catalog scope switches, label images
+opened, competitor labels matched (with the analysis, whether the library
+recognised it, the top matches and whether the match was weak), and requests sent.
+Partners can only insert their own rows; only staff read them.
+
+`/insights` (linked in the header for staff) shows, for the last 7 / 30 / 90 days:
+active partners, labels matched and the share with no close match, searches and
+label opens, requests and how many are still open, activity per day, competitor
+labels brought in, product gaps (weak matches — candidates for a new product), our
+products surfaced first, labels opened, top searches, most active partners, and the
+request queue with status.
+
+Setup: put staff emails in `STAFF_EMAILS` (comma-separated) and the project's
+`SUPABASE_SERVICE_ROLE_KEY` on the server so Insights can read every partner's
+rows. Both stay server-side. Without the service key a staff member only sees their
+own activity.
+
 ## Data
 
 - `src/data/products.ts` — the 131 CDI products (T&O and Ag lines) with guaranteed analysis, derived-from, rates and weight per gallon. Matching logic in `src/lib/matcher.ts` is byte-identical to the original tool.

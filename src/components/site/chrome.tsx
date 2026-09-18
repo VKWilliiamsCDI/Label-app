@@ -2,10 +2,15 @@ import { useAuth } from "@/lib/auth";
 import { PARTNER_DASHBOARD_URL, PARTNER_SITE } from "@/lib/supabase";
 
 function AccountControls() {
-  const { status, user, signOut } = useAuth();
+  const { status, user, staff, signOut } = useAuth();
   if (status === "signed-in" && user) {
     return (
       <>
+        {staff && (
+          <a href="/insights" className="text-[13px] font-semibold opacity-90 hover:opacity-100">
+            Insights
+          </a>
+        )}
         <span
           className="hidden max-w-[220px] truncate text-[13px] opacity-85 md:inline"
           title={user.email ?? ""}
