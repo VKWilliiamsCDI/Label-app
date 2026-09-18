@@ -8,7 +8,7 @@ import { byId } from "@/data/products";
  * A rep asks for a price on a product. If the product has a list price in
  * `product_prices`, the price is emailed straight back to the rep. If not, the
  * request is emailed to the pricing team (PRICE_REQUEST_TO — Ben and David)
- * so they can price it. Every request is logged in `price_requests`.
+ * so they can price it. Every request is logged in the `requests` table.
  *
  * Server-side env: PARTNER_SUPABASE_URL / PARTNER_SUPABASE_PUBLISHABLE_KEY
  * (VITE_ names accepted), RESEND_API_KEY, PRICE_REQUEST_TO, PRICE_REQUEST_FROM.
@@ -160,18 +160,19 @@ export const requestPrice = createServerFn({ method: "POST" })
       );
     }
 
-    const { error: insertError } = await supabase.from("price_requests").insert({
+    const { error: insertError } = await supabase.from("requests").insert({
+      kind: "price",
       requester_id: user.id,
       requester_email: user.email ?? null,
       product_id: product.id,
       product_name: productName,
-      quantity: data.quantity || null,
-      note: data.note || null,
+      subject: `Price request: ${productName}`,
+      details: { quantity: data.quantity || null, note: data.note || null, list_prices: prices },
       routed_to: routedTo,
-      status: routedTo === "rep" ? "quoted" : "new",
       emailed,
+      status: routedTo === "rep" ? "answered" : "new",
     });
-    if (insertError) console.warn("price_requests insert failed:", insertError.message);
+    if (insertError) console.warn("requests insert failed:", insertError.message);
 
     return { ok: true, routedTo, emailed, logged: !insertError, prices };
   });

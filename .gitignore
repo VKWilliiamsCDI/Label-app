@@ -31,7 +31,5 @@ dist-ssr
 *.sln
 *.sw?
 
-# Bulk label import: raw inbox files and extraction cache stay local; the script copies what the site needs.
-labels-inbox/*
-!labels-inbox/README.md
-!labels-inbox/products.example.csv
+# Bulk label import: the extraction cache is local; label files in labels-inbox/ are committed so they can be imported from any checkout.
+labels-inbox/.extracted/

@@ -118,12 +118,12 @@ filter narrows the catalog to one or the other.
    - **list price on file** → emails the current price straight back to the rep, and
    - **no list price** → emails the request to the pricing team in `PRICE_REQUEST_TO`
      (reply-to is the rep, so answering the email answers the rep).
-3. Either way the request is logged in `price_requests` with who asked, for what,
+3. Either way the request is logged in `requests` with who asked, for what,
    and where it was routed — no more forwarding through orders.
 
 Prices are maintained in the `product_prices` table (one row per product and unit,
 keyed by the product `id` from `products.ts`), so updating a price sheet never needs
-a code change. Run `supabase/migrations/20260918000000_pricing.sql` once against the
+a code change. Run `supabase/migrations/20260918000000_requests_and_events.sql` once against the
 partner-portal Supabase project to create both tables with row-level security
 (partners can read prices and only their own requests).
 
@@ -147,7 +147,9 @@ the importer read them:
 2. Get them to the repo either way:
    - zip the folder and upload it in a Claude Code session (like the codebase
      was), or
-   - copy it into `labels-inbox/` on a checkout and run the import yourself.
+   - or (for anything over the 30 MB upload limit) commit the folder into
+     `labels-inbox/` on a branch of this repo and push it — GitHub only limits
+     single files to 100 MB — then ask for the import in a session.
 3. Run `bun run import:labels` with `ANTHROPIC_API_KEY` set. Every file is read by
    Claude (guaranteed analysis, derived-from, rates, weight per gallon) and written
    to `src/data/imported/index.ts`; the label file is copied into
@@ -219,5 +221,5 @@ src/
                     competitors.ts, competitorsMore.ts (internal)
   assets/product-labels/
 scripts/import-labels.ts  bulk label import (labels-inbox/ → src/data/imported/)
-supabase/migrations/      pricing tables (product_prices, price_requests)
+supabase/migrations/      pricing tables (product_prices, requests)
 ```
