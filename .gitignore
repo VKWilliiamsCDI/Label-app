@@ -31,5 +31,9 @@ dist-ssr
 *.sln
 *.sw?
 
-# Bulk label import: the extraction cache is local; label files in labels-inbox/ are committed so they can be imported from any checkout.
-labels-inbox/.extracted/
+# Bulk label import: raw label files and caches stay local (the source folder lives in OneDrive);
+# only the generated data and resized images under src/ are committed.
+labels-inbox/*
+!labels-inbox/README.md
+!labels-inbox/products.example.csv
+__pycache__/

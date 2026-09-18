@@ -4,6 +4,7 @@ import { parseLabelText, readLabelPhoto } from '@/lib/parseLabel';
 import { CompetitorEntry, recognizeCompetitor, toCompetitor } from '@/data/competitors';
 import { byId } from '@/data/products';
 import { MatchCard } from './MatchCard';
+import { RequestPanel } from './RequestPanel';
 
 type Mode = 'photo' | 'paste' | 'manual';
 const MODES: [Mode, string][] = [['photo', 'Photo'], ['paste', 'Paste text'], ['manual', 'Type it in']];
@@ -164,6 +165,13 @@ export function MatchPage() {
                     {c.srn && <span className="chip chip-k">slow-release N</span>}{c.thio && <span className="chip chip-k">thiosulfate</span>}{c.acetate && <span className="chip chip-k">K acetate</span>}{c.chelate && <span className="chip chip-k">{c.chelate}</span>}
                   </div>
                   {result.list.map((r, i) => <MatchCard key={r.p.id} c={c} r={r} rank={i + 1} />)}
+                  <RequestPanel
+                    kind="product"
+                    title={result.weak ? 'No close match — want us to build one?' : 'Need something these don\'t cover?'}
+                    hint="Goes straight to the product team with this label's analysis attached."
+                    defaultSubject={c.name ? `Product to replace ${c.name}` : 'Product to replace a competitor label'}
+                    context={{ competitor: c.name || null, analysis: KEYS.filter(k => c[k] > 0).map(k => `${k} ${fmt(c[k])}%`).join(', ') || null, slow_release: c.srn, wetting_agent: c.wet, chelate: c.chelate || null, closest_matches: result.list.map(r => `${r.p.brand} ${r.p.name} (${Math.round(r.s * 100)})`).join('; ') }}
+                  />
                 </>
               )}
             </div>

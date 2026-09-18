@@ -10,7 +10,8 @@
     "preview": "vite preview",
     "lint": "eslint .",
     "format": "prettier --write .",
-    "import:labels": "bun scripts/import-labels.ts"
+    "import:labels": "bun scripts/import-labels.ts",
+    "labels:prepare": "python3 scripts/prepare-labels.py"
   },
   "overrides": {
     "rolldown": "1.2.1"

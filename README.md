@@ -136,32 +136,52 @@ partner-portal Supabase project to create both tables with row-level security
 
 ### Loading the label backlog (bulk import)
 
-You do not need to attach labels one at a time. Put the files in a folder and let
-the importer read them:
+You do not need to attach labels one at a time. Put the files in `labels-inbox/`
+(PDFs, Word tags, Excel or PowerPoint labels, JPG/PNG scans; subfolders are fine)
+and run two commands:
 
-1. Collect the label files (JPG/PNG/WebP photos or scans, or PDFs). Subfolders
-   are fine; name a folder `tags/` or `branded/` to set the listing for everything
-   inside it. Optionally add a `products.csv` next to them (see
-   `labels-inbox/products.example.csv`) to pin the id, brand, grade, type or
-   weight per gallon for any file — the CSV wins over what is read from the label.
-2. Get them to the repo either way:
-   - zip the folder and upload it in a Claude Code session (like the codebase
-     was), or
-   - or (for anything over the 30 MB upload limit) commit the folder into
-     `labels-inbox/` on a branch of this repo and push it — GitHub only limits
-     single files to 100 MB — then ask for the import in a session.
-3. Run `bun run import:labels` with `ANTHROPIC_API_KEY` set. Every file is read by
-   Claude (guaranteed analysis, derived-from, rates, weight per gallon) and written
-   to `src/data/imported/index.ts`; the label file is copied into
-   `src/assets/product-labels/imported/` (or `public/labels/` for PDFs).
-   Extractions are cached in `labels-inbox/.extracted/`, so re-running only pays
-   for new files. `--dry-run` lists what would be read.
-4. Review the generated file — grades, product type and turf/ag segment are the
-   fields worth a glance — then commit it together with the copied label files.
+```sh
+python3 scripts/prepare-labels.py   # needs: pip install pymupdf python-docx, plus LibreOffice for Word/Excel files
+bun run import:labels               # writes src/data/imported/ and the label images
+```
 
-Imported products appear in the catalog under their listing (branded or tag),
-in _Match a competitor_ and in the mix calculator, exactly like the hand-entered
-ones. The raw inbox is git-ignored, so only what the script copies out ships.
+**Prepare** converts Office files to PDF, renders page 1 of every file to a JPG
+(so a Word tag is viewable in the catalog exactly like a printed label), reads the
+text and parses the guaranteed analysis, weight per gallon, derived-from
+statement and slow-release units deterministically. It also works out the brand,
+product name and grade from the file name and text, and whether the file is a
+finished label, a plain tag or a printer's proof. Nothing is sent to an AI model.
+Results are cached in `labels-inbox/.extracted/`.
+
+**Import** then:
+
+- drops printer's proofs and files that are not labels,
+- collapses versions of the same product (CASE / JUG / Flat Generic / Specimen /
+  Word / PDF) to one, keeping the newest year and, within a year, the most
+  readable format (flat generic art, then specimen sheets, then container labels),
+- leaves every product already in `products.ts` untouched — the catalog holds the
+  current versions — and reports those files as skipped,
+- sets turf vs ag from the brand (CEIA / Verdant / Heron / FLITE are turf; SOAR,
+  Dyna-Flo, Dyna Gold, DynaZone, Dyna Green and Dyna-Gro are ag branded) and marks
+  unbranded files and "Tag" files as fertilizer tags,
+- writes `src/data/imported/index.ts` plus resized label images, and
+  `src/data/imported/REPORT.md` saying what was kept and what was skipped and why.
+
+Review the report and the generated file (grades, product type and turf/ag are
+the fields worth a glance), then commit them together with the copied images.
+Optional `labels-inbox/products.csv` (see `products.example.csv`) pins the id,
+brand, name, grade, listing, segment, type or weight for any file and wins over
+what was read.
+
+With `ANTHROPIC_API_KEY` set, `bun run import:labels` can instead read photos and
+scans with Claude for files that were not prepared (for example phone photos of
+competitor labels).
+
+Getting a large folder here: share a OneDrive / Google Drive / Dropbox link (the
+Claude Code environment's network access must allow that domain) or upload split
+zips under 30 MB. The raw files are git-ignored on purpose — the OneDrive folder
+stays the source of truth and only the generated data and resized images under
+`src/` are committed.
 
 ### The competitor library (internal)
 
