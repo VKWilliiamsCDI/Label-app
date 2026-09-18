@@ -1,3 +1,48 @@
+import { useAuth } from "@/lib/auth";
+import { PARTNER_DASHBOARD_URL, PARTNER_SITE } from "@/lib/supabase";
+
+function AccountControls() {
+  const { status, user, staff, signOut } = useAuth();
+  if (status === "signed-in" && user) {
+    return (
+      <>
+        {staff && (
+          <a href="/insights" className="text-[13px] font-semibold opacity-90 hover:opacity-100">
+            Insights
+          </a>
+        )}
+        <span
+          className="hidden max-w-[220px] truncate text-[13px] opacity-85 md:inline"
+          title={user.email ?? ""}
+        >
+          {user.email}
+        </span>
+        <a
+          href={PARTNER_DASHBOARD_URL}
+          className="text-[13px] font-semibold opacity-90 hover:opacity-100"
+        >
+          Partner dashboard
+        </a>
+        <button
+          type="button"
+          onClick={() => void signOut()}
+          className="rounded-sm bg-background px-4 py-2 text-sm font-semibold text-primary transition-opacity hover:opacity-90"
+        >
+          Sign out
+        </button>
+      </>
+    );
+  }
+  return (
+    <a
+      href={`${PARTNER_SITE}/find-a-rep`}
+      className="rounded-sm bg-background px-4 py-2 text-sm font-semibold text-primary transition-opacity hover:opacity-90"
+    >
+      Find a rep
+    </a>
+  );
+}
+
 export function SiteHeader() {
   return (
     <header className="bg-primary text-primary-foreground">
@@ -16,16 +61,11 @@ export function SiteHeader() {
             Liquid Nutritionals Since 1973
           </span>
         </a>
-        <nav className="flex items-center gap-6 text-sm font-medium">
+        <nav className="flex flex-wrap items-center gap-4 text-sm font-medium sm:gap-6">
           <span className="hidden border-l border-primary-foreground/30 pl-4 text-[13px] opacity-85 sm:inline">
             Product Match
           </span>
-          <a
-            href="https://chemicaldynamics.com/find-a-rep"
-            className="rounded-sm bg-background px-4 py-2 text-sm font-semibold text-primary transition-opacity hover:opacity-90"
-          >
-            Find a rep
-          </a>
+          <AccountControls />
         </nav>
       </div>
     </header>
@@ -46,14 +86,18 @@ export function SiteFooter() {
         <div>
           <p className="text-[11px] tracking-widest uppercase opacity-60">Product Match</p>
           <p className="mt-3 text-sm opacity-70">
-            Values come from product labels — always read and follow the label. Rate
-            equivalence is a nutrient-load calculation, not a recommendation.
+            Values come from product labels — always read and follow the label. Rate equivalence is
+            a nutrient-load calculation, not a recommendation.
           </p>
         </div>
         <div>
-          <p className="text-[11px] tracking-widest uppercase opacity-60">Need a hand?</p>
+          <p className="text-[11px] tracking-widest uppercase opacity-60">Partners</p>
           <p className="mt-3 text-sm opacity-70">
-            Your rep can confirm rates, tank-mix order, and availability for your account.
+            Product Match is for Chemical Dynamics partners. Manage your account at the{" "}
+            <a href={PARTNER_DASHBOARD_URL} className="underline">
+              partner dashboard
+            </a>
+            .
           </p>
         </div>
       </div>

@@ -1,13 +1,24 @@
 import { Competitor, emptyCompetitor } from '@/lib/matcher';
 
+import { MORE_COMPETITORS } from './competitorsMore';
+
 export interface CompetitorEntry {
-  id: string; brand: string; name: string; grade: string; status: string; url: string; hasData: boolean;
+  id: string; brand: string; name: string; grade: string;
+  /** Provenance. "verified" = read from the label PDF. Anything starting with "unverified" must be checked against the current label before quoting. */
+  status: string;
+  url: string; hasData: boolean;
   N?: number; P?: number; K?: number; Ca?: number; Mg?: number; S?: number; Fe?: number; Mn?: number; Zn?: number; Cu?: number; B?: number; Si?: number; Mo?: number;
-  humic?: number; fulvic?: number; seaweed?: number;
-  srn?: boolean; thio?: boolean; acetate?: boolean; chelate?: string;
+  humic?: number; fulvic?: number; seaweed?: number; molasses?: number; polyol?: number;
+  /** pounds per gallon, when the label prints it */
+  wt?: number;
+  srn?: boolean; thio?: boolean; acetate?: boolean; wet?: boolean; chelate?: string;
+  notes?: string;
+  /** CDI product ids to lead with when a rep brings in this label (curated "send them to these" picks). */
+  recommend?: string[];
 }
 
-export const COMPETITORS: readonly CompetitorEntry[] = [
+/** Library researched from label PDFs (see `status`/`url` on each entry). */
+export const BASE_COMPETITORS: readonly CompetitorEntry[] = [
  {
   "id": "howard-fertilizer-gator-perform-32-0-0",
   "brand": "Howard Fertilizer",
@@ -2239,14 +2250,65 @@ export const COMPETITORS: readonly CompetitorEntry[] = [
  }
 ];
 
+/** Everything the "Pick from library" picker offers: the researched base plus the additions in competitorsMore.ts. */
+export const COMPETITORS: readonly CompetitorEntry[] = [...BASE_COMPETITORS, ...MORE_COMPETITORS];
+
 export const COMPETITOR_BRANDS = Array.from(new Set(COMPETITORS.map(c => c.brand))).sort();
+
+export const isVerified = (e: CompetitorEntry) => /^verified/i.test(e.status);
+
+const NUTRIENT_KEYS = ['N','P','K','Ca','Mg','S','Fe','Mn','Zn','Cu','B','Si','Mo','humic','fulvic','seaweed','molasses','polyol'] as const;
 
 /** Turn a library entry into the Competitor shape the matcher expects. */
 export function toCompetitor(e: CompetitorEntry): Competitor {
   const c = emptyCompetitor();
-  const keys = ['N','P','K','Ca','Mg','S','Fe','Mn','Zn','Cu','B','Si','Mo','humic','fulvic','seaweed'] as const;
-  for (const k of keys) { const v = e[k]; if (typeof v === 'number') (c as unknown as Record<string, number>)[k] = v; }
-  c.name = `${e.brand} ${e.name}`;
-  c.srn = !!e.srn; c.thio = !!e.thio; c.acetate = !!e.acetate; c.chelate = e.chelate ?? '';
+  for (const k of NUTRIENT_KEYS) { const v = e[k]; if (typeof v === 'number') (c as unknown as Record<string, number>)[k] = v; }
+  c.name = `${e.brand} ${e.name}`.trim();
+  c.wt = typeof e.wt === 'number' ? e.wt : null;
+  c.srn = !!e.srn; c.thio = !!e.thio; c.acetate = !!e.acetate; c.wet = !!e.wet; c.chelate = e.chelate ?? '';
+  if (c.wet && !c.polyol) c.polyol = 10; // same assumption the paste parser makes for surfactants
   return c;
+}
+
+const slug = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+
+const norm = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+
+/**
+ * Recognise a label a rep photographed, pasted or typed by its product name.
+ * The library itself is never shown to reps; it only powers this lookup so a
+ * known competitor label routes to the right CDI products (see `recommend`).
+ */
+export function recognizeCompetitor(name: string): CompetitorEntry | null {
+  const n = norm(name);
+  if (n.length < 3) return null;
+  let best: { e: CompetitorEntry; score: number } | null = null;
+  for (const e of COMPETITORS) {
+    if (!e.hasData) continue;
+    const full = norm(`${e.brand} ${e.name}`), short = norm(e.name);
+    let score = 0;
+    if (n === full || n === short) score = 3;
+    else if (n.includes(short) && short.length >= 4) score = 2 + short.length / 100;
+    else if (short.includes(n) && n.length >= 6) score = 1 + n.length / 100;
+    if (score > (best?.score ?? 0)) best = { e, score };
+  }
+  return best?.e ?? null;
+}
+
+/** Reverse of toCompetitor: turn a label a rep just read (photo / paste / typed) into a library entry ready to paste into competitorsMore.ts. */
+export function toLibraryEntry(c: Competitor, brand = ''): CompetitorEntry {
+  const name = c.name.trim() || 'Unnamed product';
+  const e: CompetitorEntry = {
+    id: slug(`${brand} ${name}`) || 'new-competitor',
+    brand, name,
+    grade: `${c.N}-${c.P}-${c.K}`,
+    status: 'unverified — captured in Product Match; confirm against the current label',
+    url: '', hasData: true,
+  };
+  const out = e as unknown as Record<string, unknown>;
+  for (const k of NUTRIENT_KEYS) if (c[k] > 0) out[k] = c[k];
+  if (c.wt) e.wt = c.wt;
+  if (c.srn) e.srn = true; if (c.thio) e.thio = true; if (c.acetate) e.acetate = true; if (c.wet) e.wet = true;
+  if (c.chelate) e.chelate = c.chelate;
+  return e;
 }

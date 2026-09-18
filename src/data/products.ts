@@ -1,3 +1,6 @@
+import { FERTILIZER_TAGS } from './fertilizerTags';
+import { IMPORTED_PRODUCTS } from './imported';
+
 // Auto-generated from the CDI product dataset (T&O Label Book May 2026 + chemicaldynamics.com brand pages).
 // Percentages are label guaranteed-analysis values (% by weight). wt = pounds per gallon (null = TBD).
 
@@ -5,8 +8,36 @@ export type Brand = 'CEIA' | 'Verdant' | 'Heron' | 'FLITE' | 'Dyna-Flo' | 'DynaZ
 export type Segment = 'tno' | 'ag';
 export type ProductType = 'starter' | 'humic' | 'carbon-biostim' | 'n-k' | 'npk-micro' | 'potassium' | 'n-iron' | 'micro' | 'ornamental' | 'silica' | 'biostim' | 'iron' | 'calcium' | 'nitrogen' | 'npk' | 'pk' | 'wetting-agent' | 'adjuvant';
 
+/**
+ * How a product is offered:
+ *  - 'branded' — carries a CDI brand label (CEIA, Verdant, Heron, FLITE, Dyna-Flo, …). Default.
+ *  - 'tag'     — sold on a plain fertilizer tag (bulk / private-label grades). Lives in fertilizerTags.ts.
+ */
+export type Listing = 'branded' | 'tag';
+
+/** Catalog views a rep can switch between. */
+export type CatalogScope = 'turf' | 'ag' | 'branded' | 'tags' | 'all';
+export const CATALOG_SCOPES: [CatalogScope, string, string][] = [
+  ['turf', 'Turf label book', 'Branded Turf & Ornamental labels'],
+  ['ag', 'Ag branded', 'Branded agriculture labels'],
+  ['branded', 'All branded', 'Every CDI-branded product'],
+  ['tags', 'Fertilizer tags', 'Grades sold on a plain fertilizer tag'],
+  ['all', 'Everything', 'The whole database — branded and tags'],
+];
+export const inScope = (p: Product, scope: CatalogScope) => {
+  const listing = p.listing ?? 'branded';
+  switch (scope) {
+    case 'turf': return listing === 'branded' && p.segment === 'tno';
+    case 'ag': return listing === 'branded' && p.segment === 'ag';
+    case 'branded': return listing === 'branded';
+    case 'tags': return listing === 'tag';
+    default: return true;
+  }
+};
+
 export interface Product {
   id: string; brand: Brand; name: string; grade: string; type: ProductType; segment: Segment;
+  listing?: Listing;
   /** id of the Turf & Ornamental label that carries the same formulation (ag products only) */
   tno_equiv: string | null;
   wt: number | null;
@@ -32,7 +63,8 @@ export const TYPE_LABEL: Record<ProductType, string> = {
   biostim: 'Biostimulant', iron: 'Iron', calcium: 'Calcium', nitrogen: 'Nitrogen', npk: 'NPK', pk: 'P + K', 'wetting-agent': 'Wetting agent', adjuvant: 'Spray adjuvant',
 };
 
-export const PRODUCTS: Product[] = [
+/** CDI-branded products from the label book and brand pages. Fertilizer tags live in fertilizerTags.ts. */
+export const BRANDED_PRODUCTS: Product[] = [
  {
   "id": "ceia-bio-drive",
   "brand": "CEIA",
@@ -2237,6 +2269,7 @@ export const PRODUCTS: Product[] = [
   "wt": null,
   "rates": "Per label.",
   "id": "df-0-0-15",
+  "listing": "tag",
   "brand": "Dyna-Flo",
   "name": "0-0-15 Potassium Chloride",
   "grade": "0-0-15",
@@ -2319,6 +2352,7 @@ export const PRODUCTS: Product[] = [
   "wt": null,
   "rates": "Per label.",
   "id": "df-0-0-37",
+  "listing": "tag",
   "brand": "Dyna-Flo",
   "name": "0-0-37 Liquid KOH",
   "grade": "0-0-37",
@@ -2360,6 +2394,7 @@ export const PRODUCTS: Product[] = [
   "wt": null,
   "rates": "Per label.",
   "id": "df-3-0-6",
+  "listing": "tag",
   "brand": "Dyna-Flo",
   "name": "3-0-6 Bulk",
   "grade": "3-0-6",
@@ -5405,5 +5440,8 @@ export const PRODUCTS: Product[] = [
   "tno_equiv": null
  }
 ] as Product[];
+
+/** Everything the catalog, matcher and mix calculator see: branded products plus fertilizer tags. */
+export const PRODUCTS: Product[] = [...BRANDED_PRODUCTS, ...FERTILIZER_TAGS, ...IMPORTED_PRODUCTS];
 
 export const byId = (id: string) => PRODUCTS.find(p => p.id === id);

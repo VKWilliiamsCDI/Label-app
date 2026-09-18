@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
 import { MatchPage } from "@/components/match/MatchPage";
 import { Catalog, MixCalculator } from "@/components/match/CatalogAndMix";
+import { RequireAuth } from "@/lib/auth";
 
 const TITLE = "Product Match — Chemical Dynamics";
 const DESCRIPTION =
@@ -14,8 +15,9 @@ export const Route = createFileRoute("/")({
       { name: "description", content: DESCRIPTION },
       { property: "og:title", content: TITLE },
       { property: "og:description", content: DESCRIPTION },
-       { property: "og:type", content: "website" },
-       { name: "twitter:card", content: "summary_large_image" },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+      { name: "robots", content: "noindex" },
     ],
   }),
   component: Index,
@@ -30,6 +32,14 @@ const TABS: [Tab, string][] = [
 ];
 
 function Index() {
+  return (
+    <RequireAuth>
+      <ProductMatch />
+    </RequireAuth>
+  );
+}
+
+function ProductMatch() {
   const [tab, setTab] = useState<Tab>("match");
 
   return (

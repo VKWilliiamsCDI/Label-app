@@ -1,9 +1,14 @@
 import { useRef, useState } from 'react';
 import { Competitor, emptyCompetitor, KEYS, NUT, NPFI, NUT_LABEL, NPFI_LABEL, pickMatches, typeLabel, fmt, Scored } from '@/lib/matcher';
 import { parseLabelText, readLabelPhoto } from '@/lib/parseLabel';
+import { CompetitorEntry, recognizeCompetitor, toCompetitor } from '@/data/competitors';
+import { byId } from '@/data/products';
 import { MatchCard } from './MatchCard';
+import { RequestPanel } from './RequestPanel';
+import { track } from '@/lib/track';
 
 type Mode = 'photo' | 'paste' | 'manual';
+const MODES: [Mode, string][] = [['photo', 'Photo'], ['paste', 'Paste text'], ['manual', 'Type it in']];
 
 const Icon = ({ d }: { d: string }) => (
   <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className="text-cdi" dangerouslySetInnerHTML={{ __html: d }} />
@@ -23,21 +28,50 @@ export function MatchPage() {
   const [warn, setWarn] = useState('');
   const [result, setResult] = useState<{ list: Scored[]; ct: string; weak: boolean } | null>(null);
   const [formOpen, setFormOpen] = useState(false);
+  const [known, setKnown] = useState<CompetitorEntry | null>(null);
   const fileRef = useRef<HTMLInputElement>(null);
   const photoEnabled = true;
 
   const set = <K extends keyof Competitor>(k: K, v: Competitor[K]) => setC(prev => ({ ...prev, [k]: v }));
   const start = (m: Mode) => { setMode(m); setFormOpen(m === 'manual'); if (m === 'photo') fileRef.current?.click(); };
-  const reset = () => { setMode(null); setC(emptyCompetitor()); setPaste(''); setPhoto(null); setResult(null); setWarn(''); window.scrollTo({ top: 0, behavior: 'smooth' }); };
+  const reset = () => { setMode(null); setC(emptyCompetitor()); setPaste(''); setPhoto(null); setResult(null); setWarn(''); setKnown(null); window.scrollTo({ top: 0, behavior: 'smooth' }); };
 
-  const run = (comp: Competitor = c) => {
-    if (!KEYS.some(k => comp[k] > 0)) { setWarn('Enter at least one analysis value (or tick Wetting agent).'); return; }
-    setWarn(''); setFormOpen(false); setResult(pickMatches(comp));
+  /** Rank matches; if the label is one we already know, lead with the curated CDI picks. */
+  const rank = (comp: Competitor, entry: CompetitorEntry | null) => {
+    const res = pickMatches(comp);
+    const picks = (entry?.recommend ?? []).map(byId).filter((p): p is NonNullable<typeof p> => !!p);
+    if (!picks.length) return res;
+    const pinned = picks.map(p => res.list.find(r => r.p.id === p.id) ?? { p, s: 1, shape: 1, mag: 1, ct: res.ct });
+    return { ...res, list: [...pinned, ...res.list.filter(r => !picks.some(p => p.id === r.p.id))].slice(0, 4), weak: false };
   };
-  const runPaste = () => { const parsed = parseLabelText(paste); setC(parsed); run(parsed); };
+  const run = (comp: Competitor = c, entry: CompetitorEntry | null = known) => {
+    if (!KEYS.some(k => comp[k] > 0)) { setWarn('Enter at least one analysis value (or tick Wetting agent).'); return; }
+    const res = rank(comp, entry);
+    setWarn(''); setFormOpen(false); setResult(res);
+    track('match', {
+      competitor: comp.name || null, recognized: entry?.id ?? null, mode,
+      weak: res.weak, top: res.list.map(r => r.p.id), scores: res.list.map(r => Math.round(r.s * 100)),
+      analysis: KEYS.filter(k => comp[k] > 0).map(k => `${k} ${fmt(comp[k])}%`).join(', ') || null,
+    });
+  };
+  /**
+   * A label we already have on file: fill any analysis values the rep didn't
+   * supply from the library and remember the entry so its CDI picks lead.
+   */
+  const recognise = (parsed: Competitor): [Competitor, CompetitorEntry | null] => {
+    const entry = recognizeCompetitor(parsed.name);
+    if (!entry) return [parsed, null];
+    const lib = toCompetitor(entry);
+    const merged: Competitor = { ...lib, ...parsed, wt: parsed.wt ?? lib.wt };
+    for (const k of KEYS) if (!(parsed[k] > 0) && lib[k] > 0) merged[k] = lib[k];
+    if (!KEYS.some(k => parsed[k] > 0)) Object.assign(merged, { srn: lib.srn, thio: lib.thio, acetate: lib.acetate, wet: lib.wet, chelate: lib.chelate || parsed.chelate });
+    return [merged, entry];
+  };
+  const runParsed = (parsed: Competitor) => { const [comp, entry] = recognise(parsed); setKnown(entry); setC(comp); run(comp, entry); };
+  const runPaste = () => runParsed(parseLabelText(paste));
   const runPhoto = async () => {
     if (!photo) return; setBusy(true); setWarn('');
-    try { const parsed = await readLabelPhoto(photo); setC(parsed); run(parsed); }
+    try { runParsed(await readLabelPhoto(photo)); }
     catch (e) { setWarn(e instanceof Error && e.message !== 'unreadable' ? e.message : 'Could not read the label. Retake closer and in focus, or paste the text.'); }
     finally { setBusy(false); }
   };
@@ -65,9 +99,9 @@ export function MatchPage() {
           <div className="grid items-start gap-6 md:grid-cols-[minmax(300px,380px)_1fr]">
             <div className="panel">
               <div className="mx-4 mt-4 flex gap-1.5">
-                {(['photo', 'paste', 'manual'] as Mode[]).map(m => (
+                {MODES.map(([m, label]) => (
                   <button key={m} onClick={() => { setMode(m); setFormOpen(m === 'manual'); }} className={`flex-1 rounded-lg border px-1 py-1.5 text-[13px] font-semibold ${mode === m ? 'border-cdi bg-cdi-soft text-ink' : 'border-line text-ink-2'}`}>
-                    {m === 'photo' ? 'Photo' : m === 'paste' ? 'Paste text' : 'Type it in'}
+                    {label}
                   </button>
                 ))}
               </div>
@@ -118,7 +152,7 @@ export function MatchPage() {
                     <Field label="Their rate (oz/1,000)"><input className="input" type="number" step="0.5" value={c.rate} onChange={e => set('rate', +e.target.value || 6)} /></Field>
                   </div>
                   <div className="mt-2.5 text-[13px]"><Check label="Turf & Ornamental only" checked={c.tnoOnly} onChange={v => { set('tnoOnly', v); if (result) run({ ...c, tnoOnly: v }); }} /></div>
-                  <button className="btn-primary mt-3" onClick={() => run()}>Find matches</button>
+                  <button className="btn-primary mt-3" onClick={() => runParsed(c)}>Find matches</button>
                 </details>
               </div>
             </div>
@@ -127,12 +161,24 @@ export function MatchPage() {
               {result && (
                 <>
                   <h2 className="text-[22px] font-extrabold tracking-tight">{c.name || 'This product'} → {result.list.length} {result.list.length === 1 ? 'match' : 'matches'}</h2>
-                  <p className="mb-4 text-sm text-ink-2">{typeLabel(result.ct as never)}{result.weak ? ' · no close analog — nearest fits shown' : ''}</p>
+                  <p className="mb-2 text-sm text-ink-2">{typeLabel(result.ct as never)}{result.weak ? ' · no close analog — nearest fits shown' : ''}</p>
+                  {known && (
+                    <p className="mb-2 rounded-lg bg-cdi-soft px-2.5 py-2 text-[13px]">
+                      Known label: <b>{known.brand} {known.name}</b>{known.grade ? ` (${known.grade})` : ''}.{known.recommend?.length ? ' Leading with the Chemical Dynamics products we recommend against it.' : ''}
+                    </p>
+                  )}
                   <div className="mb-4 flex flex-wrap gap-1.5">
                     {KEYS.filter(k => c[k] > 0).map(k => <span key={k} className="chip">{(NUT_LABEL as Record<string, string>)[k] ?? (NPFI_LABEL as Record<string, string>)[k]} {fmt(c[k])}%</span>)}
                     {c.srn && <span className="chip chip-k">slow-release N</span>}{c.thio && <span className="chip chip-k">thiosulfate</span>}{c.acetate && <span className="chip chip-k">K acetate</span>}{c.chelate && <span className="chip chip-k">{c.chelate}</span>}
                   </div>
                   {result.list.map((r, i) => <MatchCard key={r.p.id} c={c} r={r} rank={i + 1} />)}
+                  <RequestPanel
+                    kind="product"
+                    title={result.weak ? 'No close match — want us to build one?' : 'Need something these don\'t cover?'}
+                    hint="Goes straight to the product team with this label's analysis attached."
+                    defaultSubject={c.name ? `Product to replace ${c.name}` : 'Product to replace a competitor label'}
+                    context={{ competitor: c.name || null, analysis: KEYS.filter(k => c[k] > 0).map(k => `${k} ${fmt(c[k])}%`).join(', ') || null, slow_release: c.srn, wetting_agent: c.wet, chelate: c.chelate || null, closest_matches: result.list.map(r => `${r.p.brand} ${r.p.name} (${Math.round(r.s * 100)})`).join('; ') }}
+                  />
                 </>
               )}
             </div>
