@@ -1,0 +1,355 @@
+/* Label Studio builder. Plain CSS (no Tailwind) so the same component also runs as a standalone page. */
+.lsb {
+  --lsb-bg: #f3f4f6;
+  --lsb-panel: #ffffff;
+  --lsb-ink: #0b1f4b;
+  --lsb-muted: #56627a;
+  --lsb-line: #d6dbe3;
+  --lsb-brand: #0b1f4b;
+  --lsb-on-brand: #ffffff;
+  --lsb-warn-bg: #fff4e0;
+  --lsb-warn: #7a4a00;
+  --lsb-err: #b3261e;
+  --lsb-ok: #177530;
+  display: grid;
+  grid-template-columns: minmax(0, 380px) minmax(0, 1fr);
+  gap: 20px;
+  align-items: start;
+  color: var(--lsb-ink);
+  font:
+    15px/1.45 "Red Hat Text",
+    system-ui,
+    sans-serif;
+}
+.lsb * {
+  box-sizing: border-box;
+  min-width: 0;
+}
+.lsb-form {
+  display: grid;
+  gap: 12px;
+}
+.lsb-card {
+  background: var(--lsb-panel);
+  border: 1px solid var(--lsb-line);
+  border-radius: 12px;
+  padding: 14px 16px;
+}
+.lsb-card h2 {
+  font:
+    700 17px/1.2 "Red Hat Display",
+    system-ui,
+    sans-serif;
+  margin: 0 0 8px;
+  display: inline;
+}
+.lsb-card > h2 {
+  display: block;
+}
+.lsb-card summary {
+  cursor: pointer;
+}
+.lsb label {
+  display: block;
+  font-weight: 600;
+  font-size: 13px;
+  margin: 10px 0 4px;
+}
+.lsb input:not([type]),
+.lsb input[inputmode],
+.lsb select,
+.lsb-colors input:not([type="color"]) {
+  width: 100%;
+  font:
+    16px "Red Hat Text",
+    system-ui,
+    sans-serif;
+  padding: 8px 10px;
+  border: 1px solid var(--lsb-line);
+  border-radius: 8px;
+  background: #fff;
+  color: var(--lsb-ink);
+}
+.lsb input[type="file"] {
+  font-size: 14px;
+  width: 100%;
+}
+.lsb input[aria-invalid="true"] {
+  border-color: var(--lsb-err);
+}
+.lsb-hint {
+  color: var(--lsb-muted);
+  font-size: 13px;
+  margin: 6px 0 0;
+}
+.lsb-err {
+  color: var(--lsb-err);
+  font-size: 13.5px;
+  margin: 8px 0 0;
+}
+.lsb-ok {
+  color: var(--lsb-ok);
+  font-size: 13.5px;
+  margin: 8px 0 0;
+}
+.lsb details > summary {
+  font-weight: 600;
+  font-size: 14px;
+  margin-top: 10px;
+}
+.lsb-card > details > summary {
+  margin-top: 12px;
+}
+.lsb-logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 8px;
+  font-size: 13px;
+  color: var(--lsb-muted);
+  flex-wrap: wrap;
+}
+.lsb-logo img {
+  height: 44px;
+  max-width: 140px;
+  object-fit: contain;
+  background: repeating-conic-gradient(#e6e6e6 0 25%, #fff 0 50%) 0 0 / 12px 12px;
+  border-radius: 6px;
+  padding: 3px;
+}
+.lsb-link {
+  background: none;
+  border: 0;
+  color: var(--lsb-brand);
+  text-decoration: underline;
+  cursor: pointer;
+  font: inherit;
+}
+.lsb-swatches {
+  display: grid;
+  gap: 6px;
+  margin-top: 8px;
+}
+.lsb-swatch {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font:
+    13px ui-monospace,
+    monospace;
+}
+.lsb-swatch i {
+  width: 22px;
+  height: 22px;
+  border-radius: 5px;
+  border: 1px solid var(--lsb-line);
+  flex: none;
+}
+.lsb-swatch button {
+  margin-left: auto;
+  font:
+    600 12px "Red Hat Text",
+    system-ui,
+    sans-serif;
+  padding: 4px 8px;
+  border-radius: 6px;
+  border: 1px solid var(--lsb-line);
+  background: #fff;
+  cursor: pointer;
+  color: var(--lsb-ink);
+}
+.lsb-swatch button + button {
+  margin-left: 0;
+}
+.lsb-colors {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 10px;
+}
+.lsb-colors span {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+.lsb-colors input[type="color"] {
+  width: 40px;
+  height: 38px;
+  padding: 2px;
+  border: 1px solid var(--lsb-line);
+  border-radius: 8px;
+  background: #fff;
+  flex: none;
+}
+.lsb-two {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 10px;
+}
+.lsb-seg {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.lsb-seg button {
+  text-align: left;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--lsb-line);
+  background: #fff;
+  cursor: pointer;
+  color: var(--lsb-ink);
+  font: inherit;
+}
+.lsb-seg button b {
+  display: block;
+  font-size: 16px;
+}
+.lsb-seg button small {
+  color: var(--lsb-muted);
+  font-size: 12.5px;
+}
+.lsb-seg button[aria-checked="true"] {
+  border: 2px solid var(--lsb-brand);
+  background: #eef2fb;
+}
+.lsb-check {
+  display: flex !important;
+  gap: 8px;
+  align-items: flex-start;
+  font-weight: 500 !important;
+}
+.lsb-check input {
+  margin-top: 3px;
+}
+.lsb fieldset {
+  border: 0;
+  padding: 0;
+  margin: 10px 0 0;
+}
+.lsb legend {
+  font-weight: 600;
+  font-size: 13px;
+  margin-bottom: 4px;
+}
+.lsb-benefit {
+  display: grid;
+  grid-template-columns: 110px minmax(0, 1fr) minmax(0, 1fr);
+  gap: 6px;
+  margin-bottom: 6px;
+}
+.lsb-benefit select,
+.lsb-benefit input {
+  font-size: 14px !important;
+  padding: 6px 8px !important;
+}
+.lsb-out {
+  position: sticky;
+  top: 12px;
+  display: grid;
+  gap: 10px;
+}
+.lsb-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+.lsb-toggles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+}
+.lsb-toggles label {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  margin: 0;
+  font-weight: 500;
+}
+.lsb-primary {
+  font:
+    700 15px "Red Hat Text",
+    system-ui,
+    sans-serif;
+  min-height: 44px;
+  padding: 0 20px;
+  border-radius: 10px;
+  border: 0;
+  background: var(--lsb-brand);
+  color: var(--lsb-on-brand);
+  cursor: pointer;
+}
+.lsb-primary:disabled {
+  opacity: 0.6;
+  cursor: progress;
+}
+.lsb-sheets {
+  display: grid;
+  gap: 12px;
+  background: #9aa3ad;
+  border-radius: 12px;
+  padding: 14px;
+}
+.lsb-sheets.lsb-tall {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+}
+.lsb-sheets figure {
+  margin: 0;
+}
+.lsb-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.25);
+}
+.lsb-sheets figcaption {
+  color: #fff;
+  font-size: 13px;
+  margin-top: 6px;
+}
+.lsb-checks {
+  background: var(--lsb-panel);
+  border: 1px solid var(--lsb-line);
+  border-radius: 12px;
+  padding: 12px 14px;
+}
+.lsb-checks h3 {
+  font-size: 14px;
+  margin: 0 0 8px;
+}
+.lsb-checks ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 6px;
+}
+.lsb-checks li {
+  background: var(--lsb-warn-bg);
+  color: var(--lsb-warn);
+  border-radius: 8px;
+  padding: 7px 10px;
+  font-size: 13px;
+  line-height: 1.4;
+}
+@media (max-width: 980px) {
+  .lsb {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .lsb-out {
+    position: static;
+    order: -1;
+  }
+}
+@media (max-width: 640px) {
+  .lsb-sheets.lsb-tall {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .lsb-benefit {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+  .lsb-benefit select {
+    grid-column: 1 / -1;
+  }
+}

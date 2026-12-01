@@ -24,6 +24,7 @@ export const Route = createFileRoute("/label-studio")({
 });
 
 const TABS = [
+  { to: "/label-studio/new", label: "Build a label", exact: false },
   { to: "/label-studio", label: "Jobs", exact: true },
   { to: "/label-studio/fixtures", label: "Fixtures", exact: false },
 ] as const;

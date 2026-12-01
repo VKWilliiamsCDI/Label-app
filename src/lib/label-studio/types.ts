@@ -53,7 +53,8 @@ export interface LabelContent {
   description: string | null;
   warranty_text: string | null;
   precautionary: Precautionary;
-  signal_word: "DANGER" | "WARNING" | "CAUTION" | null;
+  /** DANGER | WARNING | CAUTION; a bracketed stand-in in builder drafts */
+  signal_word: string | null;
   hazard_statements: string[];
   /** GHS codes, e.g. "GHS07" */
   ghs_pictograms: string[];

@@ -1,0 +1,202 @@
+<title>CDI Label Studio</title>
+<meta name="claude:viewport-fit-sides" content="cover" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link
+  rel="stylesheet"
+  href="https://fonts.googleapis.com/css2?family=Arimo:wght@400;700&family=Red+Hat+Display:wght@700&family=Red+Hat+Text:wght@400;500;600;700&display=swap"
+/>
+<style>
+  /* VOICE work: an internal prepress tool for CDI marketing
+   IDEA a printer's proofing bench: form on the left, the label on a grey proof board on the right
+   PICTURE the generated label itself, true proportions, as large as the screen allows
+   COLOUR proof-grey ground, white panels, oxford blue #0b1f4b for chrome and the one primary button
+   TYPE Red Hat Display 700 + Red Hat Text; label text is Arimo (Helvetica metrics, matches the PDF)
+   LAYOUT lock card centred; unlocked: form column 380px + preview; stacked with preview first under 980px */
+  :root {
+    color-scheme: light;
+    --bg: #e9ebee;
+    --panel: #fff;
+    --ink: #0b1f4b;
+    --muted: #4a5670;
+    --line: #cfd5de;
+    --brand: #0b1f4b;
+    --err: #b3261e;
+  }
+  * {
+    box-sizing: border-box;
+    min-width: 0;
+  }
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font:
+      16px/1.5 "Red Hat Text",
+      system-ui,
+      sans-serif;
+    overflow-x: clip;
+    margin: 0;
+  }
+  .band {
+    padding-block: clamp(16px, 3vw, 32px);
+    padding-left: max(4vw, 16px, env(safe-area-inset-left, 0px));
+    padding-right: max(4vw, 16px, env(safe-area-inset-right, 0px));
+    max-width: 1500px;
+    margin: 0 auto;
+  }
+  h1 {
+    font:
+      700 clamp(28px, 3.5vw, 40px)/1.05 "Red Hat Display",
+      system-ui,
+      sans-serif;
+    letter-spacing: -0.02em;
+    margin: 0 0 4px;
+  }
+  .lede {
+    color: var(--muted);
+    margin: 0 0 18px;
+    max-width: 72ch;
+    font-size: 15px;
+  }
+  .lock {
+    max-width: 420px;
+    margin: clamp(24px, 8vh, 96px) auto 0;
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 28px;
+  }
+  .lock h2 {
+    font:
+      700 22px/1.2 "Red Hat Display",
+      system-ui,
+      sans-serif;
+    margin: 0 0 6px;
+  }
+  .lock p {
+    margin: 0 0 18px;
+    color: var(--muted);
+    font-size: 15px;
+  }
+  .lock label {
+    display: block;
+    font-weight: 600;
+    font-size: 14px;
+    margin-bottom: 6px;
+  }
+  .row {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  #pw {
+    flex: 1 1 200px;
+    font:
+      16px "Red Hat Text",
+      system-ui,
+      sans-serif;
+    padding: 11px 12px;
+    border: 1px solid var(--line);
+    border-radius: 9px;
+    background: #fff;
+    color: var(--ink);
+  }
+  #pw:focus {
+    outline: 2px solid var(--brand);
+    outline-offset: 1px;
+  }
+  #go {
+    font:
+      600 15px "Red Hat Text",
+      system-ui,
+      sans-serif;
+    min-height: 44px;
+    padding: 0 18px;
+    border-radius: 9px;
+    border: 0;
+    background: var(--brand);
+    color: #fff;
+    cursor: pointer;
+  }
+  .err {
+    color: var(--err);
+    font-size: 14px;
+    margin: 10px 0 0;
+    min-height: 1.4em;
+  }
+</style>
+
+<div class="band">
+  <h1>CDI Label Studio</h1>
+  <p class="lede">
+    Pick a product, add the partner's logo and colors, choose Tall or Squat, and download the label
+    as a PDF proof.
+  </p>
+
+  <form class="lock" id="lock" autocomplete="off">
+    <h2>Enter the password</h2>
+    <p>The builder is encrypted and only opens with the password.</p>
+    <label for="pw">Password</label>
+    <div class="row">
+      <input type="password" id="pw" required autofocus />
+      <button type="submit" id="go">Open</button>
+    </div>
+    <p class="err" id="err" role="alert"></p>
+  </form>
+
+  <div id="lsb-root"></div>
+</div>
+
+<script>
+  {
+    const SALT = "__SALT__",
+      IV = "__IV__",
+      CT = "__CT__";
+    const b64 = (s) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0));
+    const form = document.getElementById("lock");
+    const err = document.getElementById("err");
+    const go = document.getElementById("go");
+    async function unlock(pw) {
+      const base = await crypto.subtle.importKey(
+        "raw",
+        new TextEncoder().encode(pw),
+        "PBKDF2",
+        false,
+        ["deriveKey"],
+      );
+      const key = await crypto.subtle.deriveKey(
+        { name: "PBKDF2", salt: b64(SALT), iterations: 250000, hash: "SHA-256" },
+        base,
+        { name: "AES-GCM", length: 256 },
+        false,
+        ["decrypt"],
+      );
+      return JSON.parse(
+        new TextDecoder().decode(
+          await crypto.subtle.decrypt({ name: "AES-GCM", iv: b64(IV) }, key, b64(CT)),
+        ),
+      );
+    }
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      err.textContent = "";
+      go.disabled = true;
+      go.textContent = "Opening…";
+      let app;
+      try {
+        app = await unlock(document.getElementById("pw").value);
+      } catch {
+        err.textContent = "That password didn't work. Check it and try again.";
+        go.disabled = false;
+        go.textContent = "Open";
+        return;
+      }
+      const style = document.createElement("style");
+      style.textContent = app.css;
+      document.head.append(style);
+      form.hidden = true;
+      const s = document.createElement("script");
+      s.textContent = app.js;
+      document.body.append(s);
+    });
+  }
+</script>

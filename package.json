@@ -12,7 +12,8 @@
     "format": "prettier --write .",
     "import:labels": "bun scripts/import-labels.ts",
     "labels:prepare": "python3 scripts/prepare-labels.py",
-    "studio:seed": "bun scripts/label-studio-seed.ts"
+    "studio:seed": "bun scripts/label-studio-seed.ts",
+    "studio:page": "bun scripts/studio-page/build.ts"
   },
   "overrides": {
     "rolldown": "1.2.1"

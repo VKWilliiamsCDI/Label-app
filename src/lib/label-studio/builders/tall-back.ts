@@ -59,7 +59,7 @@ const directions: Builder = (input, inner, zone, palette) => {
   return { blocks: [{ box: inner, paras, color: WHITE }], warnings };
 };
 
-function gaParas(rows: GaRow[], size: number): Para[] {
+export function gaParas(rows: GaRow[], size: number): Para[] {
   const out: Para[] = [];
   for (const r of rows) {
     const name = r.symbol ? `${r.nutrient} (${r.symbol})` : r.nutrient;

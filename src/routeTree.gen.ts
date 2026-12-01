@@ -15,6 +15,7 @@ import { Route as LabelStudioRouteImport } from './routes/label-studio'
 import { Route as LoginRouteImport } from './routes/login'
 import { Route as LabelStudioIndexRouteImport } from './routes/label-studio.index'
 import { Route as LabelStudioFixturesRouteImport } from './routes/label-studio.fixtures'
+import { Route as LabelStudioNewRouteImport } from './routes/label-studio.new'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -46,6 +47,11 @@ const LabelStudioFixturesRoute = LabelStudioFixturesRouteImport.update({
   path: '/fixtures',
   getParentRoute: () => LabelStudioRoute,
 } as any)
+const LabelStudioNewRoute = LabelStudioNewRouteImport.update({
+  id: '/new',
+  path: '/new',
+  getParentRoute: () => LabelStudioRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -53,6 +59,7 @@ export interface FileRoutesByFullPath {
   '/label-studio': typeof LabelStudioRouteWithChildren
   '/login': typeof LoginRoute
   '/label-studio/fixtures': typeof LabelStudioFixturesRoute
+  '/label-studio/new': typeof LabelStudioNewRoute
   '/label-studio/': typeof LabelStudioIndexRoute
 }
 export interface FileRoutesByTo {
@@ -60,6 +67,7 @@ export interface FileRoutesByTo {
   '/insights': typeof InsightsRoute
   '/login': typeof LoginRoute
   '/label-studio/fixtures': typeof LabelStudioFixturesRoute
+  '/label-studio/new': typeof LabelStudioNewRoute
   '/label-studio': typeof LabelStudioIndexRoute
 }
 export interface FileRoutesById {
@@ -69,6 +77,7 @@ export interface FileRoutesById {
   '/label-studio': typeof LabelStudioRouteWithChildren
   '/login': typeof LoginRoute
   '/label-studio/fixtures': typeof LabelStudioFixturesRoute
+  '/label-studio/new': typeof LabelStudioNewRoute
   '/label-studio/': typeof LabelStudioIndexRoute
 }
 export interface FileRouteTypes {
@@ -79,9 +88,16 @@ export interface FileRouteTypes {
     | '/label-studio'
     | '/login'
     | '/label-studio/fixtures'
+    | '/label-studio/new'
     | '/label-studio/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/insights' | '/login' | '/label-studio/fixtures' | '/label-studio'
+  to:
+    | '/'
+    | '/insights'
+    | '/login'
+    | '/label-studio/fixtures'
+    | '/label-studio/new'
+    | '/label-studio'
   id:
     | '__root__'
     | '/'
@@ -89,6 +105,7 @@ export interface FileRouteTypes {
     | '/label-studio'
     | '/login'
     | '/label-studio/fixtures'
+    | '/label-studio/new'
     | '/label-studio/'
   fileRoutesById: FileRoutesById
 }
@@ -143,16 +160,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LabelStudioFixturesRouteImport
       parentRoute: typeof LabelStudioRoute
     }
+    '/label-studio/new': {
+      id: '/label-studio/new'
+      path: '/new'
+      fullPath: '/label-studio/new'
+      preLoaderRoute: typeof LabelStudioNewRouteImport
+      parentRoute: typeof LabelStudioRoute
+    }
   }
 }
 
 interface LabelStudioRouteChildren {
   LabelStudioFixturesRoute: typeof LabelStudioFixturesRoute
+  LabelStudioNewRoute: typeof LabelStudioNewRoute
   LabelStudioIndexRoute: typeof LabelStudioIndexRoute
 }
 
 const LabelStudioRouteChildren: LabelStudioRouteChildren = {
   LabelStudioFixturesRoute: LabelStudioFixturesRoute,
+  LabelStudioNewRoute: LabelStudioNewRoute,
   LabelStudioIndexRoute: LabelStudioIndexRoute,
 }
 
