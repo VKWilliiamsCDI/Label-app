@@ -26,7 +26,7 @@ function partnerUrlAndKey() {
   };
 }
 
-async function verify(accessToken: string) {
+export async function verify(accessToken: string) {
   const { url, key } = partnerUrlAndKey();
   if (!url || !key) return { error: "Partner login isn't configured on the server yet." } as const;
   const asUser = createClient(url, key, {

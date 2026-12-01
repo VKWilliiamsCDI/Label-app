@@ -11,6 +11,14 @@ function AccountControls() {
             Insights
           </a>
         )}
+        {staff && (
+          <a
+            href="/label-studio"
+            className="text-[13px] font-semibold opacity-90 hover:opacity-100"
+          >
+            Label Studio
+          </a>
+        )}
         <span
           className="hidden max-w-[220px] truncate text-[13px] opacity-85 md:inline"
           title={user.email ?? ""}

@@ -1,0 +1,70 @@
+{
+  "format": "tall-back",
+  "reference": "Plot Twist Plant Juice back, PN 105785 (zone sizes approximate until overlaid on the proof)",
+  "zones": [
+    {
+      "id": "dark-panel",
+      "box": { "x": 0, "y": 0, "w": 4.0, "h": 3.1 },
+      "bleed": ["top", "left"],
+      "fill": "panel_dark",
+      "content": "directions",
+      "padding": { "t": 0.22, "r": 0.16, "b": 0.12, "l": 0.22 },
+      "font": { "size": 7.5, "min": 6, "leading": 1.2 },
+      "regulatory": true
+    },
+    {
+      "id": "ga-panel",
+      "box": { "x": 4.0, "y": 0, "w": 3.0, "h": 3.1 },
+      "bleed": ["top", "right"],
+      "fill": "white",
+      "content": "guaranteed_analysis",
+      "padding": { "t": 0.18, "r": 0.22, "b": 0.1, "l": 0.15 },
+      "font": { "size": 7, "min": 6, "leading": 1.16 },
+      "regulatory": true
+    },
+    {
+      "id": "hazards",
+      "box": { "x": 0, "y": 3.1, "w": 3.5, "h": 2.2 },
+      "bleed": ["left"],
+      "fill": "white",
+      "content": "hazards",
+      "padding": { "t": 0.12, "r": 0.1, "b": 0.08, "l": 0.22 },
+      "font": { "size": 6.5, "min": 6, "leading": 1.16 },
+      "regulatory": true
+    },
+    {
+      "id": "precautions",
+      "box": { "x": 3.5, "y": 3.1, "w": 3.5, "h": 2.2 },
+      "bleed": ["right"],
+      "fill": "white",
+      "content": "precautions",
+      "padding": { "t": 0.12, "r": 0.22, "b": 0.08, "l": 0.1 },
+      "font": { "size": 6.5, "min": 6, "leading": 1.16 },
+      "regulatory": true
+    },
+    {
+      "id": "bottom-band",
+      "box": { "x": 0, "y": 5.3, "w": 7.0, "h": 1.45 },
+      "bleed": ["left", "right", "bottom"],
+      "fill": "band"
+    },
+    {
+      "id": "logo",
+      "box": { "x": 0.22, "y": 5.42, "w": 1.25, "h": 1.0 },
+      "content": "partner_logo"
+    },
+    {
+      "id": "manufactured-for",
+      "box": { "x": 1.6, "y": 5.4, "w": 4.2, "h": 1.2 },
+      "content": "manufactured_for",
+      "font": { "size": 6.5, "min": 6, "leading": 1.14 },
+      "regulatory": true
+    },
+    {
+      "id": "barcode",
+      "box": { "x": 5.95, "y": 5.38, "w": 0.84, "h": 1.24 },
+      "content": "upc",
+      "rotate": 90
+    }
+  ]
+}
