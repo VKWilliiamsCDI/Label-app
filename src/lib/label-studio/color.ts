@@ -40,14 +40,22 @@ export function readable(
   preferred: string,
   bg: string,
   what: string,
+  /** 4.5 for normal text; 3 for large text (18 pt+, or 14 pt+ bold) */
+  min: number = AA,
+  /** tried in order before falling back to white / near-black */
+  fallbacks: string[] = [],
 ): { color: string; warning?: string } {
-  if (contrast(preferred, bg) >= AA) return { color: preferred };
-  const color = textOn(bg);
+  if (contrast(preferred, bg) >= min) return { color: preferred };
+  const color = fallbacks.find((c) => contrast(c, bg) >= min) ?? textOn(bg);
+  const name = color === WHITE ? "white" : color === NEAR_BLACK ? "near-black" : color;
   return {
     color,
-    warning: `${what}: ${preferred} on ${bg} is ${contrast(preferred, bg).toFixed(1)}:1 (under AA 4.5:1), switched to ${color === WHITE ? "white" : "near-black"}.`,
+    warning: `${what}: ${preferred} on ${bg} is ${contrast(preferred, bg).toFixed(1)}:1 (under AA ${min}:1), switched to ${name}.`,
   };
 }
+
+/** AA for large text (18 pt+, or 14 pt+ bold) */
+export const AA_LARGE = 3;
 
 export const isHex = (v: unknown): v is string =>
   typeof v === "string" && /^#[0-9A-Fa-f]{6}$/.test(v);

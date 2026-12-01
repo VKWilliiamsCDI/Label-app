@@ -1,6 +1,6 @@
 import { FORMATS, PRINT, type FormatSpec } from "./print-config";
 import { fitBlocks, type TextBlock } from "./text";
-import type { LabelContent, Partner } from "./types";
+import type { Benefit, LabelContent, Partner } from "./types";
 
 /**
  * The resolved layout: one object, in inches from the top-left of TRIM, that
@@ -76,6 +76,28 @@ export interface LabelInput {
   jugSizeGal: number | null;
   logo: { href: string; pxW: number; pxH: number } | null;
   mock: boolean;
+  /** marketing copy for the tall front (label_jobs); not compliance text */
+  front?: FrontCopy;
+}
+
+export interface FrontCopy {
+  /** top band, right of the logo: "More nutrition. Bigger results." */
+  tagline: string;
+  /** "18-3-6"; defaults to N-P-K from the guaranteed analysis */
+  analysisLine?: string;
+  /** "Liquid Fertilizer" */
+  productType: string;
+  /** right of the analysis line: "Controlled-release nitrogen" */
+  secondaryClaim?: string;
+  /** exactly four are drawn */
+  benefits: Benefit[];
+  /** bottom band, large */
+  headline: string;
+  /** under the headline; defaults to label_content.coverage_per_unit */
+  coverageLine?: string;
+  /** "2.5 GAL (9.46 L)"; defaults from the jug size */
+  netContents?: string;
+  madeInUsa: boolean;
 }
 
 /** Colors decided once per label (partner colors after contrast checks). */

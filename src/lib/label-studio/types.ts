@@ -112,6 +112,11 @@ export interface LabelJob {
   format: "tall" | "squat";
   partner_product_name: string;
   tagline: string | null;
+  analysis_line: string | null;
+  product_type: string | null;
+  secondary_claim: string | null;
+  headline: string | null;
+  made_in_usa: boolean;
   benefits: Benefit[];
   net_contents: string | null;
   coverage_line: string | null;

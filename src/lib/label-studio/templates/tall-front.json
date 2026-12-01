@@ -1,0 +1,71 @@
+{
+  "format": "tall-front",
+  "reference": "Plot Twist Plant Juice front, PN 105784 (zone sizes approximate until overlaid on the proof)",
+  "zones": [
+    {
+      "id": "top-band",
+      "box": { "x": 0, "y": 0, "w": 7.0, "h": 1.6 },
+      "bleed": ["top", "left", "right"],
+      "fill": "band"
+    },
+    {
+      "id": "logo",
+      "box": { "x": 0.25, "y": 0.2, "w": 2.6, "h": 1.2 },
+      "content": "partner_logo"
+    },
+    {
+      "id": "tagline",
+      "box": { "x": 3.1, "y": 0.2, "w": 3.65, "h": 1.2 },
+      "content": "tagline",
+      "font": { "size": 17, "min": 10, "leading": 1.1 }
+    },
+    {
+      "id": "hero",
+      "box": { "x": 0.25, "y": 1.72, "w": 6.5, "h": 0.9 },
+      "content": "hero",
+      "font": { "size": 50, "min": 20, "leading": 1.0 }
+    },
+    {
+      "id": "analysis",
+      "box": { "x": 0.25, "y": 2.66, "w": 3.7, "h": 0.5 },
+      "content": "analysis_line",
+      "font": { "size": 20, "min": 11, "leading": 1.0 }
+    },
+    {
+      "id": "secondary-claim",
+      "box": { "x": 4.0, "y": 2.66, "w": 2.75, "h": 0.5 },
+      "content": "secondary_claim",
+      "font": { "size": 12, "min": 8, "leading": 1.1 }
+    },
+    {
+      "id": "benefits",
+      "box": { "x": 0.25, "y": 3.3, "w": 6.5, "h": 1.75 },
+      "content": "benefits",
+      "font": { "size": 9, "min": 7, "leading": 1.12 }
+    },
+    {
+      "id": "bottom-band",
+      "box": { "x": 0, "y": 5.15, "w": 7.0, "h": 1.6 },
+      "bleed": ["left", "right", "bottom"],
+      "fill": "band"
+    },
+    {
+      "id": "headline",
+      "box": { "x": 0.25, "y": 5.3, "w": 4.25, "h": 1.25 },
+      "content": "headline",
+      "font": { "size": 17, "min": 9, "leading": 1.08 }
+    },
+    {
+      "id": "made-in-usa",
+      "box": { "x": 4.65, "y": 5.45, "w": 0.95, "h": 0.95 },
+      "content": "made_in_usa"
+    },
+    {
+      "id": "net-contents",
+      "box": { "x": 5.7, "y": 5.3, "w": 1.05, "h": 1.25 },
+      "content": "net_contents",
+      "font": { "size": 15, "min": 8, "leading": 1.05 },
+      "regulatory": true
+    }
+  ]
+}

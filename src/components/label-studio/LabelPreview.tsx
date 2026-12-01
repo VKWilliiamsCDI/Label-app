@@ -12,6 +12,14 @@ export interface Overlays {
   zones: boolean;
 }
 
+/**
+ * The resolved layout is in inches; the SVG is drawn in points (72 per inch).
+ * Chrome drops <image> elements under about half a user unit, so inch units
+ * lost the small benefit icons.
+ */
+const K = 72;
+const u = (inches: number) => inches * K;
+
 const svgHref = (svg: string) => `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
 
 function DrawOp({ op }: { op: Op }) {
@@ -19,22 +27,22 @@ function DrawOp({ op }: { op: Op }) {
     case "rect":
       return (
         <rect
-          x={op.x}
-          y={op.y}
-          width={op.w}
-          height={op.h}
-          rx={op.radius}
+          x={u(op.x)}
+          y={u(op.y)}
+          width={u(op.w)}
+          height={u(op.h)}
+          rx={op.radius ? u(op.radius) : undefined}
           fill={op.fill ?? "none"}
           stroke={op.stroke}
-          strokeWidth={op.strokePt ? op.strokePt / 72 : undefined}
+          strokeWidth={op.strokePt}
         />
       );
     case "text":
       return (
         <text
-          x={op.x}
-          y={op.y}
-          fontSize={op.size / 72}
+          x={u(op.x)}
+          y={u(op.y)}
+          fontSize={op.size}
           fontWeight={op.bold ? 700 : 400}
           fill={op.color}
           fontFamily={LABEL_FONT}
@@ -47,23 +55,23 @@ function DrawOp({ op }: { op: Op }) {
       return (
         <image
           href={op.href}
-          x={op.x}
-          y={op.y}
-          width={op.w}
-          height={op.h}
+          x={u(op.x)}
+          y={u(op.y)}
+          width={u(op.w)}
+          height={u(op.h)}
           preserveAspectRatio="xMidYMid meet"
         />
       );
     case "svg": {
-      const cx = op.x + op.w / 2;
-      const cy = op.y + op.h / 2;
+      const cx = u(op.x + op.w / 2);
+      const cy = u(op.y + op.h / 2);
       return (
         <image
           href={svgHref(op.svg)}
-          x={op.x}
-          y={op.y}
-          width={op.w}
-          height={op.h}
+          x={u(op.x)}
+          y={u(op.y)}
+          width={u(op.w)}
+          height={u(op.h)}
           preserveAspectRatio="xMidYMid meet"
           transform={op.rotate ? `rotate(${op.rotate} ${cx} ${cy})` : undefined}
         />
@@ -72,19 +80,19 @@ function DrawOp({ op }: { op: Op }) {
     case "line":
       return (
         <line
-          x1={op.x1}
-          y1={op.y1}
-          x2={op.x2}
-          y2={op.y2}
+          x1={u(op.x1)}
+          y1={u(op.y1)}
+          x2={u(op.x2)}
+          y2={u(op.y2)}
           stroke={op.stroke}
-          strokeWidth={op.strokePt / 72}
+          strokeWidth={op.strokePt}
         />
       );
   }
 }
 
 /**
- * True-proportion SVG of a resolved label, 1 user unit = 1 inch, origin at the
+ * True-proportion SVG of a resolved label, 1 user unit = 1 pt, origin at the
  * top-left of trim. Bleed shows as a tinted margin, trim as the CutPath line,
  * the safe zone dashed.
  */
@@ -98,23 +106,25 @@ export function LabelPreview({
   className?: string;
 }) {
   const clipId = useId();
-  const { format, bleed, safe } = label;
-  const W = format.trimW;
-  const H = format.trimH;
-  const r = format.cornerRadius;
+  const { format } = label;
+  const b = u(label.bleed);
+  const s = u(label.safe);
+  const W = u(format.trimW);
+  const H = u(format.trimH);
+  const r = u(format.cornerRadius);
   return (
     <svg
-      viewBox={`${-bleed} ${-bleed} ${W + 2 * bleed} ${H + 2 * bleed}`}
+      viewBox={`${-b} ${-b} ${W + 2 * b} ${H + 2 * b}`}
       className={className}
       role="img"
-      aria-label={`${format.label} label preview, ${W} by ${H} inches`}
+      aria-label={`${format.label} label preview, ${format.trimW} by ${format.trimH} inches`}
     >
       <defs>
         <clipPath id={clipId}>
-          <rect x={-bleed} y={-bleed} width={W + 2 * bleed} height={H + 2 * bleed} />
+          <rect x={-b} y={-b} width={W + 2 * b} height={H + 2 * b} />
         </clipPath>
       </defs>
-      <rect x={-bleed} y={-bleed} width={W + 2 * bleed} height={H + 2 * bleed} fill="#fff" />
+      <rect x={-b} y={-b} width={W + 2 * b} height={H + 2 * b} fill="#fff" />
       <g clipPath={`url(#${clipId})`}>
         {label.zones.map((z) => (
           <g key={z.id} data-zone={z.id}>
@@ -128,7 +138,7 @@ export function LabelPreview({
 
       {overlays.bleed && (
         <path
-          d={`M${-bleed} ${-bleed}h${W + 2 * bleed}v${H + 2 * bleed}h${-(W + 2 * bleed)}z M0 0v${H}h${W}v${-H}z`}
+          d={`M${-b} ${-b}h${W + 2 * b}v${H + 2 * b}h${-(W + 2 * b)}z M0 0v${H}h${W}v${-H}z`}
           fill="#00AEEF"
           fillOpacity={0.18}
           fillRule="evenodd"
@@ -139,19 +149,19 @@ export function LabelPreview({
         label.zones.map((z) => (
           <g key={z.id} pointerEvents="none">
             <rect
-              x={z.box.x}
-              y={z.box.y}
-              width={z.box.w}
-              height={z.box.h}
+              x={u(z.box.x)}
+              y={u(z.box.y)}
+              width={u(z.box.w)}
+              height={u(z.box.h)}
               fill="none"
               stroke={z.overflow ? "#E4001B" : "#7A7A7A"}
-              strokeWidth={0.6 / 72}
-              strokeDasharray="0.03 0.02"
+              strokeWidth={0.6}
+              strokeDasharray="2 1.5"
             />
             <text
-              x={z.box.x + 0.03}
-              y={z.box.y + 0.09}
-              fontSize={5 / 72}
+              x={u(z.box.x) + 2}
+              y={u(z.box.y) + 6.5}
+              fontSize={5}
               fill={z.overflow ? "#E4001B" : "#7A7A7A"}
               fontFamily={LABEL_FONT}
             >
@@ -161,15 +171,15 @@ export function LabelPreview({
         ))}
       {overlays.safe && (
         <rect
-          x={safe}
-          y={safe}
-          width={W - 2 * safe}
-          height={H - 2 * safe}
-          rx={Math.max(0, r - safe)}
+          x={s}
+          y={s}
+          width={W - 2 * s}
+          height={H - 2 * s}
+          rx={Math.max(0, r - s)}
           fill="none"
           stroke="#00A651"
-          strokeWidth={0.75 / 72}
-          strokeDasharray="0.06 0.04"
+          strokeWidth={0.75}
+          strokeDasharray="4.5 3"
           pointerEvents="none"
         />
       )}
@@ -182,7 +192,7 @@ export function LabelPreview({
           rx={r}
           fill="none"
           stroke={PRINT.cutPath.color}
-          strokeWidth={Math.max(PRINT.cutPath.strokePt, 0.75) / 72}
+          strokeWidth={Math.max(PRINT.cutPath.strokePt, 0.75)}
           pointerEvents="none"
         />
       )}

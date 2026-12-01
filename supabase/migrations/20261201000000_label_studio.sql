@@ -137,6 +137,12 @@ create table if not exists public.label_jobs (
   format               text not null check (format in ('tall','squat')),  -- tall = front + back
   partner_product_name text not null,
   tagline              text,
+  -- tall front marketing copy (not compliance text)
+  analysis_line        text,                  -- "18-3-6"; null = N-P-K from the guaranteed analysis
+  product_type         text,                  -- "Liquid Fertilizer"
+  secondary_claim      text,                  -- "Controlled-release nitrogen"
+  headline             text,
+  made_in_usa          boolean not null default true,
   benefits             jsonb not null default '[]'::jsonb,               -- [{ icon, line1, line2 }]
   net_contents         text,
   coverage_line        text,

@@ -57,6 +57,8 @@ export interface Para {
   right?: Run;
   /** dot leader between the text and `right` */
   leader?: boolean;
+  /** never wrap: one line (or one per "\n"); too wide counts as not fitting, so it shrinks */
+  noWrap?: boolean;
 }
 
 export interface TextBlock {
@@ -143,10 +145,14 @@ const lineWidth = (line: Word[], size: number) => {
  * height used (inches). Baselines sit 0.8 em below the top of each line slot,
  * plus half the extra leading.
  */
-export function layoutBlock(block: TextBlock, scale: number): { ops: Op[]; height: number } {
+export function layoutBlock(
+  block: TextBlock,
+  scale: number,
+): { ops: Op[]; height: number; overWidth: boolean } {
   const { box } = block;
   const ops: Op[] = [];
   let y = 0;
+  let overWidth = false;
   block.paras.forEach((p, pi) => {
     const size = p.size * scale;
     const lh = (size * (p.leading ?? 1.18)) / 72;
@@ -155,10 +161,11 @@ export function layoutBlock(block: TextBlock, scale: number): { ops: Op[]; heigh
     const rightW = p.right ? measure(p.right.text, size, !!p.right.bold) : 0;
     const gap = p.right ? measure("  ", size) : 0;
     const width = box.w - indent - (p.right ? rightW + gap : 0);
-    const lines = wrap(p, width, size);
+    const lines = wrap(p, p.noWrap ? Infinity : width, size);
     lines.forEach((line, li) => {
       const baseline = box.y + y + (size * 0.8) / 72 + (lh - size / 72) / 2;
       const w = lineWidth(line, size);
+      if (w > width + 1e-6) overWidth = true;
       let x = box.x + indent;
       if (p.align === "center") x = box.x + indent + (box.w - indent - w) / 2;
       if (p.align === "right") x = box.x + box.w - w;
@@ -226,7 +233,7 @@ export function layoutBlock(block: TextBlock, scale: number): { ops: Op[]; heigh
     const dy = block.valign === "middle" ? slack / 2 : slack;
     for (const op of ops) if (op.kind === "text") op.y += dy;
   }
-  return { ops, height: y };
+  return { ops, height: y, overWidth };
 }
 
 /**
@@ -243,7 +250,9 @@ export function fitBlocks(
   let scale = 1;
   for (;;) {
     const laid = blocks.map((b) => layoutBlock(b, scale));
-    const fits = laid.every((l, i) => l.height <= (blocks[i] as TextBlock).box.h + 1e-6);
+    const fits = laid.every(
+      (l, i) => !l.overWidth && l.height <= (blocks[i] as TextBlock).box.h + 1e-6,
+    );
     if (fits || scale <= floor + 1e-9) {
       return { ops: laid.flatMap((l) => l.ops), scale, overflow: !fits };
     }

@@ -19,8 +19,8 @@ function JobList() {
       <h1 className="text-3xl font-extrabold tracking-tight">Label jobs</h1>
       <p className="mt-1 max-w-[70ch] text-sm text-ink-2">
         White-label jug labels: a CDI product, a partner brand and a format, exported as a print PDF
-        and an editable PPTX. The builder comes in a later step; the tall back template can be
-        checked under{" "}
+        and an editable PPTX. The builder comes in a later step; the tall front and back templates
+        can be checked under{" "}
         <Link to="/label-studio/fixtures" className="font-semibold text-cdi underline">
           Fixtures
         </Link>

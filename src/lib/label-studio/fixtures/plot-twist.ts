@@ -103,3 +103,21 @@ export const PLOT_TWIST_TALL_INPUT: LabelInput = {
   logo: null,
   mock: false,
 };
+
+/** Tall front (PN 105784): same partner and content, plus stand-in marketing copy. */
+export const PLOT_TWIST_TALL_FRONT_INPUT: LabelInput = {
+  ...PLOT_TWIST_TALL_INPUT,
+  front: {
+    tagline: "More nutrition. Bigger results.",
+    productType: "Liquid Fertilizer",
+    secondaryClaim: "Controlled-release nitrogen",
+    benefits: [
+      { icon: "sprout", line1: "Faster", line2: "green-up" },
+      { icon: "droplets", line1: "Easy to apply", line2: "through any sprayer" },
+      { icon: "timer", line1: "Feeds longer", line2: "with slow-release N" },
+      { icon: "wheat", line1: "Bigger", line2: "forage yields" },
+    ],
+    headline: "Feed the plot. Grow the herd.",
+    madeInUsa: true,
+  },
+};

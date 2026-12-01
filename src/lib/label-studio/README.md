@@ -30,6 +30,9 @@ PDF and PPTX can't drift. The preview font is Arimo (Helvetica widths).
 ## Status
 
 1. Migration + seeds — done.
-2. Tall back template — preview only, on `/label-studio/fixtures` with stand-in copy. Needs the
-   PN 105785 proof in `fixtures/` for the 1/16 in overlay check.
-3–7. Tall front, squat, PDF/PPTX export, mock stamp, compliance editor — to do.
+2. Tall back template — preview only, with stand-in copy.
+3. Tall front template — preview only, with stand-in copy. Icons are Lucide (icons.ts); the
+   Made in USA mark is a placeholder badge.
+   Both are on `/label-studio/fixtures`; both need the PN 105784/105785 proofs in `fixtures/` for
+   the 1/16 in overlay check.
+4–7. Squat, PDF/PPTX export, mock stamp, compliance editor — to do.
