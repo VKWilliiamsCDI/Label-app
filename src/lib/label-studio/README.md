@@ -41,11 +41,20 @@ of hex codes), choose Tall (front + back) or Squat, preview, and download a PDF 
 - Standalone copy: `STUDIO_PAGE_PASSWORD=... bun run studio:page out.html` bundles the builder into
   one encrypted HTML file that opens with the password.
 
+## Bulk from CSV
+
+The builder's **Bulk from CSV** tab (`BulkBuilder.tsx`, `bulk.ts`): one row per partner label.
+Columns are matched by name with common aliases; only `partner` is required, blanks use the tab's
+defaults. `product` takes an id or brand + name (ambiguous names are flagged), `primary`/`accent`
+take hex codes (blank = pulled from the logo), `logo` is the file name of an uploaded logo. Rows
+with errors are listed and skipped. Download everything as one combined PDF, or a ZIP with one PDF
+per row (`zip.ts`, stored). A template CSV downloads from the tab.
+
 ## Status
 
 1. Migration + seeds — done.
-2–4. Tall back, tall front, squat templates — done, stand-in copy; need the proofs/dieline for the
+   2–4. Tall back, tall front, squat templates — done, stand-in copy; need the proofs/dieline for the
    1/16 in overlay check.
-5. PDF — done (fonts not embedded yet). PPTX — to do.
-6. Sample mode — done (stamp wording pending compliance). Version stamp — done.
-7. Compliance editor + approval gate — to do.
+2. PDF — done (fonts not embedded yet). PPTX — to do.
+3. Sample mode — done (stamp wording pending compliance). Version stamp — done.
+4. Compliance editor + approval gate — to do.

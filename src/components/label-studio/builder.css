@@ -353,3 +353,89 @@
     grid-column: 1 / -1;
   }
 }
+
+/* mode tabs + bulk table */
+.lsb-tabs {
+  display: flex;
+  gap: 6px;
+  margin: 0 0 14px;
+  flex-wrap: wrap;
+}
+.lsb-tabs button {
+  font:
+    600 15px "Red Hat Text",
+    system-ui,
+    sans-serif;
+  min-height: 40px;
+  padding: 0 16px;
+  border-radius: 9px;
+  border: 1px solid #cfd5de;
+  background: #fff;
+  color: #0b1f4b;
+  cursor: pointer;
+}
+.lsb-tabs button[aria-selected="true"] {
+  background: #0b1f4b;
+  color: #fff;
+  border-color: #0b1f4b;
+}
+.lsb-secondary {
+  background: #fff;
+  color: var(--lsb-brand);
+  border: 1px solid var(--lsb-brand);
+}
+.lsb-table-wrap {
+  overflow-x: auto;
+  background: var(--lsb-panel);
+  border: 1px solid var(--lsb-line);
+  border-radius: 12px;
+  max-height: 320px;
+  overflow-y: auto;
+}
+.lsb-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+.lsb-table th {
+  position: sticky;
+  top: 0;
+  background: #f6f7f9;
+  text-align: left;
+  font-weight: 600;
+  padding: 7px 10px;
+  border-bottom: 1px solid var(--lsb-line);
+  white-space: nowrap;
+}
+.lsb-table td {
+  padding: 7px 10px;
+  border-bottom: 1px solid #eef0f3;
+  vertical-align: top;
+}
+.lsb-table tbody tr {
+  cursor: pointer;
+}
+.lsb-table tbody tr:hover {
+  background: #f4f6fa;
+}
+.lsb-table tbody tr[aria-selected="true"] {
+  background: #eef2fb;
+  box-shadow: inset 3px 0 0 var(--lsb-brand);
+}
+.lsb-dots {
+  display: inline-flex;
+  gap: 4px;
+}
+.lsb-dots i {
+  width: 16px;
+  height: 16px;
+  border-radius: 4px;
+  border: 1px solid var(--lsb-line);
+  display: inline-block;
+}
+.lsb-good {
+  color: var(--lsb-ok);
+}
+.lsb-bad {
+  color: var(--lsb-err);
+}

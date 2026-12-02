@@ -53,12 +53,14 @@ const slug = (s: string) =>
     .replace(/[^a-z0-9]+/g, "-")
     .replace(/^-|-$/g, "");
 
+/** hand a finished file to the viewer (download / save dialog) */
+export type SaveFile = (filename: string, bytes: Uint8Array, mime: string) => Promise<void>;
+
 export interface BuilderProps {
-  /** hand the finished PDF to the viewer (download / save dialog) */
-  savePdf: (filename: string, bytes: Uint8Array) => Promise<void>;
+  saveFile: SaveFile;
 }
 
-export function Builder({ savePdf }: BuilderProps) {
+export function Builder({ saveFile }: BuilderProps) {
   const [productId, setProductId] = useState(DEFAULT_PRODUCT.id);
   const product = useMemo(
     () => PRODUCTS.find((p) => p.id === productId) ?? DEFAULT_PRODUCT,
@@ -215,7 +217,7 @@ export function Builder({ savePdf }: BuilderProps) {
         { cutPath: overlays.trim, draftWatermark: draft, title: `${input.productName} ${format}` },
       );
       const name = `${slug(input.partner.name)}-${slug(input.productName)}-${format}${draft ? "-draft" : ""}.pdf`;
-      await savePdf(name, bytes);
+      await saveFile(name, bytes, "application/pdf");
       setStatus({ kind: "ok", text: `Saved ${name}` });
     } catch (e) {
       const code = (e as { code?: string } | null)?.code;

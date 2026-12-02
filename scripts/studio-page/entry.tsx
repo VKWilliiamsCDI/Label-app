@@ -1,5 +1,5 @@
 import { createRoot } from "react-dom/client";
-import { Builder } from "@/components/label-studio/Builder";
+import { LabelStudioApp } from "@/components/label-studio/LabelStudioApp";
 
 /** Standalone build of the label builder (bun run studio:page). Saves through the page host's downloads capability. */
 type Downloads = {
@@ -7,17 +7,17 @@ type Downloads = {
 };
 type Host = { use(name: string): Promise<unknown> };
 
-async function savePdf(filename: string, bytes: Uint8Array) {
+async function saveFile(filename: string, bytes: Uint8Array, mime: string) {
   const host = (window as unknown as { claude?: Host }).claude;
   const downloads = (await host?.use("downloads")) as Downloads | null | undefined;
   if (downloads) {
     await downloads.save({
       filename,
-      data: new Blob([bytes as BlobPart], { type: "application/pdf" }),
+      data: new Blob([bytes as BlobPart], { type: mime }),
     });
     return;
   }
-  const url = URL.createObjectURL(new Blob([bytes as BlobPart], { type: "application/pdf" }));
+  const url = URL.createObjectURL(new Blob([bytes as BlobPart], { type: mime }));
   const a = document.createElement("a");
   a.href = url;
   a.download = filename;
@@ -26,4 +26,4 @@ async function savePdf(filename: string, bytes: Uint8Array) {
 }
 
 const root = document.getElementById("lsb-root");
-if (root) createRoot(root).render(<Builder savePdf={savePdf} />);
+if (root) createRoot(root).render(<LabelStudioApp saveFile={saveFile} />);

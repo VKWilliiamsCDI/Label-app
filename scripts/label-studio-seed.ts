@@ -21,6 +21,7 @@ import { readFileSync, existsSync } from "node:fs";
 import { join, basename } from "node:path";
 import { PRODUCTS } from "../src/data/products";
 import { draftFromProduct } from "../src/lib/label-studio/seed";
+import { parseCsv } from "../src/lib/label-studio/csv";
 
 const args = process.argv.slice(2);
 const cmd = args[0];
@@ -41,39 +42,6 @@ function client() {
     process.exit(1);
   }
   return createClient(url, key, { auth: { persistSession: false, autoRefreshToken: false } });
-}
-
-/** RFC 4180-ish: quoted fields, doubled quotes, commas and newlines inside quotes. */
-export function parseCsv(text: string): string[][] {
-  const out: string[][] = [];
-  let row: string[] = [];
-  let cell = "";
-  let quoted = false;
-  for (let i = 0; i < text.length; i++) {
-    const c = text[i];
-    if (quoted) {
-      if (c === '"' && text[i + 1] === '"') {
-        cell += '"';
-        i++;
-      } else if (c === '"') quoted = false;
-      else cell += c;
-    } else if (c === '"') quoted = true;
-    else if (c === ",") {
-      row.push(cell);
-      cell = "";
-    } else if (c === "\n" || c === "\r") {
-      if (c === "\r" && text[i + 1] === "\n") i++;
-      row.push(cell);
-      out.push(row);
-      row = [];
-      cell = "";
-    } else cell += c;
-  }
-  if (cell || row.length) {
-    row.push(cell);
-    out.push(row);
-  }
-  return out.filter((r) => r.some((c) => c.trim()));
 }
 
 /** CSV header (normalised) → partners column. Unknown headers are reported, not guessed. */
