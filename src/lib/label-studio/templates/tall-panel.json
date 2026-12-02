@@ -1,77 +1,169 @@
 {
   "format": "tall",
   "reference": "Tall design 3 'Side panel', adapted from the Super K squat options (rev 10 26 26)",
-  "stamp": { "x": 2.08, "y": 6.42, "align": "end", "color": "panelText" },
+  "stamp": {
+    "x": 2.08,
+    "y": 6.42,
+    "align": "end",
+    "color": "panelText"
+  },
   "zones": [
     {
       "id": "side",
-      "box": { "x": 0, "y": 0, "w": 2.3, "h": 6.75 },
+      "box": {
+        "x": 0,
+        "y": 0,
+        "w": 2.3,
+        "h": 6.75
+      },
       "bleed": ["top", "left", "bottom"],
       "fill": "primary"
     },
     {
       "id": "logo",
-      "box": { "x": 0.22, "y": 0.22, "w": 1.86, "h": 0.95 },
+      "box": {
+        "x": 0.22,
+        "y": 0.22,
+        "w": 1.86,
+        "h": 0.95
+      },
       "fill": "white",
       "radius": 0.1,
       "content": "logo_on_white",
-      "padding": { "t": 0.07, "r": 0.08, "b": 0.07, "l": 0.08 }
+      "padding": {
+        "t": 0.07,
+        "r": 0.08,
+        "b": 0.07,
+        "l": 0.08
+      }
     },
     {
       "id": "name",
-      "box": { "x": 0.22, "y": 1.28, "w": 1.86, "h": 1.3 },
+      "box": {
+        "x": 0.22,
+        "y": 1.28,
+        "w": 1.86,
+        "h": 1.3
+      },
       "content": "name_stack",
-      "font": { "size": 30, "min": 14, "leading": 1.0 }
+      "font": {
+        "size": 30,
+        "min": 14,
+        "leading": 1.0
+      }
     },
     {
       "id": "ga",
-      "box": { "x": 0.22, "y": 2.66, "w": 1.86, "h": 2.4 },
+      "box": {
+        "x": 0.22,
+        "y": 2.66,
+        "w": 1.86,
+        "h": 2.4
+      },
       "content": "ga_on_panel",
-      "font": { "size": 7, "min": 6, "leading": 1.2 },
+      "font": {
+        "size": 7,
+        "min": 6,
+        "leading": 1.2
+      },
       "regulatory": true
     },
     {
       "id": "net",
-      "box": { "x": 0.22, "y": 5.18, "w": 1.86, "h": 0.95 },
+      "box": {
+        "x": 0.22,
+        "y": 5.18,
+        "w": 1.86,
+        "h": 0.95
+      },
       "stroke": "panelText",
       "strokePt": 1.2,
       "radius": 0.08,
       "content": "net_box_panel",
-      "padding": { "t": 0.08, "r": 0.1, "b": 0.08, "l": 0.1 },
-      "font": { "size": 7.5, "min": 6, "leading": 1.3 },
+      "padding": {
+        "t": 0.08,
+        "r": 0.1,
+        "b": 0.08,
+        "l": 0.1
+      },
+      "font": {
+        "size": 7.5,
+        "min": 6,
+        "leading": 1.3
+      },
       "regulatory": true
     },
     {
-      "id": "info-directions-rates",
-      "box": { "x": 2.5, "y": 0.25, "w": 2.05, "h": 5.25 },
-      "content": "info_directions_rates",
-      "font": { "size": 7.3, "min": 6, "leading": 1.25 },
+      "id": "body",
+      "box": {
+        "x": 2.5,
+        "y": 0.25,
+        "w": 4.25,
+        "h": 6.25
+      },
+      "content": "flow_body_no_ga",
+      "columns": [
+        {
+          "x": 2.5,
+          "y": 0.25,
+          "w": 2.05,
+          "h": 5.25
+        },
+        {
+          "x": 4.7,
+          "y": 0.95,
+          "w": 2.05,
+          "h": 5.55
+        }
+      ],
+      "font": {
+        "size": 7,
+        "min": 6,
+        "leading": 1.2
+      },
       "regulatory": true
     },
     {
       "id": "mfg",
-      "box": { "x": 2.5, "y": 5.62, "w": 2.05, "h": 0.88 },
+      "box": {
+        "x": 2.5,
+        "y": 5.62,
+        "w": 2.05,
+        "h": 0.88
+      },
       "fill": "tintP",
       "radius": 0.08,
       "content": "mfg_cdi",
-      "padding": { "t": 0.05, "r": 0.06, "b": 0.05, "l": 0.06 }
+      "padding": {
+        "t": 0.05,
+        "r": 0.06,
+        "b": 0.05,
+        "l": 0.06
+      }
     },
     {
       "id": "hazard",
-      "box": { "x": 4.7, "y": 0.25, "w": 2.05, "h": 0.6 },
+      "box": {
+        "x": 4.7,
+        "y": 0.25,
+        "w": 2.05,
+        "h": 0.6
+      },
       "stroke": "accent",
       "strokePt": 1.2,
       "radius": 0.08,
       "content": "hazard_line",
-      "padding": { "t": 0.05, "r": 0.08, "b": 0.05, "l": 0.08 },
-      "font": { "size": 7.5, "min": 6, "leading": 1.15 },
-      "regulatory": true
-    },
-    {
-      "id": "precautions",
-      "box": { "x": 4.7, "y": 0.95, "w": 2.05, "h": 5.55 },
-      "content": "precautions_all",
-      "font": { "size": 6.5, "min": 6, "leading": 1.15 },
+      "padding": {
+        "t": 0.05,
+        "r": 0.08,
+        "b": 0.05,
+        "l": 0.08
+      },
+      "font": {
+        "size": 7.5,
+        "min": 6,
+        "leading": 1.15
+      },
       "regulatory": true
     }
   ]

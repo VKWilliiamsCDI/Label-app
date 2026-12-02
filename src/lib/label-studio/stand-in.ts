@@ -1,18 +1,45 @@
 import type { Product } from "@/data/products";
 import type { LabelCopy } from "./engine";
+import labelCopy from "./label-copy.json";
 import { draftFromProduct } from "./seed";
 import type { LabelContent, Partner } from "./types";
 
 /**
  * Builder defaults for any catalog product.
  *
- * Numbers (GA, derived from, weight per gallon, rates, description) come from the
- * catalog via draftFromProduct. Compliance text the catalog doesn't have —
- * directions, hazards, precautions, warranty — is filled with BRACKETED stand-ins
- * so a proof can be laid out without anyone mistaking it for approved copy.
- * Once label_content rows are approved, they replace all of this.
+ * Numbers (GA, derived from, weight per gallon, description) come from the catalog via
+ * draftFromProduct. Directions, application rates, signal word, hazard statements, GHS
+ * pictograms and precautions come from the product's own label, transcribed in
+ * scripts/label-copy (label-copy.json) — copy of the printed label, not approved
+ * compliance text. Anything a label doesn't print stays a [bracketed] stand-in so a proof
+ * never looks finished when it isn't. Approved label_content rows replace all of this.
  */
 const SI = (what: string) => `[${what}: approved copy from compliance]`;
+
+/** One product's copy as printed on its label (scripts/label-copy/README.md). */
+interface PrintedCopy {
+  dir?: string;
+  rates?: { h: string; b: string }[];
+  use?: string;
+  sig?: string;
+  haz?: string[];
+  ghs?: string[];
+  prev?: string;
+  resp?: string;
+  eyes?: string;
+  skin?: string;
+  swallow?: string;
+  inhale?: string;
+  stor?: string;
+  disp?: string;
+  keep?: string;
+  nothaz?: boolean;
+  note?: string;
+}
+const PRINTED = labelCopy as Record<string, PrintedCopy>;
+export const hasPrintedCopy = (id: string) => id in PRINTED;
+
+const NOT_HAZ = "Product is not classified as hazardous under 29 CFR 1910.1200.";
 
 /** CDI's standard Conditions of Sale (from the Super K label, rev 10 26 26). */
 export const CDI_CONDITIONS_OF_SALE =
@@ -20,24 +47,70 @@ export const CDI_CONDITIONS_OF_SALE =
 
 export function contentForProduct(p: Product): LabelContent {
   const c = draftFromProduct(p);
+  const L = PRINTED[p.id];
+  const warranty = c.warranty_text ?? CDI_CONDITIONS_OF_SALE;
+  if (!L) {
+    return {
+      ...c,
+      directions: c.directions ?? `{product_name}: ${SI("Directions for use")}`,
+      small_plot_rate: c.small_plot_rate ?? SI("Small-plot rate"),
+      coverage_per_unit: c.coverage_per_unit ?? SI("Coverage per jug"),
+      warranty_text: warranty,
+      precautionary: {
+        prevention: SI("Prevention statements"),
+        response: { general: SI("Response statements") },
+        storage: SI("Storage"),
+        disposal: SI("Disposal"),
+        other: "KEEP OUT OF REACH OF CHILDREN.",
+        ...c.precautionary,
+      },
+      signal_word: c.signal_word ?? "[SIGNAL WORD]",
+      hazard_statements: c.hazard_statements.length
+        ? c.hazard_statements
+        : [SI("Hazard statement")],
+      version: "draft",
+      review_notes: [
+        c.review_notes,
+        "No label image to read: directions, hazards and precautions are stand-ins.",
+      ]
+        .filter(Boolean)
+        .join("\n"),
+    };
+  }
+  const notHaz = !!L.nothaz && !L.sig;
+  const rates = (L.rates ?? []).map((r) => ({ heading: r.h, body: r.b }));
   return {
     ...c,
-    directions: c.directions ?? `{product_name}: ${SI("Directions for use")}`,
-    small_plot_rate: c.small_plot_rate ?? SI("Small-plot rate"),
-    coverage_per_unit: c.coverage_per_unit ?? SI("Coverage per jug"),
-    warranty_text: c.warranty_text ?? CDI_CONDITIONS_OF_SALE,
+    // labels without a directions section print their use notes there, or nothing
+    directions: L.dir ?? L.use ?? null,
+    // the original label had no rates section: print none
+    application_rates: rates,
+    use_notes: L.dir ? (L.use ?? null) : null,
+    small_plot_rate: null,
+    coverage_per_unit: null,
+    warranty_text: warranty,
     precautionary: {
-      prevention: SI("Prevention statements"),
-      response: { general: SI("Response statements") },
-      storage: SI("Storage"),
-      disposal: SI("Disposal"),
-      other: "KEEP OUT OF REACH OF CHILDREN.",
-      ...c.precautionary,
+      ...(L.prev ? { prevention: L.prev } : {}),
+      response: {
+        ...(L.resp ? { general: L.resp } : {}),
+        ...(L.skin ? { skin: L.skin } : {}),
+        ...(L.eyes ? { eyes: L.eyes } : {}),
+        ...(L.swallow ? { ingestion: L.swallow } : {}),
+        ...(L.inhale ? { inhalation: L.inhale } : {}),
+      },
+      ...(L.stor ? { storage: L.stor } : {}),
+      ...(L.disp ? { disposal: L.disp } : {}),
+      other: [L.keep ?? "Keep out of reach of children.", notHaz ? NOT_HAZ : ""]
+        .filter(Boolean)
+        .join(" "),
     },
-    signal_word: c.signal_word ?? "[SIGNAL WORD]",
-    hazard_statements: c.hazard_statements.length ? c.hazard_statements : [SI("Hazard statement")],
-    storage_temp: c.storage_temp,
+    signal_word: L.sig ?? (notHaz ? null : "[SIGNAL WORD]"),
+    not_hazardous: notHaz,
+    hazard_statements: L.haz ?? [],
+    ghs_pictograms: L.ghs ?? [],
     version: "draft",
+    review_notes:
+      [c.review_notes, L.note && `Label image: ${L.note}`].filter(Boolean).join("\n") || null,
   };
 }
 

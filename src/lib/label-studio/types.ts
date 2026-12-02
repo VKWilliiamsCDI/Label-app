@@ -55,6 +55,8 @@ export interface LabelContent {
   precautionary: Precautionary;
   /** DANGER | WARNING | CAUTION; a bracketed stand-in in builder drafts */
   signal_word: string | null;
+  /** the label states "not classified as hazardous under 29 CFR 1910.1200" */
+  not_hazardous?: boolean;
   hazard_statements: string[];
   /** GHS codes, e.g. "GHS07" */
   ghs_pictograms: string[];

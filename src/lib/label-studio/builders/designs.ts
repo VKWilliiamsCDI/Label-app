@@ -63,8 +63,9 @@ function makeBuilders(style: HeaderStyle): Record<string, Builder> {
           size: size + 0.5,
           leading: 1.1,
           bg: { fill: palette["primary"] ?? NEAR_BLACK, radius: 0.2, padX: 0.1, padY: 0.035 },
-          spaceBefore: 6,
-          spaceAfter: 4,
+          spaceBefore: 5,
+          spaceAfter: 3,
+          keepWithNext: true,
         }
       : {
           runs: [
@@ -76,8 +77,9 @@ function makeBuilders(style: HeaderStyle): Record<string, Builder> {
           ],
           size: size + 2.5,
           leading: 1.1,
-          spaceBefore: 8,
-          spaceAfter: 3,
+          spaceBefore: 6,
+          spaceAfter: 2,
+          keepWithNext: true,
         };
 
   const lead = (label: string, body: string, size: number, extra: Partial<Para> = {}): Para => ({
@@ -96,11 +98,20 @@ function makeBuilders(style: HeaderStyle): Record<string, Builder> {
   const ratesParas = (input: LabelInput, size: number): Para[] => {
     const rates = input.content.application_rates;
     if (!rates.length) return [{ runs: [{ text: SI("Application rates") }], size }];
-    return rates.map((r) => ({ runs: [{ text: r.body }], size, spaceAfter: 2 }));
+    const generic = (h: string) => /^(application rates?|rates?|general)$/i.test(h.trim());
+    return rates.map((r) => ({
+      runs: [
+        ...(generic(r.heading) ? [] : [{ text: `${r.heading}: `, bold: true }]),
+        { text: substituteName(r.body, input.productName) },
+      ],
+      size,
+      spaceAfter: 2,
+    }));
   };
+  /** directions plus any use notes (tank mix, timing) printed on the label */
   const directionsText = (input: LabelInput) =>
     substituteName(
-      input.content.directions ?? `{product_name}: ${SI("Directions for use")}`,
+      [input.content.directions, input.content.use_notes].filter(Boolean).join(" "),
       input.productName,
     );
 
@@ -176,7 +187,9 @@ function makeBuilders(style: HeaderStyle): Record<string, Builder> {
     const p = input.content.precautionary;
     const r = p.response ?? {};
     const out: Para[] = [];
-    if (p.prevention) out.push(lead("PRECAUTIONS:", p.prevention, size));
+    const haz = input.content.hazard_statements;
+    if (haz.length) out.push({ runs: [{ text: haz.join(" "), bold: true }], size, spaceAfter: 3 });
+    if (p.prevention) out.push(lead("PREVENTION:", p.prevention, size));
     if (r.general) out.push(lead("RESPONSE:", r.general, size));
     if (r.ingestion) out.push(sub("If swallowed:", r.ingestion, size));
     if (r.skin) out.push(sub("If on skin (or hair):", r.skin, size));
@@ -582,41 +595,75 @@ function makeBuilders(style: HeaderStyle): Record<string, Builder> {
       };
     },
 
+    /** pictograms + signal word (the statements open the precautions column) */
     hazard_line: (input, inner, zone, palette) => {
       const c = input.content;
-      const s = zone.font?.size ?? 8.5;
-      const ops: Op[] = [];
       const warnings: string[] = [];
-      const pic = Math.min(0.46, inner.h);
-      c.ghs_pictograms.slice(0, 3).forEach((code, i) => {
+      const codes = c.ghs_pictograms;
+      if (!c.signal_word && c.not_hazardous) {
+        return {
+          blocks: [
+            block(
+              inner,
+              [
+                {
+                  runs: [
+                    {
+                      text: "Product is not classified as hazardous under 29 CFR 1910.1200.",
+                      bold: true,
+                    },
+                  ],
+                  size: 7,
+                  leading: 1.15,
+                },
+              ],
+              palette["ink"] ?? NEAR_BLACK,
+              "middle",
+            ),
+          ],
+        };
+      }
+      const sigText = c.signal_word ?? "[SIGNAL WORD]";
+      const sigSize = 14;
+      const sigW = measure(sigText, sigSize, true) + 0.12;
+      const gap = 0.04;
+      const pic = codes.length
+        ? Math.min(inner.h, (inner.w - sigW - gap * (codes.length - 1)) / codes.length)
+        : 0;
+      const ops: Op[] = [];
+      codes.forEach((code, i) => {
         const g = ghsSvg(code);
-        if (g.placeholder) warnings.push(`GHS pictogram ${code}: official artwork not loaded yet.`);
+        if (g.placeholder)
+          warnings.push(`GHS pictogram ${code}: no artwork for it yet (placeholder drawn).`);
         ops.push({
           kind: "svg",
-          x: inner.x + i * (pic + 0.04),
+          x: inner.x + i * (pic + gap),
           y: inner.y + (inner.h - pic) / 2,
           w: pic,
           h: pic,
           svg: g.svg,
         });
       });
-      const used = c.ghs_pictograms.length
-        ? Math.min(3, c.ghs_pictograms.length) * (pic + 0.04) + 0.06
-        : 0;
-      const runs: Run[] = [
-        {
-          text: `${c.signal_word ?? "[SIGNAL WORD]"}: `,
-          bold: true,
-          color: palette["accentOnHazard"] ?? NEAR_BLACK,
-        },
-        { text: c.hazard_statements.join(" ") || SI("Hazard statement") },
-      ];
+      if (codes.length && pic < 0.3)
+        warnings.push(
+          `GHS pictograms are only ${pic.toFixed(2)} in wide here; check the minimum size.`,
+        );
+      const used = codes.length ? codes.length * (pic + gap) + 0.06 : 0;
       return {
         ops,
         blocks: [
           block(
             { x: inner.x + used, y: inner.y, w: inner.w - used, h: inner.h },
-            [{ runs, size: s, leading: 1.15 }],
+            [
+              {
+                runs: [
+                  { text: sigText, bold: true, color: palette["accentOnHazard"] ?? NEAR_BLACK },
+                ],
+                size: sigSize,
+                leading: 1,
+                noWrap: true,
+              },
+            ],
             palette["ink"] ?? NEAR_BLACK,
             "middle",
           ),
@@ -737,6 +784,77 @@ function makeBuilders(style: HeaderStyle): Record<string, Builder> {
       ],
     };
   };
+
+  /**
+   * All the label's running text in reading order, poured through the zone's columns:
+   * product information, rates, the GA panel (bands / cards), directions, hazard
+   * statements, precautions, Conditions of Sale. The side-panel design keeps its GA on
+   * the panel, so it leaves the GA out here.
+   */
+  const flowBody =
+    (withGa: boolean): Builder =>
+    (input, _inner, zone, palette) => {
+      const s = zone.font?.size ?? 7;
+      const ink = palette["ink"] ?? NEAR_BLACK;
+      const paras: Para[] = [
+        { ...header("Product information", palette, s), spaceBefore: 0 },
+        { runs: [{ text: description(input) }], size: s, leading: 1.15, spaceAfter: 2 },
+      ];
+      const rates: Para[] = input.content.application_rates.length
+        ? [
+            header("Application rates", palette, s),
+            ...ratesParas(input, s).map((p) => ({ ...p, leading: 1.12 })),
+          ]
+        : [];
+      // only when the original label has a directions section
+      const dirText = directionsText(input);
+      const directions: Para[] = dirText
+        ? [
+            header("Directions for use", palette, s),
+            { runs: [{ text: dirText }], size: s, leading: 1.12, spaceAfter: 2 },
+          ]
+        : [];
+      if (withGa) {
+        const accent = palette["accentText"] ?? NEAR_BLACK;
+        const group = {
+          id: "ga",
+          fill: style === "pill" ? (palette["tintA"] ?? "#FDECDE") : (palette["card"] ?? WHITE),
+          radius: 0.08,
+          pad: style === "pill" ? 0.1 : 0.02,
+        };
+        const ga = [
+          { ...gaHeader(palette, s), spaceBefore: 8 },
+          ...gaRuled(
+            input,
+            s,
+            accent,
+            style === "pill" ? accent : (palette["ruleOnCard"] ?? "#9AA5A0"),
+          ),
+        ].map((p) => ({ ...p, group }));
+        paras.push(...rates, ...ga, ...directions);
+      } else {
+        paras.push(...directions, ...rates);
+      }
+      paras.push(
+        header("Precautions", palette, s),
+        ...precautions(input, s, true).map((p, i) => ({
+          ...p,
+          leading: 1.12,
+          ...(i === 0 ? { spaceBefore: 0 } : {}),
+        })),
+        header("Conditions of sale", palette, s),
+        {
+          runs: [{ text: input.content.warranty_text ?? SI("Conditions of sale") }],
+          size: s,
+          leading: 1.1,
+        },
+      );
+      const boxes = zone.columns ?? [];
+      if (!boxes.length) throw new Error(`Flow zone ${zone.id} has no columns`);
+      return { flow: { boxes, paras, color: ink } };
+    };
+  b["flow_body"] = flowBody(true);
+  b["flow_body_no_ga"] = flowBody(false);
 
   const netBox =
     (colorKey: string): Builder =>

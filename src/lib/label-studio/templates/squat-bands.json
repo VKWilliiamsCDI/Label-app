@@ -37,32 +37,42 @@
       }
     },
     {
-      "id": "info-rates",
+      "id": "body",
       "box": {
         "x": 0.3,
         "y": 2.04,
-        "w": 2.48,
+        "w": 10.41,
         "h": 3.3
       },
-      "content": "info_rates",
+      "content": "flow_body",
+      "columns": [
+        {
+          "x": 0.3,
+          "y": 2.04,
+          "w": 2.48,
+          "h": 3.3
+        },
+        {
+          "x": 2.98,
+          "y": 2.04,
+          "w": 2.5,
+          "h": 2.46
+        },
+        {
+          "x": 5.66,
+          "y": 2.7,
+          "w": 2.55,
+          "h": 2.64
+        },
+        {
+          "x": 8.4,
+          "y": 2.04,
+          "w": 2.31,
+          "h": 2.36
+        }
+      ],
       "font": {
-        "size": 8,
-        "min": 6,
-        "leading": 1.2
-      },
-      "regulatory": true
-    },
-    {
-      "id": "ga-directions",
-      "box": {
-        "x": 2.98,
-        "y": 2.04,
-        "w": 2.5,
-        "h": 2.48
-      },
-      "content": "ga_directions_bands",
-      "font": {
-        "size": 7.5,
+        "size": 7,
         "min": 6,
         "leading": 1.2
       },
@@ -107,38 +117,6 @@
         "size": 8.5,
         "min": 6,
         "leading": 1.15
-      },
-      "regulatory": true
-    },
-    {
-      "id": "precautions",
-      "box": {
-        "x": 5.66,
-        "y": 2.7,
-        "w": 2.55,
-        "h": 2.64
-      },
-      "content": "precautions_keep",
-      "font": {
-        "size": 6.8,
-        "min": 6,
-        "leading": 1.17
-      },
-      "regulatory": true
-    },
-    {
-      "id": "conditions",
-      "box": {
-        "x": 8.4,
-        "y": 2.04,
-        "w": 2.31,
-        "h": 2.36
-      },
-      "content": "conditions",
-      "font": {
-        "size": 6.8,
-        "min": 6,
-        "leading": 1.17
       },
       "regulatory": true
     },

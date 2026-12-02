@@ -1,0 +1,21 @@
+{
+ "nothaz": false,
+ "sig": "WARNING",
+ "haz": [
+  "May intensify fire; oxidizer.",
+  "Causes eye irritation.",
+  "May cause respiratory irritation.",
+  "May cause damage to central nervous system and lungs through prolonged or repeat exposure."
+ ],
+ "ghs": [
+  "GHS03",
+  "GHS07",
+  "GHS08"
+ ],
+ "prev": "Keep away from heat. Keep/Store away from clothing and combustible materials. Take any precaution to avoid mixing with combustibles. Wear protective gloves, chemical splash proof goggles and face protection. Do not breathe vapors, mists or sprays. Use only outdoors or in a well-ventilated area. Wash thoroughly after handling.",
+ "inhale": "Remove person to fresh air and keep comfortable for breathing. Call doctor or poison control if you feel unwell.",
+ "eyes": "Rinse cautiously with water for several minutes. Remove contact lenses, if present and easy to do. Continue rinsing. If eye irritation persists, get medical attention. Get medical advice/attention if you feel unwell.",
+ "stor": "Store locked up. Store in a well-ventilated place. Keep container tightly closed.",
+ "disp": "Dispose of contents/containers in accordance with local/regional/national regulations (See Section 13 of SDS). Containers may be triple rinsed and offered for recycling.",
+ "keep": "Keep away from children. Do not contaminate feed, seed or water supplies."
+}

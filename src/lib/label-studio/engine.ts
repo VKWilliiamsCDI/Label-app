@@ -1,5 +1,5 @@
 import { FORMATS, PRINT, type FormatSpec } from "./print-config";
-import { fitBlocks, measure, type TextBlock } from "./text";
+import { fitBlocks, fitFlow, measure, type Para, type TextBlock } from "./text";
 import type { LabelContent, Partner } from "./types";
 
 /**
@@ -66,6 +66,8 @@ export interface ZoneTemplate {
   regulatory?: boolean;
   /** degrees clockwise, for the barcode */
   rotate?: number;
+  /** column boxes for a flow zone, in reading order */
+  columns?: Box[];
   /** rounded corners on the fill / outline, inches (ignored on edges that bleed) */
   radius?: number;
   /** outline color binding or hex, drawn over the fill */
@@ -114,6 +116,8 @@ export interface Palette {
 export interface BuildResult {
   ops?: Op[];
   blocks?: TextBlock[];
+  /** text poured through several column boxes in order (see layoutFlow) */
+  flow?: { boxes: Box[]; paras: Para[]; color: string };
   warnings?: string[];
 }
 
@@ -132,6 +136,8 @@ export interface ResolvedZone {
   ops: Op[];
   scale: number;
   overflow: boolean;
+  /** share of the box the text needs at the final size (over 1 = runs past it) */
+  need?: number;
 }
 
 export interface ResolvedLabel {
@@ -220,27 +226,43 @@ export function resolveLabel(
     }
     let scale = 1;
     let overflow = false;
+    let need = 0;
     if (z.content) {
       const builder = builders[z.content];
       if (!builder) throw new Error(`No builder for content "${z.content}" (zone ${z.id})`);
       const built = builder(input, innerBox(z), z, palette);
       ops.push(...(built.ops ?? []));
       warnings.push(...(built.warnings ?? []));
+      if (built.flow) {
+        const minPt = Math.max(z.font?.min ?? 0, z.regulatory ? PRINT.minRegulatoryPt : 0);
+        const fit = fitFlow(built.flow.boxes, built.flow.paras, built.flow.color, minPt);
+        ops.push(...fit.ops);
+        scale = fit.scale;
+        overflow = fit.overflow;
+        need = fit.need;
+        if (overflow)
+          warnings.push(
+            `Label text runs ${Math.round((fit.need - 1) * 100)}% past the space for it even at ${minPt} pt: shorten the copy or use another design.`,
+          );
+        else if (scale < 0.999)
+          warnings.push(`Label text set at ${Math.round(scale * 100)}% to fit.`);
+      }
       if (built.blocks?.length) {
         const minPt = Math.max(z.font?.min ?? 0, z.regulatory ? PRINT.minRegulatoryPt : 0);
         const fit = fitBlocks(built.blocks, minPt);
         ops.push(...fit.ops);
         scale = fit.scale;
         overflow = fit.overflow;
+        need = fit.need;
         if (overflow)
           warnings.push(
-            `${z.id}: text doesn't fit even at ${minPt} pt. Shorten the copy or enlarge the zone.`,
+            `${z.id}: text runs ${Math.round((fit.need - 1) * 100)}% past its space even at ${minPt} pt.`,
           );
         else if (scale < 0.999)
           warnings.push(`${z.id}: text shrunk to ${Math.round(scale * 100)}% to fit.`);
       }
     }
-    const zone: ResolvedZone = { id: z.id, box: z.box, fillBox, ops, scale, overflow };
+    const zone: ResolvedZone = { id: z.id, box: z.box, fillBox, ops, scale, overflow, need };
     warnings.push(...safeZoneWarnings(zone, format));
     return zone;
   });

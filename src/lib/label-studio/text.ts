@@ -66,6 +66,8 @@ export interface Para {
   rule?: { color: string; weightPt?: number };
   /** consecutive paragraphs with the same group id share one filled panel that grows with them */
   group?: { id: string; fill: string; radius?: number; pad?: number };
+  /** in a flow, start a new column rather than end one with this paragraph (headings) */
+  keepWithNext?: boolean;
 }
 
 export interface TextBlock {
@@ -156,6 +158,8 @@ const lineWidth = (line: Word[], size: number) => {
 export function layoutBlock(
   block: TextBlock,
   scale: number,
+  /** no paragraph is scaled below this (one already smaller stays as set) */
+  minPt = 0,
 ): { ops: Op[]; height: number; overWidth: boolean } {
   const { box } = block;
   const ops: Op[] = [];
@@ -184,7 +188,7 @@ export function layoutBlock(
     open = null;
   };
   block.paras.forEach((p, pi) => {
-    const size = p.size * scale;
+    const size = Math.max(p.size * scale, Math.min(p.size, minPt));
     const lh = (size * (p.leading ?? 1.18)) / 72;
     const indent = p.indent ?? 0;
     if (open && open.id !== p.group?.id) closeGroup();
@@ -327,18 +331,180 @@ export function layoutBlock(
 export function fitBlocks(
   blocks: TextBlock[],
   minPt: number,
-): { ops: Op[]; scale: number; overflow: boolean } {
-  const smallest = Math.min(...blocks.flatMap((b) => b.paras.map((p) => p.size)), Infinity);
-  const floor = Number.isFinite(smallest) ? Math.min(1, minPt / smallest) : 1;
+): { ops: Op[]; scale: number; overflow: boolean; need: number } {
+  // as fitFlow: shrink until the most common size reaches minPt; nothing goes under it
+  const counts = new Map<number, number>();
+  for (const b of blocks)
+    for (const p of b.paras) counts.set(p.size, (counts.get(p.size) ?? 0) + 1);
+  const body = [...counts].sort((a, b) => b[1] - a[1])[0]?.[0] ?? minPt;
+  const floor = body > 0 ? Math.min(1, minPt / body) : 1;
   let scale = 1;
   for (;;) {
-    const laid = blocks.map((b) => layoutBlock(b, scale));
+    const laid = blocks.map((b) => layoutBlock(b, scale, minPt));
     const fits = laid.every(
       (l, i) => !l.overWidth && l.height <= (blocks[i] as TextBlock).box.h + 1e-6,
     );
     if (fits || scale <= floor + 1e-9) {
-      return { ops: laid.flatMap((l) => l.ops), scale, overflow: !fits };
+      // how much of its box the tallest block needs (1 = exactly full)
+      const need = Math.max(
+        ...laid.map((l, i) => l.height / Math.max(1e-6, (blocks[i] as TextBlock).box.h)),
+      );
+      return { ops: laid.flatMap((l) => l.ops), scale, overflow: !fits, need };
     }
+    scale = Math.max(floor, scale - 0.02);
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Flow: one run of paragraphs poured through several column boxes in order,
+// like linked text frames. Plain paragraphs split between columns at a line
+// break; grouped paragraphs (a tinted GA panel) and pill headings stay whole;
+// a heading never ends a column on its own.
+// ---------------------------------------------------------------------------
+
+function wordsToRuns(ws: Word[]): Run[] {
+  const out: Run[] = [];
+  for (const w of ws) {
+    const last = out[out.length - 1];
+    if (last && !!last.bold === w.bold && !!last.italic === !!w.italic && last.color === w.color)
+      last.text += w.text;
+    else
+      out.push({
+        text: w.text,
+        ...(w.bold ? { bold: true } : {}),
+        ...(w.italic ? { italic: true } : {}),
+        ...(w.color ? { color: w.color } : {}),
+      });
+  }
+  return out;
+}
+
+const splittable = (p: Para) => !p.bg && !p.group && !p.right && !p.noWrap && !p.rule;
+
+/** first `maxLines` lines of a paragraph, and the rest (or null) */
+function splitPara(p: Para, width: number, size: number, maxLines: number): [Para, Para | null] {
+  const lines = wrap(p, width, size);
+  if (lines.length <= maxLines) return [p, null];
+  const head = wordsToRuns(lines.slice(0, maxLines).flat());
+  const tail = wordsToRuns(lines.slice(maxLines).flat());
+  return [
+    { ...p, runs: head, spaceAfter: 0 },
+    { ...p, runs: tail, spaceBefore: 0 },
+  ];
+}
+
+/** consecutive paragraphs sharing a group id travel together */
+function units(paras: Para[]): Para[][] {
+  const out: Para[][] = [];
+  for (const p of paras) {
+    const last = out[out.length - 1];
+    const lastGroup = last?.[0]?.group?.id;
+    if (last && p.group && lastGroup === p.group.id) last.push(p);
+    else out.push([p]);
+  }
+  return out;
+}
+
+export function layoutFlow(
+  boxes: Box[],
+  paras: Para[],
+  color: string,
+  scale: number,
+  minPt = 0,
+): { ops: Op[]; fits: boolean; need: number } {
+  const queue = units(paras);
+  const ops: Op[] = [];
+  let bi = 0;
+  let y = 0;
+  const unitHeight = (u: Para[], w: number) =>
+    layoutBlock({ box: { x: 0, y: 0, w, h: 1e6 }, paras: u, color }, scale, minPt).height;
+  while (queue.length && bi < boxes.length) {
+    const box = boxes[bi] as Box;
+    const u = queue[0] as Para[];
+    const first = u[0] as Para;
+    const sb = y > 0 ? ((first.spaceBefore ?? 0) * scale) / 72 : 0;
+    const avail = box.h - y - sb;
+    const sub: TextBlock = {
+      box: { x: box.x, y: box.y + y + sb, w: box.w, h: avail },
+      paras: u,
+      color,
+    };
+    const laid = layoutBlock(sub, scale, minPt);
+    // a heading must keep at least two lines of what follows in the same column
+    let needAfter = 0;
+    if (u.length === 1 && first.keepWithNext && queue[1]) {
+      const next = queue[1][0] as Para;
+      needAfter =
+        ((next.spaceBefore ?? 0) * scale) / 72 +
+        (2 * next.size * scale * (next.leading ?? 1.18)) / 72;
+    }
+    if (laid.height + needAfter <= avail + 1e-6 && !laid.overWidth) {
+      ops.push(...laid.ops);
+      y += sb + laid.height;
+      queue.shift();
+      continue;
+    }
+    // try to split a plain paragraph at a line break
+    if (u.length === 1 && splittable(first)) {
+      const size = Math.max(first.size * scale, Math.min(first.size, minPt));
+      const lh = (size * (first.leading ?? 1.18)) / 72;
+      const maxLines = Math.floor((avail + 1e-6) / lh);
+      const width = box.w - (first.indent ?? 0);
+      if (maxLines >= 2) {
+        const [a, b] = splitPara(first, width, size, maxLines);
+        if (b && wrap(b, width, size).length >= 1) {
+          const placed = layoutBlock({ ...sub, paras: [a] }, scale, minPt);
+          ops.push(...placed.ops);
+          queue[0] = [b];
+          bi++;
+          y = 0;
+          continue;
+        }
+      }
+    }
+    if (y === 0) {
+      // too tall for an empty column: place it anyway (it will be flagged)
+      ops.push(...laid.ops);
+      queue.shift();
+      bi++;
+      continue;
+    }
+    bi++;
+    y = 0;
+  }
+  if (!queue.length) {
+    const lastBox = boxes[Math.min(bi, boxes.length - 1)] as Box;
+    return {
+      ops,
+      fits: true,
+      need: bi < boxes.length ? (bi + y / Math.max(1e-6, lastBox.h)) / boxes.length : 1,
+    };
+  }
+  // what's left over, as a share of the total column height
+  const w = (boxes[0] as Box).w;
+  const left = queue.reduce((h, u) => h + unitHeight(u, w), 0);
+  const total = boxes.reduce((h, b) => h + b.h, 0);
+  return { ops, fits: false, need: 1 + left / Math.max(1e-6, total) };
+}
+
+/** largest scale (2% steps, never under minPt) at which the flow fits its columns */
+export function fitFlow(
+  boxes: Box[],
+  paras: Para[],
+  color: string,
+  minPt: number,
+): { ops: Op[]; scale: number; overflow: boolean; need: number } {
+  // shrink until the body text (the most common size) reaches minPt; headings stay
+  // proportionally larger and anything already at or under minPt is left alone
+  const counts = new Map<number, number>();
+  for (const p of paras) counts.set(p.size, (counts.get(p.size) ?? 0) + 1);
+  const body = [...counts].sort((a, b) => b[1] - a[1])[0]?.[0] ?? minPt;
+  const floor = body > 0 ? Math.min(1, minPt / body) : 1;
+  let scale = 1;
+  for (;;) {
+    const f = layoutFlow(boxes, paras, color, scale, minPt);
+    if (f.fits || scale <= floor + 1e-9)
+      return { ops: f.ops, scale, overflow: !f.fits, need: f.need };
     scale = Math.max(floor, scale - 0.02);
   }
 }

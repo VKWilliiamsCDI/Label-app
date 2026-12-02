@@ -1,85 +1,182 @@
 {
   "format": "tall",
   "reference": "Tall design 4 'Cards', adapted from the Super K squat options (rev 10 26 26)",
-  "stamp": { "x": 6.58, "y": 6.36, "align": "end", "color": "ink" },
+  "stamp": {
+    "x": 6.58,
+    "y": 6.36,
+    "align": "end",
+    "color": "ink"
+  },
   "zones": [
     {
       "id": "logo",
-      "box": { "x": 0.25, "y": 0.25, "w": 2.55, "h": 1.05 },
+      "box": {
+        "x": 0.25,
+        "y": 0.25,
+        "w": 2.55,
+        "h": 1.05
+      },
       "content": "logo_on_white"
     },
     {
       "id": "name",
-      "box": { "x": 2.95, "y": 0.22, "w": 3.8, "h": 0.72 },
-      "content": "name_inline",
-      "font": { "size": 48, "min": 18, "leading": 1.0 }
+      "box": {
+        "x": 2.95,
+        "y": 0.22,
+        "w": 3.8,
+        "h": 0.72
+      },
+      "font": {
+        "size": 48,
+        "min": 18,
+        "leading": 1.0
+      },
+      "content": "name_inline"
     },
-    { "id": "chips", "box": { "x": 2.95, "y": 1.0, "w": 3.8, "h": 0.28 }, "content": "chips" },
+    {
+      "id": "chips",
+      "box": {
+        "x": 2.95,
+        "y": 1.0,
+        "w": 3.8,
+        "h": 0.28
+      },
+      "content": "chips"
+    },
     {
       "id": "card-1",
-      "box": { "x": 0.25, "y": 1.45, "w": 2.06, "h": 5.05 },
-      "fill": "card",
-      "radius": 0.1,
-      "content": "info_rates",
-      "padding": { "t": 0.12, "r": 0.12, "b": 0.1, "l": 0.12 },
-      "font": { "size": 7.3, "min": 6, "leading": 1.2 },
-      "regulatory": true
-    },
-    {
-      "id": "card-2",
-      "box": { "x": 2.47, "y": 1.45, "w": 2.06, "h": 5.05 },
+      "box": {
+        "x": 0.25,
+        "y": 1.45,
+        "w": 2.06,
+        "h": 5.05
+      },
       "fill": "card",
       "radius": 0.1
     },
     {
-      "id": "ga-directions",
-      "box": { "x": 2.47, "y": 1.45, "w": 2.06, "h": 4.12 },
-      "content": "ga_directions",
-      "padding": { "t": 0.12, "r": 0.12, "b": 0.04, "l": 0.12 },
-      "font": { "size": 7, "min": 6, "leading": 1.2 },
+      "id": "card-2",
+      "box": {
+        "x": 2.47,
+        "y": 1.45,
+        "w": 2.06,
+        "h": 5.05
+      },
+      "fill": "card",
+      "radius": 0.1
+    },
+    {
+      "id": "card-3",
+      "box": {
+        "x": 4.69,
+        "y": 1.45,
+        "w": 2.06,
+        "h": 5.05
+      },
+      "fill": "card",
+      "radius": 0.1
+    },
+    {
+      "id": "body",
+      "box": {
+        "x": 0.37,
+        "y": 1.57,
+        "w": 6.26,
+        "h": 4.81
+      },
+      "content": "flow_body",
+      "columns": [
+        {
+          "x": 0.37,
+          "y": 1.57,
+          "w": 1.82,
+          "h": 4.81
+        },
+        {
+          "x": 2.59,
+          "y": 1.57,
+          "w": 1.82,
+          "h": 4.0
+        },
+        {
+          "x": 4.81,
+          "y": 2.18,
+          "w": 1.82,
+          "h": 3.4
+        }
+      ],
+      "font": {
+        "size": 7,
+        "min": 6,
+        "leading": 1.2
+      },
       "regulatory": true
     },
     {
       "id": "mfg",
-      "box": { "x": 2.56, "y": 5.66, "w": 1.88, "h": 0.75 },
+      "box": {
+        "x": 2.56,
+        "y": 5.66,
+        "w": 1.88,
+        "h": 0.75
+      },
       "fill": "white",
       "radius": 0.07,
-      "content": "mfg_cdi",
-      "padding": { "t": 0.05, "r": 0.06, "b": 0.05, "l": 0.06 }
-    },
-    {
-      "id": "card-3",
-      "box": { "x": 4.69, "y": 1.45, "w": 2.06, "h": 5.05 },
-      "fill": "card",
-      "radius": 0.1
+      "padding": {
+        "t": 0.05,
+        "r": 0.06,
+        "b": 0.05,
+        "l": 0.06
+      },
+      "content": "mfg_cdi"
     },
     {
       "id": "hazard",
-      "box": { "x": 4.78, "y": 1.54, "w": 1.88, "h": 0.56 },
+      "box": {
+        "x": 4.78,
+        "y": 1.54,
+        "w": 1.88,
+        "h": 0.56
+      },
       "fill": "white",
       "radius": 0.07,
-      "content": "hazard_line",
-      "padding": { "t": 0.05, "r": 0.08, "b": 0.05, "l": 0.08 },
-      "font": { "size": 7.5, "min": 6, "leading": 1.15 },
-      "regulatory": true
-    },
-    {
-      "id": "precautions",
-      "box": { "x": 4.69, "y": 2.16, "w": 2.06, "h": 3.42 },
-      "content": "precautions_all",
-      "padding": { "t": 0.04, "r": 0.12, "b": 0.06, "l": 0.12 },
-      "font": { "size": 6.5, "min": 6, "leading": 1.15 },
-      "regulatory": true
+      "padding": {
+        "t": 0.05,
+        "r": 0.08,
+        "b": 0.05,
+        "l": 0.08
+      },
+      "font": {
+        "size": 7.5,
+        "min": 6,
+        "leading": 1.15
+      },
+      "regulatory": true,
+      "content": "hazard_line"
     },
     {
       "id": "net",
-      "box": { "x": 4.78, "y": 5.66, "w": 1.88, "h": 0.75 },
+      "box": {
+        "x": 4.78,
+        "y": 5.66,
+        "w": 1.88,
+        "h": 0.75
+      },
       "fill": "white",
       "radius": 0.07,
-      "content": "net_box",
-      "padding": { "t": 0.05, "r": 0.1, "b": 0.12, "l": 0.1 },
-      "font": { "size": 7.5, "min": 6, "leading": 1.3 },
-      "regulatory": true
+      "padding": {
+        "t": 0.05,
+        "r": 0.1,
+        "b": 0.12,
+        "l": 0.1
+      },
+      "font": {
+        "size": 7.5,
+        "min": 6,
+        "leading": 1.3
+      },
+      "regulatory": true,
+      "content": "net_box"
     }
   ]
 }
