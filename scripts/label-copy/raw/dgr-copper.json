@@ -1,0 +1,30 @@
+{
+ "sig": "DANGER",
+ "haz": [
+  "Causes severe skin burns and serious eye damage.",
+  "May be corrosive to metals.",
+  "May intensify fire; oxidizer."
+ ],
+ "ghs": [
+  "GHS05",
+  "GHS03"
+ ],
+ "prev": "Keep away from heat. Keep/Store away from clothing and combustible materials. Take any precaution to avoid mixing with combustibles. Wear protective gloves, chemical splash proof goggles and face protection. Do not breathe vapors, mists or sprays. Use only in a well-ventilated area. Wash thoroughly after use. Do not eat/drink/smoke when using this product. Keep in original container.",
+ "swallow": "Rinse mouth, Do NOT induce vomiting. Immediately call doctor.",
+ "skin": "Take off immediately all contaminated clothing. Rinse skin with water/shower. Wash contaminated clothing before reuse. Immediately call doctor.",
+ "inhale": "Remove person to fresh air and keep comfortable for breathing. Immediately call doctor.",
+ "eyes": "Rinse cautiously with water for several minutes. Remove contact lenses, if present and easy to do. Continue rinsing. Immediately call doctor.",
+ "resp": "Get medical advice/attention if you feel unwell. Absorb spillage to prevent material damage.",
+ "stor": "Store locked up. Store above 32°F. Store in corrosive resistant container (polyethylene, polypropylene or fiberglass, See Section 7 of SDS).",
+ "disp": "Dispose of contents/containers in accordance with local/regional/national regulations (See Section 13 of SDS). Containers may be triple rinsed and offered for recycling. Do not reuse container.",
+ "keep": "Keep away from children. Do not drink. Do not contaminate feed, seed or water supplies. Do not allow to dry out. NOTE: Avoid spraying on concrete or painted surfaces as staining may occur. A jar compatibility test should be performed prior to mixing and application of unfamiliar combinations.",
+ "nothaz": false,
+ "dir": "For ground application only. Not for foliar use. (1) Do not use with liquid foliar or ground fertilizer containing phosphates. (2) A jar-test to check the compatibilities of new or unfamiliar combination should be performed prior to mixing and application.",
+ "use": "{product_name} is a concentrated aqueous solution of Copper that has twice the solubility on a metal basis as Copper Sulfate at 0°C and is designed for the addition to fluid fertilizer without Nitrogen reduction. Wherever Copper Sulfate has been used with desired results, it can be substituted at the same concentration with little or no change in the final mix behavior.",
+ "rates": [
+  {
+   "h": "Fruit Crops (including citrus)",
+   "b": "Prevention of mild copper deficiency: rates may vary based on soil type and severity of symptoms. Apply 4-8 ounces per acre in enough water to allow for thorough coverage. Leaf and fruit drop will occur at these rates during periods of environmental stress or drought. Do Not use on stone fruit. May also be applied through most drip or micro-sprinkler type irrigation systems."
+  }
+ ]
+}

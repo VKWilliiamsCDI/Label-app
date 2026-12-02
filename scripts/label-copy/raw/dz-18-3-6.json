@@ -1,0 +1,50 @@
+{
+ "prev": "Wash thoroughly after handling. Wear protective gloves, chemical splash proof goggles, and face protection.",
+ "skin": "Wash with plenty of water. Take off contaminated clothing and wash it before reuse. If skin irritation occurs: Get medical attention.",
+ "eyes": "Rinse cautiously with water for several minutes. Remove contact lenses, if present and easy to do. Continue rinsing. If eye irritation persists, get medical attention.",
+ "swallow": "Rinse mouth. Drink large amounts of water. Do NOT induce vomiting. Call doctor or poison control.",
+ "inhale": "Remove to fresh air and keep at rest in a position comfortable for breathing. Get medical attention for any breathing difficulty.",
+ "stor": "Keep container tightly closed. Store above 42°F.",
+ "disp": "Dispose of contents/containers in accordance with local/regional/national regulations (See Section 13 of SDS). Containers may be triple rinsed and offered for recycling.",
+ "keep": "Keep away from children. Do not take internally. Do not contaminate feed, seed or water supplies. Use only outdoors or in a well-ventilated area.",
+ "sig": "WARNING",
+ "haz": [
+  "Causes skin and serious eye irritation."
+ ],
+ "ghs": [
+  "GHS07"
+ ],
+ "nothaz": false,
+ "dir": "{product_name} may be applied as an undiluted spray or mixed with water where spray equipment requires more volume. Avoid high spray volumes (generally over 25 gallons per acre) where possible because of excessive run-off. When adding pHylo or other acidifying agents to your tank, apply within 8 hours as the stability of the {product_name} could be affected. Nitrogen rates of 0.1 to 0.8 pounds/1000 sq. ft. are suggested depending on the frequency of application, turf traffic, turf species and season. For general conditions use: 0.1 to 0.4 lbs. of N for frequent applications (1 to 2 weeks) or 0.5 to 0.8 lbs. of N for less frequent applications (3 to 4 weeks).",
+ "use": "Compatible with most crop protection chemicals, micronutrients and growth regulators. An exception is Sevin 80 Sprayable. A jar compatibility test should be performed prior to mixing and application of new or unfamiliar combinations.",
+ "rates": [
+  {
+   "h": "Citrus",
+   "b": "Apply 1-2 gallons per acre in enough water to allow for thorough coverage."
+  },
+  {
+   "h": "Trees & Ornamentals",
+   "b": "Apply 2-4 quarts per acre in enough water to allow for thorough coverage."
+  },
+  {
+   "h": "Vegetables",
+   "b": "Apply 2-4 quarts per acre in enough water to allow for thorough coverage. Low volume sprays should give the best results."
+  },
+  {
+   "h": "Small Fruit (including blueberries, grapes and strawberries)",
+   "b": "Apply 2-4 quarts at early leaf stage in enough water to allow for thorough coverage. Repeat every 7-10 days as necessary."
+  },
+  {
+   "h": "Greens",
+   "b": "Apply 20-32 oz. per 1,000 sq. ft. in a minimum of 2 to 4 gallons of water or in enough water to cover. Repeat as often as needed."
+  },
+  {
+   "h": "Tee-boxes",
+   "b": "Use 1 1/2 - 2 pints per 1000 sq. ft. in a minimum of 2 to 4 gallons of water or in enough water to allow for thorough coverage. Repeat as needed."
+  },
+  {
+   "h": "Turf",
+   "b": "Apply 1 pint per 1000 sq. ft. in enough water to cover, which will provide 0.25 lbs. of Nitrogen. In Florida, use in accordance with the recommendations in \"BMP's for the Enhancement of Environmental Quality on Florida Golf Courses\"."
+  }
+ ]
+}

@@ -1,0 +1,34 @@
+{
+ "prev": "Do not breathe vapors, mists or sprays. Wash thoroughly after handling. Use only outdoors or in a well-ventilated area.",
+ "resp": "Get medical attention/advice if you feel unwell.",
+ "swallow": "Rinse mouth, Do NOT induce vomiting. Drink 2 glasses of water. Contact doctor or poison center.",
+ "skin": "Rinse skin with water/shower. Wash contaminated clothing separate from other laundry before reuse.",
+ "inhale": "Remove person to fresh air and keep comfortable for breathing.",
+ "eyes": "Rinse cautiously with water for several minutes. Remove contact lenses, if present and easy to do.",
+ "stor": "Store above 42°F.",
+ "disp": "Dispose of contents/containers in accordance with local/regional/national regulations (See Section 13 of SDS). Containers may be triple rinsed and offered for recycling.",
+ "keep": "Keep away from children. Do not drink. Do not contaminate feed, seed or water supplies. Avoid spraying on concrete surfaces as staining may occur.",
+ "sig": "WARNING",
+ "haz": [
+  "May cause damage to central nervous system through prolonged or repeat exposure."
+ ],
+ "ghs": [
+  "GHS08"
+ ],
+ "nothaz": false,
+ "dir": "{product_name} liquid foliar spray should be applied at 2-3 quarts per acre in enough water to cover. Aerial applications: 1-2 quarts per acre in a minimum of 5 gallons of water per acre. If added to the spray tank first, it will aid in lowering water pH. A jar test to check the compatibilities of new or unfamiliar combinations should be performed prior to mixing and application. The addition of a non-ionic surfactant and/or urea nitrogen will aid in uptake.",
+ "rates": [
+  {
+   "h": "Citrus and Fruit Crops",
+   "b": "Mature trees: Use 2-3 quarts per acre per application in enough water to cover but not to run off. Repeat applications in summer and fall sprays as needed. DO NOT USE ON STONE FRUITS."
+  },
+  {
+   "h": "Young trees",
+   "b": "Use 2 quarts per 100 gallons of water and cover leaf surface thoroughly but not run off."
+  },
+  {
+   "h": "Pecans",
+   "b": "Use 2-3 quarts per acre in enough water to allow for thorough coverage but not to run off."
+  }
+ ]
+}

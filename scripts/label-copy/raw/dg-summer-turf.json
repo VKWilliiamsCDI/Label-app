@@ -1,0 +1,32 @@
+{
+ "prev": "Do not breathe vapors, mists or sprays. Wash thoroughly after handling. Use only outdoors or in a well-ventilated area. Wear chemical splash proof goggles, face protection and chemical resistant gloves.",
+ "resp": "Get medical attention/advice if you feel unwell.",
+ "swallow": "Rinse mouth, Do NOT induce vomiting. Drink 2 glasses of water. Call poison center or physician.",
+ "skin": "Wash with plenty of water. Take off contaminated clothing and wash before reuse. If skin irritation occurs, get medical attention/advice.",
+ "inhale": "Remove person to fresh air and keep comfortable for breathing. Get medical attention if you feel unwell.",
+ "eyes": "Rinse cautiously with water for several minutes. Remove contact lenses, if present and easy to do. Continue rinsing. If eye irritation persists, get medical advice/attention.",
+ "stor": "Keep container tightly closed when not in use. Store above 32°F.",
+ "disp": "Dispose of contents/containers in accordance with local/regional/national regulations (See Section 13 of SDS). Containers may be triple rinsed and offered for recycling.",
+ "keep": "Keep away from children. Do not drink. Do not contaminate feed, seed or water supplies. NOTE: Avoid contact with unfinished wood products, painted surfaces or concrete as this product will cause staining.",
+ "sig": "WARNING",
+ "haz": [
+  "Causes skin and serious eye irritation.",
+  "May cause damage to central nervous system through prolonged or repeat exposure."
+ ],
+ "ghs": [
+  "GHS07",
+  "GHS08"
+ ],
+ "nothaz": false,
+ "dir": "{product_name} should be applied at least once a month in enough water to allow for thorough coverage, usually a minimum of 2½ gallons per acre (7 oz. per 1000 sq.ft). Fertigation: 30 gallons of {product_name} may be mixed in 1000 gallons of water and applied through any type of irrigation system. A jar-test to check the compatibilities of unfamiliar or new combinations should be performed prior to mixing and application. The addition of a non-ionic surfactant and/or urea will aid in plant uptake.",
+ "rates": [
+  {
+   "h": "Turf/Sod/Lawns",
+   "b": "Apply 2½ gallons of {product_name} per acre (7 oz. per 1000 sq. ft.) in enough water to cover."
+  },
+  {
+   "h": "Shrubs",
+   "b": "Mix 1 gallon of {product_name} per 100 gallons of water and spray to run-off."
+  }
+ ]
+}

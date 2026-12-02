@@ -1,0 +1,30 @@
+{
+ "prev": "Do not breathe vapors, mists or sprays. Wash thoroughly after handling. Use only outdoors or in a well-ventilated area.",
+ "resp": "Get medical attention/advice if you feel unwell.",
+ "swallow": "Rinse mouth, Do NOT induce vomiting. Drink 2 glasses of water. Contact doctor or poison center.",
+ "skin": "Rinse skin with water/shower. Wash contaminated clothing separate from other laundry before reuse.",
+ "inhale": "Remove person to fresh air and keep comfortable for breathing.",
+ "eyes": "Rinse cautiously with water for several minutes. Remove contact lenses, if present and easy to do.",
+ "stor": "Keep container tightly closed when not in use. Store above 32°F.",
+ "disp": "Dispose of contents/containers in accordance with local/regional/national regulations (See Section 13 of SDS). Containers may be triple rinsed and offered for recycling.",
+ "keep": "Keep away from children. Do not drink. Do not contaminate feed, seed or water supplies. Avoid spraying on concrete surfaces as staining may occur.",
+ "nothaz": false,
+ "sig": "WARNING",
+ "haz": [
+  "May cause damage to central nervous system through prolonged or repeat exposure."
+ ],
+ "ghs": [
+  "GHS08"
+ ],
+ "dir": "{product_name} should be applied as needed starting with the first spray at 1 to 2 quarts per application in enough water to allow for thorough coverage but not run off. Aerial Application: 1 quart per acre in 5 to 15 gallons of water. A jar test to check the compatibilities of new or unfamiliar combinations should be performed prior to mixing and application. The addition of a non-ionic surfactant will aid surface coverage which will help leaf absorption.",
+ "rates": [
+  {
+   "h": "Citrus and Fruit Crops",
+   "b": "Use 2 to 3 quarts per acre per application in enough water to allow for thorough coverage but not to run off."
+  },
+  {
+   "h": "Vegetables Crops (beans, cabbage, cantaloupe, celery, cucumber, eggplant, endive, lettuce, greens, peas, melons, pepper, potatoes, squash, strawberries, sweet corn and tomatoes)",
+   "b": "Use 1 to 2 quarts per acre in enough water to allow for thorough coverage but not run off. Repeat every 2 days as necessary up to first harvest."
+  }
+ ]
+}

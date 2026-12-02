@@ -1,0 +1,37 @@
+{
+ "use": "1. Compatible with most crop protection chemicals, micronutrients and growth regulators. 2. An exception is Sevin 80 Sprayable. 3. A jar compatibility test to check the compatibility of new or unfamiliar combinations should be performed prior to mixing and application. 4. Avoid containers, piping or fittings made of copper-containing alloys or galvanized metal.",
+ "prev": "Wash thoroughly after handling. Use only outdoors or in a well-ventilated area. Wear chemical splash proof goggles and chemical resistant gloves.",
+ "resp": "Get medical attention/advice if you feel unwell.",
+ "eyes": "Rinse cautiously with water for several minutes. Remove contact lenses, if present and easy to do. Continue rinsing. If eye irritation persists, get medical attention.",
+ "swallow": "Rinse mouth, Do NOT induce vomiting. Drink 2 glasses of water.",
+ "skin": "Rinse skin with water/shower. Wash contaminated clothing separate from other laundry before reuse. If skin irritation occurs, get medical attention.",
+ "inhale": "Remove person to fresh air and keep comfortable for breathing.",
+ "stor": "Keep container tightly closed when not in use. Store above 32°F.",
+ "disp": "Triple rinse containers and offer for recycling or dispose of in accordance with federal, state and local authorities.",
+ "keep": "Keep away from children. Do not drink. Do not contaminate feed, seed or water supplies.",
+ "nothaz": false,
+ "dir": "{product_name} may be applied as an undiluted spray or mixed with water where spray equipment requires more volume. Avoid high spray volumes (generally over 25 gallons per acre) where possible because of excessive run-off. {product_name} has a pH of 8.7 and could keep spray water pH at or above 7. When adding pHylo or other acidifying agents to your tank, apply within 6 hours as the stability of the {product_name} could be affected.",
+ "rates": [
+  {
+   "h": "Lawns, Turf and Sod",
+   "b": "Apply 10 to 20 ounces (1/4 to 1/2 lb. of N) per 1000 sq. ft. in enough water to allow for thorough coverage, usually 2-4 gallons. Higher rates of 30 to 40 ounces per 1000 sq. ft. may be used during the warm season. Repeat applications every 45-60 days, but do not exceed 8 pounds of total nitrogen per year. Fertigation: may be injected at the rate of 10-20 ounces (1/4 to 1/2 lb. of N) per 1000 square feet; the precise amount may vary depending upon pump capacity and injection rate, however, a rule of thumb would be 1-2 gallons per 1000 gallons of irrigation water."
+  },
+  {
+   "h": "Citrus (including oranges, grapefruit, tangerines, limes and lemons)",
+   "b": "Apply 1-2 gallon(s) per acre in enough water to allow for thorough coverage. To achieve maximum results multiple applications beginning in the early spring and continuing through summer oil may be necessary."
+  },
+  {
+   "h": "Vegetables (including tomato, pepper, eggplant, collards, broccoli, cabbage, sweet corn, cucumber, squash, cantaloupe and watermelon)",
+   "b": "Apply 2-4 quarts per acre in enough water to allow for thorough coverage. Multiple applications may be necessary for best results."
+  },
+  {
+   "h": "Row Crops (including cotton, corn, milo, beans and wheat)",
+   "b": "Apply 2-4 quarts per acre in enough water to allow for thorough coverage. Aerial Application: Use recommended rate in 5-15 gallons of water per acre."
+  },
+  {
+   "h": "Tees and Greens",
+   "b": "Apply 1/4 lb. of N (10.2 ounces of product) in 2 to 4 gallons of the total spray solution per 1000 sq. ft. every 7 to 10 days. Application may be made to either wet or dry foliage."
+  }
+ ],
+ "sig": "CAUTION"
+}

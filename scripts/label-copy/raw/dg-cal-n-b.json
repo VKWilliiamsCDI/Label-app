@@ -1,0 +1,28 @@
+{
+ "prev": "Wash thoroughly after handling. Use only outdoors or in a well-ventilated area. Wear chemical splash proof goggles and chemical resistant gloves.",
+ "resp": "Get medical attention/advice if you feel unwell.",
+ "eyes": "Rinse cautiously with water for several minutes. Remove contact lenses, if present and easy to do. Continue rinsing. If eye irritation persists, get medical attention.",
+ "swallow": "Rinse mouth, Do NOT induce vomiting. Drink 2 glasses of water.",
+ "skin": "Rinse skin with water/shower. Wash contaminated clothing separate from other laundry before reuse. If skin irritation occurs, get medical attention.",
+ "inhale": "Remove person to fresh air and keep comfortable for breathing.",
+ "stor": "Keep container tightly closed when not in use. Store above 32°F.",
+ "disp": "",
+ "keep": "Keep away from children. Do not drink. Do not contaminate feed, seed or water supplies.",
+ "nothaz": true,
+ "dir": "Do not mix with foliar or ground applied liquid fertilizers containing phosphates. A jar test to check the compatibilities of unfamiliar or new combinations should be performed prior to mixing and application. Aerial Application: Use recommended rate in 5 to 10 gallons of water per acre.",
+ "use": "For best results use {product_name} in conjunction with a balanced fertility program. Do not use to correct soil pH or to provide total Calcium and Boron needs. One gallon contains .11 lbs. of elemental Boron and .80 lbs. of elemental Calcium and is equivalent to 1/4 lb. of Solubor and 3 lbs. of calcium chloride. Do not use with foliar fertilizers containing high amounts of phosphates.",
+ "rates": [
+  {
+   "h": "Vegetables",
+   "b": "Apply 1 to 4 quarts per acre in enough water to cover. Two to three applications are recommended for all flowering crops especially tomatoes, peppers, watermelon and squash."
+  },
+  {
+   "h": "Row Crops: Peanuts",
+   "b": "Should be used as a supplement to land plaster in 3 to 4 applications of 1 to 4 quarts per acre in enough water to cover."
+  },
+  {
+   "h": "Fruit Crops",
+   "b": "Crops requiring additional Boron and Calcium use 3 to 4 quarts per acre in enough water to cover."
+  }
+ ]
+}

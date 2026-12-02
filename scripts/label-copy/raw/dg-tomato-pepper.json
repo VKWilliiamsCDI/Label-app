@@ -1,0 +1,43 @@
+{
+ "sig": "DANGER",
+ "haz": [
+  "May intensify fire; oxidizer.",
+  "Causes severe skin burns and eye damage.",
+  "May be corrosive to metals.",
+  "May cause damage to central nervous system and lungs through prolonged or repeat exposure."
+ ],
+ "ghs": [
+  "GHS03",
+  "GHS05",
+  "GHS08"
+ ],
+ "prev": "Keep away from heat. Keep/Store away from clothing and combustible materials. Take any precaution to avoid mixing with combustibles. Wear protective gloves, chemical splash proof goggles and face protection. Do not breathe vapors, mists or sprays. Use only in a well-ventilated area. Wash thoroughly after use. Do not eat/drink/smoke when using this product. Keep in original container.",
+ "swallow": "Rinse mouth, Do NOT induce vomiting. Immediately call doctor.",
+ "skin": "Take off immediately all contaminated clothing. Rinse skin with water/shower. Wash contaminated clothing before reuse. Immediately call doctor.",
+ "inhale": "Remove person to fresh air and keep comfortable for breathing. Immediately call doctor.",
+ "eyes": "Rinse cautiously with water for several minutes. Remove contact lenses, if present and easy to do. Continue rinsing. Immediately call doctor.",
+ "resp": "Get medical advice/attention if you feel unwell. Absorb spillage to prevent material damage.",
+ "stor": "Store locked up. Store in a well-ventilated place. Keep container tightly closed. Store in corrosive resistant container (polyethylene, polypropylene, fiberglass, See Section 7 of SDS). Store above 32°F.",
+ "disp": "Dispose of contents/containers in accordance with local/regional/national regulations (See Section 13 of SDS). Containers may be triple rinsed and offered for recycling.",
+ "keep": "Keep away from children. Do not drink. Do not contaminate feed, seed or water supplies. Do not allow to dry out. NOTE: Avoid spraying on concrete or painted surfaces as staining may occur. A jar compatibility test should be performed prior to mixing and application of unfamiliar combinations.",
+ "nothaz": false,
+ "dir": "{product_name} should be applied weekly starting with first spray at 1 to 2 quarts per application and continued throughout harvest in enough water to cover. Aerial Application: Use recommended rate in 5 to 10 gallons of water per acre. {product_name} has a low pH and will buffer the water in the spray tank when added first.",
+ "rates": [
+  {
+   "h": "Tomatoes & Peppers",
+   "b": "Apply 1 to 2 quarts per acre per application in enough water to allow for thorough coverage. Repeat every 7 to 10 days."
+  },
+  {
+   "h": "Other Vegetables",
+   "b": "Apply 1 to 2 quarts per acre. Repeat as needed."
+  },
+  {
+   "h": "Turf",
+   "b": "Apply 2 to 3 ounces per 1000 sq. ft. and repeat every 2 to 4 weeks. In Florida, application rates should not exceed the recommendations in \"BMP's for the Enhancement of Environmental Quality on Florida Golf Courses\"."
+  },
+  {
+   "h": "Other Crops",
+   "b": "Apply 1 to 2 pints per 100 gallons of water. Repeat as needed."
+  }
+ ]
+}

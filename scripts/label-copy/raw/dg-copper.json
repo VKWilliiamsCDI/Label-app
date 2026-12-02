@@ -1,0 +1,28 @@
+{
+ "prev": "Wash thoroughly after handling. Use only outdoors or in a well-ventilated area. Wear chemical splash proof goggles and chemical resistant gloves.",
+ "resp": "Get medical attention/advice if you feel unwell.",
+ "swallow": "Rinse mouth, Do NOT induce vomiting. Drink 2 glasses of water.",
+ "skin": "Rinse skin with water/shower. Wash contaminated clothing separate from other laundry before reuse.",
+ "inhale": "Remove person to fresh air and keep comfortable for breathing.",
+ "eyes": "Rinse cautiously with water for several minutes. Remove contact lenses, if present and easy to do.",
+ "stor": "Keep container tightly closed when not in use. Store above 32°F.",
+ "disp": "Dispose of contents/containers in accordance with local/regional/national regulations (See Section 13 of SDS). Do not reuse containers.",
+ "keep": "Keep away from children. Do not drink. Do not contaminate feed, seed or water supplies. Avoid spraying on concrete or painted surfaces as staining may occur.",
+ "nothaz": false,
+ "dir": "{product_name} should be applied at weekly intervals at 1 to 2 pints per application in enough water to cover. Aerial application: 1 to 2 pints per acre in enough water to cover. A jar test to check the compatibilities of unfamiliar or new combinations should be performed prior to mixing and application. If added to the spray tank first it will aid in lowering the water pH. The addition of a nonionic surfactant will aid surface coverage which will help leaf absorption.",
+ "rates": [
+  {
+   "h": "Citrus and Fruit Crops",
+   "b": "Use 1 to 2 quarts per acre per application in enough water to cover. Repeat applications as needed."
+  },
+  {
+   "h": "Vegetables and Row Crops",
+   "b": "Use 1 to 2 pints per acre per application in enough water to cover. Repeat applications as needed."
+  },
+  {
+   "h": "Other Crops Requiring Copper",
+   "b": "Use small rates of 1 to 2 pints per acre in adequate water and repeat in two to four applications."
+  }
+ ],
+ "note": "No signal word or hazard statement printed on this label."
+}

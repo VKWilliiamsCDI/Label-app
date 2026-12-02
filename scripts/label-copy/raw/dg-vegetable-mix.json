@@ -1,0 +1,32 @@
+{
+ "prev": "Keep away from heat. Keep/Store away from clothing and combustible materials. Take any precaution to avoid mixing with combustibles. Avoid contact with skin and eyes. Wear protective gloves and chemical splash goggles. Do not breathe vapors, mists or sprays. Use only in a well-ventilated area. Wash thoroughly after use.",
+ "resp": "Get medical advice/attention if you feel unwell.",
+ "swallow": "Rinse mouth, Do NOT induce vomiting. Drink 2 glasses of water. Call doctor or poison control.",
+ "skin": "Rinse skin with water/shower. Wash contaminated clothing separate from other laundry before reuse.",
+ "inhale": "Remove person to fresh air and keep comfortable for breathing.",
+ "eyes": "Rinse cautiously with water for several minutes. Remove contact lenses, if present and easy to do.",
+ "disp": "Dispose of contents/containers in accordance with local/regional/national regulations (See Section 13 of SDS). Containers may be triple rinsed and offered for recycling.",
+ "sig": "WARNING",
+ "haz": [
+  "May intensify fire; oxidizer.",
+  "May cause damage to central nervous system and lungs through prolonged or repeat exposure."
+ ],
+ "ghs": [
+  "GHS03",
+  "GHS08"
+ ],
+ "nothaz": false,
+ "stor": "Store above 32°F.",
+ "keep": "Keep away from children. Do not drink. Do not contaminate feed, seed or water supplies.",
+ "dir": "{product_name} should be applied at weekly intervals starting with the first spray at 1 to 2 quarts per application in enough water to cover. Aerial application: 1 quart per acre in 5 to 15 gallons of water. If added to the spray tank first, it will aid in lowering the water pH. A jar-test to check the compatibilities of new or unfamiliar chemical combinations should be performed prior to mixing and application. The addition of a non-ionic surfactant and/or urea nitrogen will aid in uptake.",
+ "rates": [
+  {
+   "h": "Vegetable Crops (beans, cabbage, cantaloupe, celery, cucumber, eggplant, endive, lettuce, greens, peas, melons, pepper, potatoes, squash, strawberries, sweet corn and tomatoes)",
+   "b": "Use 1 to 2 quarts per acre in weekly applications up to first harvest."
+  },
+  {
+   "h": "Turf",
+   "b": "Apply 2-4 oz. per 1000 sq. ft. in enough water to cover. Repeat at regular intervals. In Florida, application rates should not exceed the recommendations in \"BMP's for the Enhancement of Environmental Quality on Florida Golf Courses\"."
+  }
+ ]
+}

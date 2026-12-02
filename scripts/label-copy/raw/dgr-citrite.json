@@ -1,0 +1,49 @@
+{
+ "sig": "DANGER",
+ "haz": [
+  "May intensify fire; oxidizer.",
+  "Causes severe skin burns and eye damage.",
+  "May be corrosive to metals.",
+  "May cause damage to central nervous system and lungs through prolonged or repeat exposure."
+ ],
+ "ghs": [
+  "GHS03",
+  "GHS05",
+  "GHS08"
+ ],
+ "prev": "Keep away from heat. Keep/Store away from clothing and combustible materials. Take any precaution to avoid mixing with combustibles. Wear protective gloves, chemical splash proof goggles and face protection. Do not breathe vapors, mists or sprays. Use only in a well-ventilated area. Wash thoroughly after use. Do not eat/drink/smoke when using this product. Keep in original container.",
+ "swallow": "Rinse mouth, Do NOT induce vomiting. Immediately call doctor.",
+ "skin": "Take off immediately all contaminated clothing. Rinse skin with water/shower. Wash contaminated clothing before reuse. Immediately call doctor.",
+ "inhale": "Remove person to fresh air and keep comfortable for breathing. Immediately call doctor.",
+ "eyes": "Rinse cautiously with water for several minutes. Remove contact lenses, if present and easy to do. Continue rinsing. Immediately call doctor.",
+ "resp": "Get medical advice/attention if you feel unwell. Absorb spillage to prevent material damage.",
+ "stor": "Store locked up. Store in a well-ventilated place. Keep container tightly closed. Store in corrosive resistant container (See Section 7 of SDS). Store above 25°F.",
+ "disp": "Dispose of contents/containers in accordance with local/regional/national regulations (See Section 13 of SDS). Containers may be triple rinsed and offered for recycling.",
+ "keep": "Keep away from children. Do not drink. Do not contaminate feed, seed or water supplies. Do not allow to dry out. NOTE: Avoid spraying on concrete or painted surfaces as staining may occur. A jar compatibility test should be performed prior to mixing and application of unfamiliar combinations.",
+ "nothaz": false,
+ "dir": "Ground Foliar: Apply the product in adequate water to ensure proper mixing and coverage. The addition of a non-ionic surfactant will improve coverage. Aerial Application: Do not use without the addition of a non-ionic surfactant, in at least 5 gallons of water per acre. (1) When using less than 50 gallons of water per acre, a non-ionic surfactant at the recommended rate per 100 gallons of water will aid surface coverage and leaf absorption. (2) Do not use with liquid foliar or ground fertilizer containing phosphates. (3) A jar test to check the compatibilities of unfamiliar or new combinations should be performed prior to mixing and application. (4) A non-ionic surfactant is necessary when using on young trees.",
+ "use": "{product_name} is a concentrated aqueous solution that combines high solubility with convenience of both aerial and ground application. When added to spray tank before other materials at rates of 1 gallon per 500 gallons of water, will lower pH of 8.0 to approximately 6.5 pH.",
+ "rates": [
+  {
+   "h": "Fruit and Nuts: Citrus, avocados, mangos, pecans: Mature trees",
+   "b": "Apply 2 to 3 quarts per acre per application in enough water to cover. Repeat application if desired at 1-2 quarts per acre in summer and fall applications."
+  },
+  {
+   "h": "Young trees",
+   "b": "Apply 1-2 quarts per 100 gallons of water and wet to run off. Applications every 4-6 weeks throughout the growing season have given excellent results."
+  },
+  {
+   "h": "Turf: Greens",
+   "b": "Apply 1 pint per 1000 sq. ft. in enough water to cover. Repeat as needed."
+  },
+  {
+   "h": "Fairways",
+   "b": "Apply 2-3 quarts per acre in enough water to ensure adequate mixing and coverage."
+  },
+  {
+   "h": "Vegetables",
+   "b": "Apply 1/2-1 pint per acre per 100 gallons of water. Do not use on stone fruits."
+  }
+ ],
+ "note": "Small print on the label image; rates transcribed from a low-resolution scan — verify against the source file."
+}
