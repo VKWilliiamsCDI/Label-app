@@ -1,0 +1,19 @@
+{
+ "prev": "Wear protective gloves, chemical splash proof goggles and face protection. Wash thoroughly after handling. Avoid breathing fumes, dusts, mists vapors or sprays. In case of inadequate ventilation, wear respiratory protection. Contaminated work clothing must not be allowed out of the workplace.",
+ "skin": "Wash with plenty of water. If skin irritation or rash occurs, get medical attention. Take off contaminated clothing and wash it before reuse.",
+ "eyes": "Rinse cautiously with water for several minutes. Remove contact lenses if present and easy to do. Continue rinsing. If eye irritation persists, get medical attention.",
+ "inhale": "If breathing is difficult, remove person to fresh air and keep comfortable for breathing. If experiencing respiratory symptoms: Call poison center or doctor.",
+ "disp": "Dispose of contents/containers in accordance with local/regional/national regulations (See Section 13 of SDS). Containers may be triple rinsed and offered for recycling.",
+ "sig": "DANGER",
+ "haz": [
+  "Causes skin and serious eye irritation.",
+  "May cause allergic skin reaction.",
+  "May cause allergy or asthma symptoms or breathing difficulty."
+ ],
+ "ghs": [
+  "GHS07",
+  "GHS08"
+ ],
+ "nothaz": false,
+ "keep": "Keep away from children. Avoid breathing mists, eye contact or repeat contact with skin. Do not drink. Do not contaminate feed, seed or water supplies. Read SDS."
+}
