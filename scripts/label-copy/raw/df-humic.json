@@ -1,0 +1,25 @@
+{
+ "prev": "Avoid getting in eyes, mucous membranes or on skin. Use with adequate ventilation. Keep container capped when not in use. Keep away from children. Use of side-shielded safety glasses and gloves is recommended. Store or ship undiluted product in polypropylene or fiberglass containers. Do not contaminate feed, seed, or water supplies.",
+ "skin": "Remove contaminated clothing. Wash with plenty of clean water and soap. Consult a physician.",
+ "eyes": "Rinse with clean water for a minimum of 15 minutes. Seek medical attention.",
+ "swallow": "Drink 2 glasses of water. DO NOT INDUCE VOMITING. Seek medical attention at once.",
+ "disp": "Triple rinse containers and offer for recycling or dispose of in accordance with federal, state and local authorities.",
+ "stor": "Store above 32°F.",
+ "sig": "CAUTION",
+ "keep": "Keep out of reach of children. Shake well before each use.",
+ "nothaz": false,
+ "rates": [
+  {
+   "h": "General",
+   "b": "Apply 2-4 quarts per acre in sufficient water. Do not apply over 5 gallons per acre per crop year."
+  },
+  {
+   "h": "Crops",
+   "b": "Apply 3 quarts in 100 gallons of water per acre per application as needed."
+  },
+  {
+   "h": "Turf grass, Greens, Tees and Fairways",
+   "b": "Apply 1-2 oz. per 1000 sq. ft. per gallon of water. Apply 1 to 1½ gallons in one hundred gallons of water per acre. In Florida, application rates should not exceed the recommendations in \"BMP's for the Enhancement of Environmental Quality on Florida Golf Courses\"."
+  }
+ ]
+}

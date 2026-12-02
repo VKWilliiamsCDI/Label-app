@@ -1,0 +1,17 @@
+{
+ "prev": "Avoid getting in eyes, mucous membranes or on skin. Use with adequate ventilation. Keep container capped when not in use. Keep away from children. Use of side-shielded safety glasses and gloves is recommended. Store or ship undiluted product in polypropylene or fiberglass containers. Do not contaminate feed, seed, or water supplies.",
+ "skin": "Remove contaminated clothing. Wash with plenty of clean water and soap. Consult a physician.",
+ "eyes": "Rinse with clean water for a minimum of 15 minutes. Seek medical attention.",
+ "swallow": "Drink 2 glasses of water. DO NOT INDUCE VOMITING. Seek medical attention at once.",
+ "disp": "Triple rinse containers and offer for recycling or dispose of in accordance with federal, state and local authorities.",
+ "stor": "Store product in the original container. Store out of direct sunlight and in a cool area (40°-110°F). Product may be mildly irritating to eyes; avoid contact. Do not ingest. Wash hands thoroughly after handling product. Refer to MSDS for more details.",
+ "sig": "CAUTION",
+ "keep": "Keep out of reach of children.",
+ "nothaz": false,
+ "rates": [
+  {
+   "h": "Application Rate",
+   "b": "Apply 1 quart (32 ounces) of {product_name} per acre. Mix with sufficient volume of water to achieve desired coverage."
+  }
+ ]
+}

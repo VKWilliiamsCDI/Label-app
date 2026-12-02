@@ -1,0 +1,23 @@
+{
+ "prev": "Avoid getting in eyes, mucous membranes or on skin. Use with adequate ventilation. Keep container capped when not in use. Keep away from children. Use of side-shielded safety glasses and gloves is recommended. Store or ship undiluted product in polypropylene or fiberglass containers. Do not contaminate feed, seed, or water supplies.",
+ "skin": "Remove contaminated clothing. Wash with plenty of clean water and soap. Consult a physician.",
+ "eyes": "Rinse with clean water for a minimum of 15 minutes. Seek medical attention.",
+ "swallow": "Drink 2 glasses of water. DO NOT INDUCE VOMITING. Seek medical attention at once.",
+ "disp": "Triple rinse or equivalent and offer for recycling. Consult Federal, state and local authorities for proper disposal information.",
+ "stor": "Store above 32°F.",
+ "sig": "",
+ "keep": "Keep out of reach of children. Shake well before each use.",
+ "nothaz": false,
+ "dir": "Shake well before each use. {product_name} may be tank mixed with most liquid fertilizers and pesticides. However, a jar compatibility test should be performed on unknown combinations prior to mixing and application. {product_name} can be used on warm season, transitional and cool season grasses. It can be used throughout the growing season, and as an additional source of Potassium to supplement a regular fertility program.",
+ "rates": [
+  {
+   "h": "Turf: Greens & Tees",
+   "b": "Apply 6-9 ounces per 1000 sq. ft. or 2-3 gallons per acre. Apply in at least 50 gallons of water per acre."
+  },
+  {
+   "h": "Bentgrass",
+   "b": "Use 3.5 oz./1,000 sq.ft in sufficient water to cover; will provide 1/10 lbs. of P2O5 or 4.5 oz. per 1/8 lbs. of P2O5 per 1,000 sq.ft."
+  }
+ ],
+ "note": "Label copy appears adapted from the 0-0-30 label: it describes a potassium fertilizer and 'Derived from: Potassium Carbonate' for an 11-37-0. No signal word printed. Verify before use."
+}

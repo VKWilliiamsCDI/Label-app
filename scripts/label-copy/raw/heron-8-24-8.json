@@ -1,0 +1,38 @@
+{
+ "use": "Use sufficient water for thorough and uniform coverage of foliage or soil. Always make a bench test to check compatibility of unknown mixes. Avoid tank mixing with heavy-phosphate fertilizers or alkaline products. Apply in early morning or late evening, avoid excessive heat or dry conditions.",
+ "prev": "Wash thoroughly after handling. Use only outdoors or in a well-ventilated area. Wear chemical splash proof goggles and chemical resistant gloves.",
+ "resp": "Get medical attention/advice if you feel unwell.",
+ "eyes": "Rinse cautiously with water for several minutes. Remove contact lenses, if present and easy to do. Continue rinsing. If eye irritation persists, get medical attention.",
+ "swallow": "Rinse mouth, Do NOT induce vomiting. Drink 2 glasses of water.",
+ "skin": "Rinse skin with water/shower. Wash contaminated clothing separate from other laundry before reuse. If skin irritation occurs, get medical attention.",
+ "inhale": "Remove person to fresh air and keep comfortable for breathing.",
+ "stor": "Keep container tightly closed when not in use. Store above 42°F.",
+ "disp": "Dispose of contents/containers in accordance with local/regional/national regulations (See Section 13 of SDS). Containers may be triple rinsed and offered for recycling.",
+ "keep": "Keep away from children. Do not drink. Do not contaminate feed, seed or water. Read SDS.",
+ "nothaz": false,
+ "rates": [
+  {
+   "h": "Turfgrasses",
+   "b": "Apply 3-12 oz per 1000 sqft biweekly or as needed."
+  },
+  {
+   "h": "Tees & Greens",
+   "b": "Apply 3-9 oz per 1000 sqft as needed."
+  },
+  {
+   "h": "Ornamental",
+   "b": "Apply 2-6 quarts per 100 gallons and spray to runoff."
+  },
+  {
+   "h": "Commercial Sod",
+   "b": "Apply 1 to 3 gallons per acre."
+  }
+ ],
+ "sig": "WARNING",
+ "haz": [
+  "Causes skin and serious eye irritation."
+ ],
+ "ghs": [
+  "GHS07"
+ ]
+}

@@ -1,0 +1,26 @@
+{
+ "prev": "Avoid getting in eyes, mucous membranes or on skin. Use with adequate ventilation. Keep container capped when not in use. Keep away from children. Use of side-shielded safety glasses and gloves is recommended. Store or ship undiluted product in polypropylene or fiberglass containers. Do not contaminate feed, seed, or water supplies.",
+ "skin": "Remove contaminated clothing. Wash with plenty of clean water and soap. Consult a physician.",
+ "eyes": "Rinse with clean water for a minimum of 15 minutes. Seek medical attention.",
+ "swallow": "Drink 2 glasses of water. DO NOT INDUCE VOMITING. Seek medical attention at once.",
+ "disp": "Triple rinse containers and offer for recycling or dispose of in accordance with federal, state and local authorities.",
+ "stor": "Store above 32°F.",
+ "sig": "CAUTION",
+ "keep": "Keep out of reach of children.",
+ "nothaz": false,
+ "use": "{product_name} is compatible with most crop agrochemicals; however, a jar compatibility test should be performed prior to mixing and applications of new or unfamiliar combinations. It may be used as a soil drench or in transplant water since it has a very low salt index, is non-corrosive and will not plug nozzles or irrigation systems.",
+ "rates": [
+  {
+   "h": "Vegetables",
+   "b": "Apply 1-4 quarts per 100 gallons of water in a thorough coverage spray."
+  },
+  {
+   "h": "Citrus",
+   "b": "Apply 1-2 gallons per acre in enough water to ensure thorough coverage."
+  },
+  {
+   "h": "Turf (including Greens and Tees)",
+   "b": "Apply 4-6 ounces per 1000 sq.ft. in enough water to cover. In Florida, application rates should not exceed the recommendations in \"BMP's for the Enhancement of Environmental Quality on Florida Golf Courses\"."
+  }
+ ]
+}

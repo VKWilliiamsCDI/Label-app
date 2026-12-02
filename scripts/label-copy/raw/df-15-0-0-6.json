@@ -1,0 +1,48 @@
+{
+ "prev": "Do not breathe vapors, mists or sprays. Wash thoroughly after handling. Wear protective gloves, protective clothing, chemical splash proof goggles, and face protection. Keep in original container. Use only outdoors or in a well-ventilated area.",
+ "resp": "Immediately call doctor.",
+ "swallow": "Rinse mouth, do NOT induce vomiting, drink 2 glasses of water. Immediately call doctor.",
+ "skin": "Take off immediately all contaminated clothing. Rinse skin with water/shower. Wash contaminated clothing before reuse. Immediately call doctor.",
+ "inhale": "Remove person to fresh air and keep comfortable for breathing. Immediately call doctor.",
+ "eyes": "Rinse cautiously with water for several minutes. Remove contact lenses, if present and easy to do. Continue rinsing. Immediately call doctor. Absorb spillage to prevent material damage.",
+ "stor": "Store locked up. Store in polypropylene or fiberglass corrosive resistant containers (See Section 7 of SDS). Keep container tightly closed when not in use. Store above 32°F.",
+ "disp": "Dispose of contents/containers in accordance with local/regional/national regulations (See Section 13 of SDS). Triple rinse (or equivalent) containers and offered for recycling.",
+ "keep": "Keep away from children. Do not contaminate feed, seed or water supplies. Avoid contact with unfinished wood products, painted surfaces of concrete, as this product will cause staining.",
+ "sig": "DANGER",
+ "haz": [
+  "May be corrosive to metals.",
+  "Causes severe skin burns and serious eye damage."
+ ],
+ "ghs": [
+  "GHS05"
+ ],
+ "nothaz": false,
+ "dir": "Use with adequate water to ensure good coverage. {product_name} has a 2 pH and will therefore buffer your spray water when added to spray tank first. It is also compatible with most crop protection chemicals, micronutrients and growth regulators, but for unfamiliar combinations, use a jar compatibility test with correct equivalent rates of all products to be used.",
+ "rates": [
+  {
+   "h": "Crops",
+   "b": "Recommended on the following crops to prevent nitrogen and iron deficiencies and maximize yields: Alfalfa, almonds, avocados, apples, barley, beans, broccoli, cabbage, cauliflower, carrots, celery, citrus, corn, cotton, cucumbers, eggplant, grapes, lettuce, milo, melons, nectarines, rice, ornamentals, pears, peaches, pecans, peppers, plums, potatoes, peanuts, strawberries, tomatoes, turf, turnips and wheat."
+  },
+  {
+   "h": "Turf",
+   "b": "Apply 3-8 ounces per 100 square feet in enough water (usually 2 1/2 - 5 gallons) for adequate coverage. Repeat applications every 3 to 5 days or as needed."
+  },
+  {
+   "h": "Greens",
+   "b": "Apply 6-12 ounces per 1000 square feet in enough water for good coverage. Repeat application every 3 to 5 days or as needed."
+  },
+  {
+   "h": "Ornamentals and Foliage Plants",
+   "b": "Apply 1 quart per 100 gallons water as a drench or foliar application. Repeat as needed."
+  },
+  {
+   "h": "Citrus",
+   "b": "Young trees, apply 1 1/2-2 gallons per 100 gallons water with a non-ionic surfactant and wet to run off. Mature trees, apply 1-2 gallons per acre in adequate water for coverage."
+  },
+  {
+   "h": "Small Fruits (blueberries, grapes, raspberries) and Vegetables",
+   "b": "Apply 1-2 pints per acre as needed in enough water for coverage."
+  }
+ ],
+ "note": "Turf rate reads '3-8 ounces per 100 square feet' on the label (likely 1000)."
+}

@@ -1,0 +1,31 @@
+{
+ "use": "Use sufficient water for thorough and uniform coverage of foliage or soil. Always make a bench test to check compatibility of unknown mixes. Avoid tank mixing with heavy-phosphate fertilizers or alkaline products. Apply in early morning or late evening, avoid excessive heat or dry conditions.",
+ "prev": "Wash thoroughly after handling. Use only outdoors or in a well-ventilated area. Wear chemical splash proof goggles and chemical resistant gloves.",
+ "resp": "Get medical attention/advice if you feel unwell.",
+ "eyes": "Rinse cautiously with water for several minutes. Remove contact lenses, if present and easy to do. Continue rinsing. If eye irritation persists, get medical attention.",
+ "swallow": "Rinse mouth, Do NOT induce vomiting. Drink 2 glasses of water.",
+ "skin": "Rinse skin with water/shower. Wash contaminated clothing separate from other laundry before reuse. If skin irritation occurs, get medical attention.",
+ "inhale": "Remove person to fresh air and keep comfortable for breathing.",
+ "stor": "Keep container tightly closed when not in use. Store above 42°F.",
+ "disp": "Dispose of contents/containers in accordance with local/regional/national regulations (See Section 13 of SDS). Containers may be triple rinsed and offered for recycling.",
+ "keep": "Keep away from children. Do not drink. Do not contaminate feed, seed or water. Read SDS.",
+ "nothaz": true,
+ "rates": [
+  {
+   "h": "Sand-Based Mixes and Native Sandy Soils",
+   "b": "Corrective Application: Make an initial application of 4 ounces per 1,000 square feet, then follow with 4 ounces per 1,000 square feet every 14 days. Maintenance Applications: 14 Day Applications: Make initial application of 4 ounces per 1,000 square feet, then follow with 2 ounces per 1,000 square feet every 14 days thereafter. 21 Day Applications: 4 ounces per 1,000 square feet. 30 Day Applications: 4 to 6 ounces per 1,000 square feet."
+  },
+  {
+   "h": "Heavy, Non-sandy Soils",
+   "b": "Corrective Application: Make an initial application of 4 ounces per 1,000 square feet, then follow with 4 ounces per 1,000 square feet every 14 days (approximately 1.35 gallons per acre initial application, then 1.35 gallons per acre every 14 days). Maintenance Applications: 14 Day Applications: Make initial application of 4 ounces per 1,000 square feet, then follow with 2 ounces per 1,000 square feet every 14 days thereafter. 30 Day Applications: 2 to 4 ounces per 1,000 square feet."
+  },
+  {
+   "h": "For Seeding",
+   "b": "To enhance stand establishment, use 4 ounces per 1,000 square feet and apply 2 weeks before seeding."
+  },
+  {
+   "h": "Standard Spray Volume",
+   "b": "For all applications is 2 gallons of water per 1,000 square feet."
+  }
+ ]
+}

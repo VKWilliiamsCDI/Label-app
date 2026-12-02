@@ -1,0 +1,39 @@
+{
+ "prev": "Avoid getting in eyes, mucous membranes or on skin. Use of side-shielded safety glasses is recommended. Use with adequate ventilation. Keep container capped when not in use. Do not contaminate feed, seed or water supplies. Keep away from children. NOTE: Avoid spraying on concrete or painted surfaces as staining may occur.",
+ "skin": "Remove contaminated clothing. Wash with plenty of clean water and soap. Consult a physician.",
+ "eyes": "Rinse with clean water for a minimum of 15 minutes. Seek medical attention.",
+ "swallow": "Drink 2 glasses of water. DO NOT INDUCE VOMITING. Seek medical attention at once.",
+ "disp": "Triple rinse empty containers and offer for recycling or dispose of in accordance with federal, state and local authorities.",
+ "stor": "Store above 30°F.",
+ "sig": "CAUTION",
+ "keep": "Keep out of reach of children.",
+ "nothaz": false,
+ "dir": "{product_name} may be applied as an undiluted spray or mixed with water where spray equipment may require more water volume for maximum efficiency. {product_name} has a pH of 9.5 and could buffer the spray water pH at or above 7. When adding pHylo or other acidifying agents to your tank, apply within 8 hours as the stability of the {product_name} could be affected. Nitrogen rates of 0.1 to 0.8 pounds/1000 sq. ft. are suggested for turf, greens and tees depending on frequency of application, traffic, turf species and season. For general conditions use: 0.1 to 0.4 lbs of N for frequent applications (1 to 2 weeks) or 0.5 to 0.8 lbs. of N for less frequent applications (3 to 4 weeks). Note: Application of 4.3 oz. per 1000 sq. ft. will provide 0.1 lbs. of N per 1000 sq.ft. and one gallon per acre will provide approximately 3 lbs. of N per acre.",
+ "use": "Compatible with most crop protection chemicals, micronutrients and growth regulators. Do not use with Sevin 80 Sprayable or copper sulfate. A jar test to check the compatibilities of new or unfamiliar combinations should be performed prior to mixing and application.",
+ "rates": [
+  {
+   "h": "Citrus",
+   "b": "Apply 1/2-4 gallons per acre in enough water to ensure thorough coverage."
+  },
+  {
+   "h": "Trees & Ornamentals",
+   "b": "Apply 1/2-2 quarts per acre in enough water to ensure through coverage."
+  },
+  {
+   "h": "Vegetables",
+   "b": "Apply 1/2-5 gallons per acre in enough water for thorough coverage. Low volume sprays should give the best results."
+  },
+  {
+   "h": "Small Fruit (blueberries, grapes, raspberries)",
+   "b": "Start initial application at early leaf stage at 2 to 4 quarts in enough water to ensure thorough coverage. Apply weekly as needed."
+  },
+  {
+   "h": "Turf",
+   "b": "Apply 4.3 oz. per 1000 sq. ft. in a minimum of 2 to 4 gallons of water or in enough water for thorough coverage."
+  },
+  {
+   "h": "Tee-boxes and Greens",
+   "b": "Apply 8.5 oz. per 1000 sq. ft. in a minimum of 2 to 4 gallons of water or in enough water to ensure thorough coverage."
+  }
+ ]
+}

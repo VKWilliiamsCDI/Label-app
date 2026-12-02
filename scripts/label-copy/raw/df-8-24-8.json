@@ -1,0 +1,35 @@
+{
+ "nothaz": false,
+ "rates": [
+  {
+   "h": "Citrus",
+   "b": "Apply 2-3 quarts per 100 gallons of water per application in transplant solution or as a foliar spray. Use 1 to 2 gallons per tree."
+  },
+  {
+   "h": "Ornamentals & Foliage Plants",
+   "b": "Apply 1 quart per 100 gallons of water as a drench or foliar application. Repeat as needed."
+  },
+  {
+   "h": "Vegetables",
+   "b": "Apply 2 quarts per 100 gallons of water in transplant water and 1 to 2 quarts per 100 gallons of water as a foliar spray."
+  },
+  {
+   "h": "Turf",
+   "b": "Apply 2 quarts per 10,000 sq.ft of lawn on greens in enough water to cover. Repeat 2 to 3 times per year."
+  }
+ ],
+ "sig": "WARNING",
+ "haz": [
+  "Causes eye irritation."
+ ],
+ "prev": "Wash thoroughly after handling.",
+ "resp": "Get medical attention/advice if you feel unwell.",
+ "eyes": "Rinse cautiously with water for several minutes. Remove contact lenses, if present and easy to do. Continue rinsing. If eye irritation persists, get medical attention.",
+ "swallow": "Rinse mouth, Do NOT induce vomiting. Drink 2 glasses of water.",
+ "skin": "Rinse skin with water/shower. Wash contaminated clothing separate from other laundry before reuse.",
+ "inhale": "Remove person to fresh air and keep comfortable for breathing.",
+ "stor": "Store above 32°F.",
+ "disp": "Dispose of contents/containers in accordance with local/regional/national regulations (See Section 13 of SDS). Containers may be triple rinsed and offered for recycling.",
+ "keep": "Keep away from children. Do not drink. Do not contaminate feed, seed or water supplies. Avoid spraying on concrete or painted surfaces as staining may occur.",
+ "note": "No GHS pictogram shown on this label."
+}

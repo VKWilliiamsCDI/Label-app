@@ -1,0 +1,30 @@
+{
+ "prev": "Avoid getting in eyes, mucous membranes or on skin. Use with adequate ventilation. Keep container capped when not in use. Keep away from children. Avoid contact with unfinished wood products, painted surfaces or concrete, as this product will cause staining. Store or ship undiluted product in polypropylene or fiberglass containers. Do not contaminate feed, seed, or water supplies.",
+ "skin": "Remove contaminated clothing. Wash with plenty of clean water and soap. Consult a physician.",
+ "eyes": "Rinse with clean water for a minimum of 15 minutes. Seek medical attention.",
+ "swallow": "Drink 2 glasses of water. DO NOT INDUCE VOMITING. Seek medical attention at once.",
+ "disp": "Triple rinse or equivalent and offer for recycling. Consult federal, state and local authorities for proper disposal information.",
+ "stor": "Store above 32°F.",
+ "sig": "CAUTION",
+ "keep": "Keep out of reach of children.",
+ "nothaz": false,
+ "dir": "{product_name} should be used with adequate water to ensure good coverage. A jar test to check the compatibilities of new or unfamiliar combinations should be performed prior to mixing and application. Concentrated Ground Application: Use a minimum of 20 gallons of water per acre. Air Application: Use recommended rate in 5 to 10 gallons of water per acre.",
+ "rates": [
+  {
+   "h": "Citrus",
+   "b": "Apply 2-3 quarts per 100 gallons of water per application in transplant solution or as a foliar spray. Use 1 gallon of transplant solution per tree."
+  },
+  {
+   "h": "Ornamentals",
+   "b": "Apply 1-2 pints per 100 gallons of water as a drench or foliar application. Repeat as needed."
+  },
+  {
+   "h": "Vegetables",
+   "b": "Apply 2-4 quarts per 100 gallons in transplant solution and 1-2 quarts per 100 gallons as a foliar spray."
+  },
+  {
+   "h": "Turf",
+   "b": "Use 1 quart per 10,000 sq. ft. of lawn or greens in enough water to cover. Repeat as needed. In Florida, application rates should not exceed the recommendations in \"BMP's for the Enhancement of Environmental Quality on Florida Golf Courses\"."
+  }
+ ]
+}

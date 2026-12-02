@@ -1,0 +1,55 @@
+{
+ "nothaz": false,
+ "dir": "{product_name} can be applied by ground or air. It is recommended that the addition of 2 to 4 quarts of DynaZone N-26, or N28 be applied with {product_name}. Apply 2 to 5 quarts of {product_name} per acre in 3 to 10 gallons of water by air. For ground application, apply 2 to 6 quarts of {product_name} per acre in enough water to allow for thorough coverage.",
+ "use": "{product_name} is a neutral to basic, chlorine-free, clear liquid solution containing 25% potash and 17% sulfur. Each gallon contains 3 pounds of potash (K2O) and 2.1 pounds of sulfur. It can be applied by drip, sprinkler, or flood irrigation, blended with other N-28, N-26 fertilizers or applied as a foliar treatment on a wide variety of ornamental, turf, greenhouse, vegetable, fruit and row crops. When used as a foliar fertilizer, keep tank mix at 6 pH or higher. Application should be made based on soil and/or plant tissue analysis for potassium. Compatible with urea and ammonium polyphosphate solutions in any ratio. When blending with UAN solution, a jar test is recommended before mixing large quantities. Potassium may react with nitrates to form KNO3 crystals; if this should happen, the addition of water and/or heat should bring it back to a clear solution. When blending with micronutrients and pesticides, trial blends should be conducted before beginning large scale mixing. When mixing other liquid fertilizers and/or pesticides, the blend sequence should be: water, pesticide, {product_name} and/or other fertilizer.",
+ "rates": [
+  {
+   "h": "Crops",
+   "b": "Recommended on the following crops to maximize yields: Alfalfa, avocados, apples, barley, beans, broccoli, cabbage, cauliflower, carrots, celery, citrus, corn, cotton, cucumbers, eggplant, grapes, lettuce, milo, melons, rice, ornamentals, pears, pecans, peppers, potatoes, peanuts, strawberries, tomatoes, turf, turnips, and wheat."
+  },
+  {
+   "h": "Fruit & Nut Crops",
+   "b": "Citrus, apples, pecans: apply 2-4 quarts per acre at first full leaf in enough water to cover."
+  },
+  {
+   "h": "Vegetable Crops",
+   "b": "Apply 2-4 quarts at bloom set in enough water to cover."
+  },
+  {
+   "h": "Potatoes",
+   "b": "Begin at tuber initiation, apply second application 2-3 weeks later and third application at tuber bulking."
+  },
+  {
+   "h": "Field Crops",
+   "b": "Cotton: begin the second week of bloom, apply 4-6 quarts per acre by ground equipment every 7-10 days for 3-4 applications. Corn: apply just prior to tasseling and second application 7-10 days later. Small Grains: apply at tillering to early boot stage. Alfalfa: apply at crown green-up or on regrowth after cutting."
+  },
+  {
+   "h": "Strawberries & Blueberries",
+   "b": "Apply 3-4 quarts per acre 7-14 days before harvest or at early bloom."
+  },
+  {
+   "h": "Turf: Greens & Tees",
+   "b": "Apply 8-16 ounces per 1000 square feet in enough water to cover."
+  },
+  {
+   "h": "Ornamentals & Foliage Plants",
+   "b": "Apply 2-4 quarts per 100 gallons water and wet to run off. In Florida, application rates should not exceed the recommendations in \"BMP's for the Enhancement of Environmental Quality on Florida Golf Courses\"."
+  }
+ ],
+ "prev": "Wash thoroughly after handling. Wear protective gloves, chemical splash proof goggles, and face protection. Do not apply to foliage or fruit of crops sensitive (burn) to sulfur, or to foliage of any crop when temperatures are above 90°F; apply during the early morning or late evening hours. Check other manufacturer's labels concerning oil treatment, spray guidelines and foliar nutrient applications containing sulfur. Always keep agitators running during filling and spraying operations when mixing with pesticides.",
+ "skin": "Wash with plenty of water. Take off contaminated clothing and wash it before reuse. If skin irritation occurs: Get medical attention.",
+ "eyes": "Rinse cautiously with water for several minutes. Remove contact lenses, if present and easy to do. Continue rinsing. If eye irritation persists, get medical attention.",
+ "swallow": "Rinse mouth. Drink large amounts of water. Do NOT induce vomiting. Call doctor or poison center.",
+ "inhale": "Remove to fresh air and keep at rest in a position comfortable for breathing. Get medical attention for any breathing difficulty.",
+ "stor": "Keep container tightly closed. Store above 20°F.",
+ "disp": "Dispose of contents/containers in accordance with local/regional/national regulations (See Section 13 of SDS). Containers may be triple rinsed and offered for recycling.",
+ "keep": "Keep away from children. Do not contaminate feed, seed or water supplies. Use only outdoors or in a well-ventilated area.",
+ "sig": "WARNING",
+ "haz": [
+  "Causes skin and serious eye irritation."
+ ],
+ "ghs": [
+  "GHS07"
+ ],
+ "note": "Label says MANUFACTURED FOR: Chemical Dynamics. Some application-caution text is small; check the source label."
+}

@@ -1,0 +1,41 @@
+{
+ "prev": "Do not breathe vapors, mists or sprays. Wash thoroughly after handling. Wear protective gloves, protective clothing, chemical splash proof goggles, and face protection. Keep in original container.",
+ "resp": "Immediately call doctor.",
+ "swallow": "Rinse mouth. Do NOT induce vomiting. Immediately call doctor or poison center.",
+ "skin": "Take off immediately all contaminated clothing. Rinse skin with water/shower. Wash contaminated clothing before reuse. Immediately call doctor.",
+ "inhale": "Remove person to fresh air and keep comfortable for breathing. Immediately call doctor.",
+ "eyes": "Rinse cautiously with water for several minutes. Remove contact lenses, if present and easy to do. Continue rinsing. Immediately call doctor. Absorb spillage to prevent material damage.",
+ "stor": "Store locked up. Store or ship in polyethylene, polypropylene or fiberglass containers (See Section 7 of SDS). Store above 32°F.",
+ "disp": "Dispose of contents/containers in accordance with local/regional/national regulations (See Section 13 of SDS). Containers may be triple rinsed and offered for recycling.",
+ "keep": "Keep away from children. Do not contaminate feed, seed or water supplies. Use only outdoors or in a well-ventilated area. NOTE: Avoid contact with unfinished wood products, painted surfaces or concrete as this product will cause staining.",
+ "sig": "DANGER",
+ "haz": [
+  "Causes severe skin burns and serious eye damage.",
+  "May be corrosive to metals.",
+  "May cause damage to central nervous system and lungs through prolonged or repeat exposure."
+ ],
+ "ghs": [
+  "GHS05",
+  "GHS08"
+ ],
+ "nothaz": false,
+ "dir": "{product_name} is compatible with most crop protection chemicals, foliar fertilizers, and plant growth regulators. A jar-test test to check the compatibilities of new or unfamiliar combinations should be performed prior to mixing and application. If added to the spray tank first, {product_name} will serve as a buffering agent and improve the effectiveness of pesticides subject to alkaline hydrolysis. Always use with adequate water to ensure thorough coverage. Shake well before each use.",
+ "rates": [
+  {
+   "h": "Turf",
+   "b": "Apply 2-4 ounces per 1000 sq. ft. in enough water (usually 2.5-5 gallons) for thorough coverage. Repeat applications every 3-5 days or as necessary. In Florida, application rates should not exceed the recommendations in \"BMP's for the Enhancement of Environmental Quality on Florida Golf Courses\"."
+  },
+  {
+   "h": "Greens",
+   "b": "Apply 4-8 ounces per 1000 sq. ft. in enough water to ensure thorough coverage. Repeat application every 3-5 days or as necessary."
+  },
+  {
+   "h": "Ornamentals & Foliage Plants",
+   "b": "Apply 1 quart in 100 gallons of water as a drench or as a foliar spray. Repeat as necessary."
+  },
+  {
+   "h": "Citrus (including oranges, lemons, limes, tangerines and grapefruit)",
+   "b": "Apply 1-2 gallons per acre in enough water to allow for thorough coverage. Young trees: apply 1-2 gallons per 100 gallons of water and wet to run-off. (The addition of a non-ionic surfactant, such as Active 80, will reduce surface tension and improve coverage.) For other crops, please contact your Chemical Dynamics representative or Certified Crop Advisor for specific recommendations."
+  }
+ ]
+}

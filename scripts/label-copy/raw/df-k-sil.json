@@ -1,0 +1,36 @@
+{
+ "prev": "Do not breathe vapors, mists or sprays. Wash thoroughly after handling. Wear protective gloves, protective clothing, chemical splash proof goggles, and face protection.",
+ "resp": "Immediately call doctor.",
+ "swallow": "Rinse mouth. Do NOT induce vomiting. Immediately call doctor or poison center.",
+ "skin": "Take off immediately all contaminated clothing. Rinse skin with water/shower. Wash contaminated clothing before reuse. Immediately call doctor.",
+ "inhale": "Remove person to fresh air and keep comfortable for breathing. Immediately call doctor.",
+ "eyes": "Rinse cautiously with water for several minutes. Remove contact lenses, if present and easy to do. Continue rinsing. Immediately call doctor. Absorb spillage to prevent material damage.",
+ "stor": "Store locked up. Store in a corrosive resistant container (polypropylene, polyethylene, See Section 7 of SDS). Store above 32°F.",
+ "disp": "Dispose of contents/containers in accordance with local/regional/national regulations (See Section 13 of SDS). Containers may be triple rinsed and offered for recycling.",
+ "keep": "Keep away from children. Do not drink. Do not contaminate feed, seed or water supplies.",
+ "sig": "DANGER",
+ "haz": [
+  "May be corrosive to metals.",
+  "Causes severe skin burns and serious eye damage."
+ ],
+ "ghs": [
+  "GHS05"
+ ],
+ "nothaz": false,
+ "dir": "Application with low volume sprayers is not recommended. {product_name} does not have to be watered in. After application, however, {product_name} can be watered in lightly without affecting the results. Minimum dilution is 1 to 100 parts water. Fill the tank half way with water and add {product_name}. Then agitate while filling the tank and adding other materials. Always use with adequate water to ensure thorough coverage.",
+ "rates": [
+  {
+   "h": "Turf: Greens and Tees",
+   "b": "3 fluid ounces per 1,000 sq. ft. (1 gallon per acre) every 2-3 weeks throughout the growing season."
+  },
+  {
+   "h": "Fairways",
+   "b": "For tournament preparation, apply 2-4 days before the tournament date for maximum results."
+  },
+  {
+   "h": "Sports Turf",
+   "b": "One 2.5 gallon container will treat 2.5 acres of greens or sports fields. In Florida, application rates should not exceed the recommendations in \"BMP's for the Enhancement of Environmental Quality on Florida Golf Courses\"."
+  }
+ ],
+ "use": "Shake well before each use. For use on other crops, please contact your Chemical Dynamics representative or Certified Crop Advisor for specific recommendations."
+}

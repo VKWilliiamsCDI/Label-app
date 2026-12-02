@@ -189,5 +189,47 @@
     "b": "Apply 1 to 3 gallons per acre."
    }
   ]
+ },
+ "dynaflo_old": {
+  "prev": "Avoid getting in eyes, mucous membranes or on skin. Use with adequate ventilation. Keep container capped when not in use. Keep away from children. Avoid contact with unfinished wood products, painted surfaces or concrete, as this product will cause staining. Store or ship undiluted product in polypropylene or fiberglass containers. Do not contaminate feed, seed, or water supplies.",
+  "skin": "Remove contaminated clothing. Wash with plenty of clean water and soap. Consult a physician.",
+  "eyes": "Rinse with clean water for a minimum of 15 minutes. Seek medical attention.",
+  "swallow": "Drink 2 glasses of water. DO NOT INDUCE VOMITING. Seek medical attention at once.",
+  "disp": "Triple rinse or equivalent and offer for recycling. Consult federal, state and local authorities for proper disposal information.",
+  "stor": "Store above 32°F.",
+  "sig": "CAUTION",
+  "keep": "Keep out of reach of children.",
+  "nothaz": false
+ },
+ "corr_new": {
+  "prev": "Do not breathe vapors, mists or sprays. Wash thoroughly after handling. Wear protective gloves, protective clothing, chemical splash proof goggles, and face protection.",
+  "resp": "Immediately call doctor.",
+  "swallow": "Rinse mouth. Do NOT induce vomiting. Immediately call doctor or poison center.",
+  "skin": "Take off immediately all contaminated clothing. Rinse skin with water/shower. Wash contaminated clothing before reuse. Immediately call doctor.",
+  "inhale": "Remove person to fresh air and keep comfortable for breathing. Immediately call doctor.",
+  "eyes": "Rinse cautiously with water for several minutes. Remove contact lenses, if present and easy to do. Continue rinsing. Immediately call doctor. Absorb spillage to prevent material damage.",
+  "stor": "Store locked up. Store in a corrosive resistant container (polypropylene, polyethylene, See Section 7 of SDS).",
+  "disp": "Dispose of contents/containers in accordance with local/regional/national regulations (See Section 13 of SDS). Containers may be triple rinsed and offered for recycling.",
+  "keep": "Keep away from children. Do not drink. Do not contaminate feed, seed or water supplies.",
+  "sig": "DANGER",
+  "haz": [
+   "May be corrosive to metals.",
+   "Causes severe skin burns and serious eye damage."
+  ],
+  "ghs": [
+   "GHS05"
+  ],
+  "nothaz": false
+ },
+ "dynaflo_caution": {
+  "prev": "Avoid getting in eyes, mucous membranes or on skin. Use with adequate ventilation. Keep container capped when not in use. Keep away from children. Use of side-shielded safety glasses and gloves is recommended. Store or ship undiluted product in polypropylene or fiberglass containers. Do not contaminate feed, seed, or water supplies.",
+  "skin": "Remove contaminated clothing. Wash with plenty of clean water and soap. Consult a physician.",
+  "eyes": "Rinse with clean water for a minimum of 15 minutes. Seek medical attention.",
+  "swallow": "Drink 2 glasses of water. DO NOT INDUCE VOMITING. Seek medical attention at once.",
+  "disp": "Triple rinse containers and offer for recycling or dispose of in accordance with federal, state and local authorities.",
+  "stor": "Store above 32°F.",
+  "sig": "CAUTION",
+  "keep": "Keep out of reach of children.",
+  "nothaz": false
  }
 }

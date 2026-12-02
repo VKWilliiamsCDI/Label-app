@@ -1,0 +1,41 @@
+{
+ "prev": "Do not breathe vapors, mists or sprays. Wash thoroughly after handling. Wear protective gloves, protective clothing, chemical splash proof goggles, and face protection. Keep in original container. Keep away from heat. Keep/Store away from clothing and combustible materials.",
+ "resp": "Immediately call doctor.",
+ "swallow": "Rinse mouth, Do NOT induce vomiting. Drink 2 glasses of water. Immediately call doctor.",
+ "skin": "Take off immediately all contaminated clothing. Rinse skin with water/shower. Wash contaminated clothing before reuse. Immediately call doctor.",
+ "inhale": "Remove person to fresh air and keep comfortable for breathing. Immediately call doctor.",
+ "eyes": "Rinse cautiously with water for several minutes. Remove contact lenses, if present and easy to do. Continue rinsing. Immediately call doctor. Absorb spillage to prevent material damage.",
+ "stor": "Store locked up. Store in corrosive resistant container (polyethylene, polypropylene, fiberglass - See Section 7 of SDS). Do not allow product to dry out. Store above 32°F.",
+ "disp": "Dispose of contents/containers in accordance with local/regional/national regulations (See Section 13 of SDS). Containers may be triple rinsed and offered for recycling.",
+ "keep": "Keep away from children. Do not drink. Do not contaminate feed, seed or water supplies.",
+ "sig": "DANGER",
+ "haz": [
+  "Causes severe skin burns and serious eye damage.",
+  "May be corrosive to metals.",
+  "May intensify fire; oxidizer."
+ ],
+ "ghs": [
+  "GHS05",
+  "GHS03"
+ ],
+ "nothaz": false,
+ "dir": "Shake well before each use. {product_name} will act as a buffering agent (lower water pH) if added to the spray tank prior to adding other materials. For dilute ground application, use adequate water to ensure coverage. Concentrate ground application: Use minimum 20 gallons water per acre. Air application: Apply specific rate in at least 5 gallons of water per acre. More water will give better coverage. The addition of a non-ionic surfactant will aid in more uniform coverage and uptake.",
+ "rates": [
+  {
+   "h": "Row Crops",
+   "b": "2-4 quarts per acre per application."
+  },
+  {
+   "h": "Ornamentals",
+   "b": "Apply 1-2 quarts per 100 gallons water."
+  },
+  {
+   "h": "Vegetables",
+   "b": "Apply 2-4 quarts per acre with additional applications at 1-4 quarts per acre."
+  },
+  {
+   "h": "Small Fruits (blueberries, grapes, raspberries, strawberries)",
+   "b": "Apply initial application at 2 quarts per acre with weekly applications of 1-4 quarts per acre."
+  }
+ ]
+}

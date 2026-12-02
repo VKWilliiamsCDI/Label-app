@@ -1,0 +1,32 @@
+{
+ "use": "Use sufficient water for thorough and uniform coverage of foliage or soil. Always make a bench test to check compatibility of unknown mixes. Avoid tank mixing with heavy-phosphate fertilizers or alkaline products. Apply in early morning or late evening, avoid excessive heat or dry conditions.",
+ "prev": "Wash thoroughly after handling. Use only outdoors or in a well-ventilated area. Wear chemical splash proof goggles and chemical resistant gloves.",
+ "resp": "Get medical attention/advice if you feel unwell.",
+ "eyes": "Rinse cautiously with water for several minutes. Remove contact lenses, if present and easy to do. Continue rinsing. If eye irritation persists, get medical attention.",
+ "swallow": "Rinse mouth, Do NOT induce vomiting. Drink 2 glasses of water.",
+ "skin": "Rinse skin with water/shower. Wash contaminated clothing separate from other laundry before reuse. If skin irritation occurs, get medical attention.",
+ "inhale": "Remove person to fresh air and keep comfortable for breathing.",
+ "stor": "Keep container tightly closed when not in use. Store above 42°F.",
+ "disp": "Dispose of contents/containers in accordance with local/regional/national regulations (See Section 13 of SDS). Containers may be triple rinsed and offered for recycling.",
+ "keep": "Keep away from children. Do not drink. Do not contaminate feed, seed or water. Read SDS.",
+ "nothaz": true,
+ "rates": [
+  {
+   "h": "Golf Courses: Greens, Tees & Fairways, Athletic Fields: Treating Existing Problems",
+   "b": "Apply 8 oz per 1000 sq ft in 1 gallon of water. Reapply at 4-8 oz per 1000 sq ft in 1 gallon of water on a weekly basis until problem is alleviated. Continue to use on a weekly basis as needed at 4-8 oz per 1000 sq ft. Does not need to be watered in following application. Irrigate before next mowing."
+  },
+  {
+   "h": "Following Topdress Applications",
+   "b": "To treat areas following topdress applications, apply 4-8 oz per 1000 sq ft in 1 gallon of water on a weekly basis as needed. Does not need to be watered in following application. Irrigate before next mowing."
+  },
+  {
+   "h": "Lawns: General Turf: Treating Existing Problems",
+   "b": "Apply 8 oz per 1000 sq ft in 1 gallon of water. Reapply at 4-8 oz per 1000 sq ft in 1 gallon of water on a weekly basis until problem is alleviated. Continue to use monthly as needed at 4-8 oz per 1000 sq ft. Does not need to be watered in following application. Irrigate before next mowing."
+  },
+  {
+   "h": "Sodding",
+   "b": "After laying sod, apply 8 oz per 1000 sq ft in 2 gallons of water. DO NOT combine with pesticides or fertilizers unless prior use has shown the combination physically compatible, effective, and noninjurious under your conditions."
+  }
+ ],
+ "note": "Label text refers to the product as \"Flo Rite\" in the rates; product name dropped here."
+}
