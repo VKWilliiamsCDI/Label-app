@@ -835,5 +835,50 @@
   "ghs": [
    "GHS08"
   ]
+ },
+ "tag_feno3": {
+  "nothaz": false,
+  "sig": "DANGER",
+  "haz": [
+   "May intensify fire; oxidizer.",
+   "Causes severe skin burns and eye damage.",
+   "May be corrosive to metals."
+  ],
+  "ghs": [
+   "GHS03",
+   "GHS05"
+  ],
+  "prev": "Keep away from heat. Keep/Store away from clothing and combustible materials. Take any precaution to avoid mixing with combustibles. Wear protective gloves, chemical splash proof goggles and face protection. Do not breathe vapors, mists or sprays. Use only in a well-ventilated area. Wash thoroughly after use. Do not eat/drink/smoke when using this product. Keep in original container.",
+  "swallow": "Rinse mouth, Do NOT induce vomiting. Immediately call physician or poison control.",
+  "skin": "Take off immediately all contaminated clothing. Rinse skin with water/shower. Wash contaminated clothing before reuse. Immediately call doctor.",
+  "inhale": "Remove person to fresh air and keep comfortable for breathing. Immediately call doctor.",
+  "eyes": "Rinse cautiously with water for several minutes. Remove contact lenses, if present and easy to do. Continue rinsing. Immediately call doctor. Get medical advice/attention if you feel unwell. Absorb spillage to prevent material damage.",
+  "stor": "Store locked up. Store in corrosive resistant container (polyethylene, polypropylene or fiberglass, see Section 7 of SDS).",
+  "disp": "Dispose of contents/containers in accordance with local/regional/national regulations (See Section 13 of SDS). Containers may be triple rinsed and offered for recycling.",
+  "keep": "Keep away from children. Do not drink. Do not contaminate feed, seed or water supplies. Do not allow to dry out."
+ },
+ "tag_dgro_ox": {
+  "sig": "DANGER",
+  "haz": [
+   "May intensify fire; oxidizer.",
+   "Causes severe skin burns and eye damage.",
+   "May be corrosive to metals.",
+   "May cause damage to central nervous system and lungs through prolonged or repeat exposure."
+  ],
+  "ghs": [
+   "GHS03",
+   "GHS05",
+   "GHS08"
+  ],
+  "prev": "Keep away from heat. Keep/Store away from clothing and combustible materials. Take any precaution to avoid mixing with combustibles. Wear protective gloves, chemical splash proof goggles and face protection. Do not breathe vapors, mists or sprays. Use only in a well-ventilated area. Wash thoroughly after use. Do not eat/drink/smoke when using this product. Keep in original container.",
+  "swallow": "Rinse mouth, Do NOT induce vomiting. Immediately call doctor.",
+  "skin": "Take off immediately all contaminated clothing. Rinse skin with water/shower. Wash contaminated clothing before reuse. Immediately call doctor.",
+  "inhale": "Remove person to fresh air and keep comfortable for breathing. Immediately call doctor.",
+  "eyes": "Rinse cautiously with water for several minutes. Remove contact lenses, if present and easy to do. Continue rinsing. Immediately call doctor.",
+  "resp": "Get medical advice/attention if you feel unwell. Absorb spillage to prevent material damage.",
+  "stor": "Store locked up. Store in a well-ventilated place. Keep container tightly closed. Store in corrosive resistant container (See Section 7 of SDS). Store above 35°F.",
+  "disp": "Dispose of contents/containers in accordance with local/regional/national regulations (See Section 13 of SDS). Containers may be triple rinsed and offered for recycling.",
+  "keep": "Keep away from children. Do not drink. Do not contaminate feed, seed or water supplies. Do not allow to dry out.",
+  "nothaz": false
  }
 }
