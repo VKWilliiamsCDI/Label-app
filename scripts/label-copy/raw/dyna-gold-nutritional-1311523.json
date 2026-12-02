@@ -1,0 +1,21 @@
+{
+ "nothaz": false,
+ "sig": "WARNING",
+ "haz": [
+  "Causes skin irritation.",
+  "Causes serious eye damage.",
+  "May be corrosive to metals.",
+  "May cause damage to central nervous system through prolonged or repeat exposure.",
+  "Suspected of damaging fertility or unborn child."
+ ],
+ "ghs": [
+  "GHS05",
+  "GHS08"
+ ],
+ "prev": "Obtain special instructions before use. Do not handle until all safety precautions have been read and understood. Wash thoroughly after handling. Wear protective gloves, protective clothing, chemical splash proof goggles and face shield. Do not breathe vapors, mists or sprays. Wash thoroughly after handling. Use only outdoors or in a well-ventilated area. Keep only in original containers.",
+ "skin": "Wash with plenty of water. Take of contaminated clothing and wash before reuse. If skin irritation occurs, get medical attention.",
+ "eyes": "Rinse cautiously with water for several minutes. Remove contact lenses, if present and easy to do. Continue rinsing. Immediately seek medical attention. Get medical attention/advice if you feel unwell or if exposed or concerned. Absorb spillage to prevent material damage.",
+ "stor": "Store Locked up. Store in corrosive resistant container. Do not let product go below 42°F.",
+ "disp": "",
+ "keep": "Keep away from children. Do not contaminate seed, feed or any water sources."
+}
