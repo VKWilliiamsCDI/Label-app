@@ -1,25 +1,34 @@
-/* Label Studio builder. Plain CSS (no Tailwind) so the same component also runs as a standalone page. */
-.lsb {
-  --lsb-bg: #f3f4f6;
+/*
+ * Label Studio builder. Plain CSS (no Tailwind) so the same component also runs as a
+ * standalone page. Styled to the CDI Brand Book: CD Green, Anti-Flash White and Smoky
+ * Black lead, Foam Green / Turf Green / Deep Stone / Ivory support; Proxima Nova with the
+ * guide's own fallbacks (Arial, Helvetica); heavy uppercase headings.
+ */
+/* brand tokens, shared by the builder and the mode tabs above it */
+.lsb,
+.lsb-tabs {
+  --lsb-font: "Proxima Nova", "proxima-nova", Arial, Helvetica, sans-serif;
+  --lsb-bg: #eff4f2; /* anti-flash white */
   --lsb-panel: #ffffff;
-  --lsb-ink: #0b1f4b;
-  --lsb-muted: #56627a;
-  --lsb-line: #d6dbe3;
-  --lsb-brand: #0b1f4b;
+  --lsb-ink: #2a2b2b; /* smoky black */
+  --lsb-muted: #414042; /* deep stone */
+  --lsb-line: #cfdcd7;
+  --lsb-brand: #1b7962; /* CD green */
+  --lsb-brand-dark: #03513c; /* turf green */
+  --lsb-brand-soft: #d4ede7; /* foam green */
   --lsb-on-brand: #ffffff;
-  --lsb-warn-bg: #fff4e0;
-  --lsb-warn: #7a4a00;
+  --lsb-warn-bg: #f9f9ed; /* ivory */
+  --lsb-warn: #6b4a00;
   --lsb-err: #b3261e;
-  --lsb-ok: #177530;
+  --lsb-ok: #03513c;
+}
+.lsb {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: 16px;
   align-items: start;
   color: var(--lsb-ink);
-  font:
-    15px/1.45 "Red Hat Text",
-    system-ui,
-    sans-serif;
+  font: 15px/1.45 var(--lsb-font);
 }
 .lsb * {
   box-sizing: border-box;
@@ -39,10 +48,9 @@
   padding: 14px 16px;
 }
 .lsb-card h2 {
-  font:
-    700 17px/1.2 "Red Hat Display",
-    system-ui,
-    sans-serif;
+  font: 900 17px/1.15 var(--lsb-font);
+  text-transform: uppercase;
+  letter-spacing: 0.01em;
   margin: 0 0 8px;
   display: inline;
 }
@@ -63,10 +71,7 @@
 .lsb select,
 .lsb-colors input:not([type="color"]) {
   width: 100%;
-  font:
-    16px "Red Hat Text",
-    system-ui,
-    sans-serif;
+  font: 16px var(--lsb-font);
   padding: 8px 10px;
   border: 1px solid var(--lsb-line);
   border-radius: 8px;
@@ -150,10 +155,7 @@
 }
 .lsb-swatch button {
   margin-left: auto;
-  font:
-    600 12px "Red Hat Text",
-    system-ui,
-    sans-serif;
+  font: 600 12px var(--lsb-font);
   padding: 4px 8px;
   border-radius: 6px;
   border: 1px solid var(--lsb-line);
@@ -213,7 +215,7 @@
 }
 .lsb-seg button[aria-checked="true"] {
   border: 2px solid var(--lsb-brand);
-  background: #eef2fb;
+  background: var(--lsb-brand-soft);
 }
 .lsb-check {
   display: flex !important;
@@ -257,14 +259,14 @@
   margin: 0;
   font-weight: 500;
 }
+/* the guide's CTA: CD Green, white bold caps */
 .lsb-primary {
-  font:
-    700 15px "Red Hat Text",
-    system-ui,
-    sans-serif;
+  font: 700 15px var(--lsb-font);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
   min-height: 44px;
-  padding: 0 20px;
-  border-radius: 10px;
+  padding: 0 22px;
+  border-radius: 6px;
   border: 0;
   background: var(--lsb-brand);
   color: var(--lsb-on-brand);
@@ -277,7 +279,7 @@
 .lsb-sheets {
   display: grid;
   gap: 12px;
-  background: #9aa3ad;
+  background: var(--lsb-muted); /* deep stone proof board */
   border-radius: 12px;
   padding: 14px;
 }
@@ -321,7 +323,8 @@
 .lsb-checks li {
   background: var(--lsb-warn-bg);
   color: var(--lsb-warn);
-  border-radius: 8px;
+  border-left: 3px solid #c99a2e;
+  border-radius: 6px;
   padding: 7px 10px;
   font-size: 13px;
   line-height: 1.4;
@@ -335,22 +338,21 @@
   flex-wrap: wrap;
 }
 .lsb-tabs button {
-  font:
-    600 15px "Red Hat Text",
-    system-ui,
-    sans-serif;
+  font: 700 14px var(--lsb-font);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
   min-height: 40px;
   padding: 0 16px;
-  border-radius: 9px;
-  border: 1px solid #cfd5de;
+  border-radius: 6px;
+  border: 1px solid var(--lsb-line);
   background: #fff;
-  color: #0b1f4b;
+  color: var(--lsb-ink);
   cursor: pointer;
 }
 .lsb-tabs button[aria-selected="true"] {
-  background: #0b1f4b;
+  background: var(--lsb-brand);
   color: #fff;
-  border-color: #0b1f4b;
+  border-color: var(--lsb-brand);
 }
 .lsb-secondary {
   background: #fff;
@@ -373,7 +375,7 @@
 .lsb-table th {
   position: sticky;
   top: 0;
-  background: #f6f7f9;
+  background: var(--lsb-brand-soft);
   text-align: left;
   font-weight: 600;
   padding: 7px 10px;
@@ -389,10 +391,10 @@
   cursor: pointer;
 }
 .lsb-table tbody tr:hover {
-  background: #f4f6fa;
+  background: var(--lsb-bg);
 }
 .lsb-table tbody tr[aria-selected="true"] {
-  background: #eef2fb;
+  background: var(--lsb-brand-soft);
   box-shadow: inset 3px 0 0 var(--lsb-brand);
 }
 .lsb-dots {

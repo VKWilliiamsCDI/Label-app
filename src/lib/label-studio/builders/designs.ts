@@ -11,7 +11,8 @@ import {
 } from "../engine";
 import { ghsSvg } from "../ghs";
 import { CDI_HOUSE } from "../print-config";
-import { measure, type Para, type Run, type TextBlock } from "../text";
+import { CD_WORDMARK } from "../brand";
+import { layoutBlock, measure, type Para, type Run, type TextBlock } from "../text";
 import { netWeightLbs, type GaRow } from "../types";
 import squatBands from "../templates/squat-bands.json";
 import squatCards from "../templates/squat-cards.json";
@@ -507,49 +508,77 @@ function makeBuilders(style: HeaderStyle): Record<string, Builder> {
       };
     },
 
-    /** MANUFACTURED BY / CHEMICAL DYNAMICS / address / weight per gallon */
+    /**
+     * MANUFACTURED BY / the CDI wordmark / address / weight per gallon. The wordmark is the
+     * brand guide's own artwork (never re-typed or recolored), at or above its 1.26 in
+     * print minimum, and only ever on this light panel.
+     */
     mfg_cdi: (input, inner, _zone, palette) => {
       const wt = input.content.weight_per_gallon_lbs;
-      const name = palette["primaryText"] ?? NEAR_BLACK;
+      const ink = palette["ink"] ?? NEAR_BLACK;
+      const warnings: string[] =
+        wt == null ? ["Weight per gallon is missing for this product."] : [];
+      const capH = (6.5 * 1.2) / 72;
+      const gap = 0.05;
+      const logoW = Math.min(inner.w * 0.88, 1.9);
+      const logoH = (logoW * CD_WORDMARK.pxH) / CD_WORDMARK.pxW;
+      if (logoW < CD_WORDMARK.minPrintWidthIn - 1e-6)
+        warnings.push(
+          `CDI logo is ${logoW.toFixed(2)} in wide, under the brand guide's ${CD_WORDMARK.minPrintWidthIn} in print minimum.`,
+        );
+      const restParas: Para[] = [
+        {
+          runs: [
+            {
+              text: `${CDI_HOUSE.street} | ${CDI_HOUSE.city}, ${CDI_HOUSE.state} ${CDI_HOUSE.zip} | ${CDI_HOUSE.phone}`,
+            },
+          ],
+          size: 6,
+          align: "center",
+          leading: 1.2,
+        },
+        ...(wt != null
+          ? [
+              {
+                runs: [{ text: `Weight per gallon: ${fmt(wt)} lbs` }],
+                size: 6,
+                align: "center" as const,
+                leading: 1.2,
+              },
+            ]
+          : []),
+      ];
+      const restH = layoutBlock(
+        { box: { ...inner, h: 10 }, paras: restParas, color: ink },
+        1,
+      ).height;
+      const total = capH + gap + logoH + gap + restH;
+      const top = inner.y + Math.max(0, (inner.h - total) / 2);
+      const restY = top + capH + gap + logoH + gap;
       return {
+        ops: [
+          {
+            kind: "image",
+            x: inner.x + (inner.w - logoW) / 2,
+            y: top + capH + gap,
+            w: logoW,
+            h: logoH,
+            href: CD_WORDMARK.src,
+          },
+        ],
         blocks: [
           block(
-            inner,
-            [
-              { runs: [{ text: "MANUFACTURED BY" }], size: 6.5, align: "center", leading: 1.2 },
-              {
-                runs: [{ text: caps(CDI_HOUSE.name), bold: true, italic: true, color: name }],
-                size: 14,
-                align: "center",
-                leading: 1.1,
-                noWrap: true,
-              },
-              {
-                runs: [
-                  {
-                    text: `${CDI_HOUSE.street} | ${CDI_HOUSE.city}, ${CDI_HOUSE.state} ${CDI_HOUSE.zip} | ${CDI_HOUSE.phone}`,
-                  },
-                ],
-                size: 6,
-                align: "center",
-                leading: 1.25,
-              },
-              ...(wt != null
-                ? [
-                    {
-                      runs: [{ text: `Weight per gallon: ${fmt(wt)} lbs` }],
-                      size: 5.5,
-                      align: "center" as const,
-                      leading: 1.2,
-                    },
-                  ]
-                : []),
-            ],
-            palette["ink"] ?? NEAR_BLACK,
-            "middle",
+            { x: inner.x, y: top, w: inner.w, h: capH },
+            [{ runs: [{ text: "MANUFACTURED BY" }], size: 6.5, align: "center", leading: 1.2 }],
+            ink,
+          ),
+          block(
+            { x: inner.x, y: restY, w: inner.w, h: Math.max(0.05, inner.y + inner.h - restY) },
+            restParas,
+            ink,
           ),
         ],
-        warnings: wt == null ? ["Weight per gallon is missing for this product."] : [],
+        warnings,
       };
     },
 

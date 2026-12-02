@@ -1,25 +1,27 @@
 <title>CDI Label Studio</title>
 <meta name="claude:viewport-fit-sides" content="cover" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
+<!-- Arimo = Helvetica metrics, used only for the text on the label proofs -->
 <link
   rel="stylesheet"
-  href="https://fonts.googleapis.com/css2?family=Arimo:wght@400;700&family=Red+Hat+Display:wght@700&family=Red+Hat+Text:wght@400;500;600;700&display=swap"
+  href="https://fonts.googleapis.com/css2?family=Arimo:ital,wght@0,400;0,700;1,400;1,700&display=swap"
 />
 <style>
-  /* VOICE work: an internal prepress tool for CDI marketing
-   IDEA a printer's proofing bench: form on the left, the label on a grey proof board on the right
-   PICTURE the generated label itself, true proportions, as large as the screen allows
-   COLOUR proof-grey ground, white panels, oxford blue #0b1f4b for chrome and the one primary button
-   TYPE Red Hat Display 700 + Red Hat Text; label text is Arimo (Helvetica metrics, matches the PDF)
-   LAYOUT lock card centred; unlocked: form column 380px + preview; stacked with preview first under 980px */
+  /* VOICE work: an internal prepress tool for CDI marketing, in the CDI Brand Book's own clothes
+   IDEA a page from the brand book: anti-flash white ground, heavy caps headline ending in a period, the leaf mark
+   PICTURE the generated label itself on a deep-stone proof board, true proportions
+   COLOUR anti-flash white #EFF4F2 ground, smoky black #2A2B2B ink, CD Green #1B7962 for the one action, foam green #D4EDE7 for selection
+   TYPE Proxima Nova (brand) with the guide's fallbacks Arial / Helvetica; label text is Arimo (Helvetica metrics, matches the PDF)
+   LAYOUT logo + headline band; lock card centred; unlocked: steps 1-4 side by side above the proof, stacked on phones */
   :root {
     color-scheme: light;
-    --bg: #e9ebee;
+    --font: "Proxima Nova", "proxima-nova", Arial, Helvetica, sans-serif;
+    --bg: #eff4f2;
     --panel: #fff;
-    --ink: #0b1f4b;
-    --muted: #4a5670;
-    --line: #cfd5de;
-    --brand: #0b1f4b;
+    --ink: #2a2b2b;
+    --muted: #414042;
+    --line: #cfdcd7;
+    --brand: #1b7962;
     --err: #b3261e;
   }
   * {
@@ -29,10 +31,7 @@
   body {
     background: var(--bg);
     color: var(--ink);
-    font:
-      16px/1.5 "Red Hat Text",
-      system-ui,
-      sans-serif;
+    font: 16px/1.5 var(--font);
     overflow-x: clip;
     margin: 0;
   }
@@ -43,33 +42,53 @@
     max-width: 1500px;
     margin: 0 auto;
   }
+  .masthead {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 12px 32px;
+    margin-bottom: 18px;
+  }
+  /* primary logo: digital minimum 200 px wide, clear space kept by the gap */
+  .cd-logo {
+    width: clamp(200px, 22vw, 280px);
+    height: auto;
+    display: block;
+  }
   h1 {
-    font:
-      700 clamp(28px, 3.5vw, 40px)/1.05 "Red Hat Display",
-      system-ui,
-      sans-serif;
-    letter-spacing: -0.02em;
-    margin: 0 0 4px;
+    font: 900 clamp(34px, 5vw, 56px) / 0.95 var(--font);
+    text-transform: uppercase;
+    letter-spacing: -0.01em;
+    margin: 18px 0 6px;
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+  }
+  h1 svg {
+    width: 0.62em;
+    height: auto;
+    flex: none;
+    margin-top: -0.12em;
   }
   .lede {
     color: var(--muted);
-    margin: 0 0 18px;
-    max-width: 72ch;
-    font-size: 15px;
+    margin: 0;
+    max-width: 62ch;
+    font-size: 16px;
   }
   .lock {
-    max-width: 420px;
-    margin: clamp(24px, 8vh, 96px) auto 0;
+    max-width: 440px;
+    margin: clamp(24px, 8vh, 80px) auto 0;
     background: var(--panel);
     border: 1px solid var(--line);
-    border-radius: 14px;
+    border-top: 6px solid var(--brand);
+    border-radius: 10px;
     padding: 28px;
   }
   .lock h2 {
-    font:
-      700 22px/1.2 "Red Hat Display",
-      system-ui,
-      sans-serif;
+    font: 900 22px/1.15 var(--font);
+    text-transform: uppercase;
     margin: 0 0 6px;
   }
   .lock p {
@@ -79,7 +98,7 @@
   }
   .lock label {
     display: block;
-    font-weight: 600;
+    font-weight: 700;
     font-size: 14px;
     margin-bottom: 6px;
   }
@@ -90,13 +109,10 @@
   }
   #pw {
     flex: 1 1 200px;
-    font:
-      16px "Red Hat Text",
-      system-ui,
-      sans-serif;
+    font: 16px var(--font);
     padding: 11px 12px;
     border: 1px solid var(--line);
-    border-radius: 9px;
+    border-radius: 6px;
     background: #fff;
     color: var(--ink);
   }
@@ -105,13 +121,12 @@
     outline-offset: 1px;
   }
   #go {
-    font:
-      600 15px "Red Hat Text",
-      system-ui,
-      sans-serif;
+    font: 700 15px var(--font);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
     min-height: 44px;
-    padding: 0 18px;
-    border-radius: 9px;
+    padding: 0 22px;
+    border-radius: 6px;
     border: 0;
     background: var(--brand);
     color: #fff;
@@ -126,11 +141,20 @@
 </style>
 
 <div class="band">
-  <h1>CDI Label Studio</h1>
-  <p class="lede">
-    Make one label (product, partner logo and colors, Tall or Squat) or many at once from a partner
-    CSV, and download PDF proofs.
-  </p>
+  <header class="masthead">
+    <div>
+      <img
+        class="cd-logo"
+        src="__CD_LOGO__"
+        alt="Chemical Dynamics: Our Business Is To Help You Grow"
+      />
+      <h1>Label Studio.__CD_LEAF__</h1>
+      <p class="lede">
+        Make one label (product, partner logo and colors, Tall or Squat, three designs) or many at
+        once from a partner CSV, and download PDF proofs.
+      </p>
+    </div>
+  </header>
 
   <form class="lock" id="lock" autocomplete="off">
     <h2>Enter the password</h2>

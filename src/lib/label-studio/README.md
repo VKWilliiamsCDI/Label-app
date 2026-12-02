@@ -41,6 +41,15 @@ of hex codes), choose Tall or Squat and one of three designs, preview, and downl
 - Standalone copy: `STUDIO_PAGE_PASSWORD=... bun run studio:page out.html` bundles the builder into
   one encrypted HTML file that opens with the password.
 
+## Brand
+
+The builder UI follows the CDI Brand Book (version one): CD Green `#1B7962`, Anti-Flash White
+`#EFF4F2`, Smoky Black `#2A2B2B`, with Foam Green / Turf Green / Deep Stone / Ivory; Proxima Nova
+with the guide's fallbacks Arial / Helvetica; heavy uppercase headings ending in a period and the
+leaf mark. Logo artwork lives in `src/assets/brand/` and `brand.ts` (extracted from the guide's own
+vectors). On labels, the MANUFACTURED BY block uses the real CDI wordmark — never re-typed or
+recolored (guide: Logo Misuse) — at or above its 1.26 in print minimum.
+
 ## Designs
 
 Three designs from the Super K white-label options sheet (rev 10 26 26), each in both shapes —

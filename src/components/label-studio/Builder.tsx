@@ -79,7 +79,7 @@ export function Builder({ saveFile }: { saveFile: SaveFile }) {
   const [partnerName, setPartnerName] = useState("");
   const [logo, setLogo] = useState<ImageInfo | null>(null);
   const [swatches, setSwatches] = useState<string[]>([]);
-  const [primary, setPrimary] = useState("#1D7A5F");
+  const [primary, setPrimary] = useState("#1B7962");
   const [accent, setAccent] = useState("#F08020");
   const [jugGal, setJugGal] = useState("2.5");
   const [mock, setMock] = useState(false);
