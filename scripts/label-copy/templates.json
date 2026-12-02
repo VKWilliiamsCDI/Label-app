@@ -666,5 +666,49 @@
   "stor": "Store locked up. Store in corrosive resistant container (polyethylene, polypropylene, fiberglass, see Section 7 of SDS).",
   "disp": "Dispose of contents/containers in accordance with local/regional/national regulations (See Section 13 of SDS).",
   "keep": "Keep away from children. Do not drink. Do not contaminate feed, seed or water supplies."
+ },
+ "tag_mn": {
+  "prev": "Wash thoroughly after handling. Wear protective gloves, protective clothing, chemical splash proof goggles and face shield. Do not breathe vapors, mists or sprays. Wash thoroughly after handling. Use only outdoors or in a well-ventilated area. Avoid breathing mists/vapors/sprays.",
+  "resp": "Get medical attention/advice if you feel unwell. Absorb spillage to prevent material damage.",
+  "skin": "Wash with plenty of water. Take of contaminated clothing and wash before reuse. If skin irritation occurs, get medical attention.",
+  "eyes": "Rinse cautiously with water for several minutes. Remove contact lenses, if present and easy to do. Continue rinsing. If eye irritation occurs, get medical attention.",
+  "inhale": "Remove person to fresh air and keep comfortable for breathing. Call poison center or doctor if you feel unwell.",
+  "disp": "Dispose of contents/containers in accordance with local/regional/national regulations (See Section 13 of SDS). Containers may be triple rinsed and offered for recycling.",
+  "keep": "Keep away from children. Avoid breathing mists, eye contact or repeat contact with skin. Wash thoroughly after handling. Do not drink. Do not contaminate feed, seed or water supplies. Read SDS.",
+  "sig": "WARNING",
+  "haz": [
+   "Causes skin and serious eye irritation.",
+   "May cause respiratory irritation.",
+   "May cause damage to central nervous system through prolonged or repeat exposure."
+  ],
+  "ghs": [
+   "GHS07",
+   "GHS08"
+  ],
+  "nothaz": false,
+  "stor": "Store in a well ventilated place. Keep container tightly closed. Store locked up. Store above 45°F."
+ },
+ "tag_nutr": {
+  "prev": "Wash thoroughly after handling. Wear protective gloves, protective clothing, chemical splash proof goggles and face shield. Do not breathe vapors, mists or sprays. Use only outdoors or in a well-ventilated area. Do not handle until all safety precautions have been read and understood.",
+  "resp": "Get medical attention/advice if you feel unwell. If exposed or concerned, get medical advice/attention.",
+  "skin": "Wash with plenty of water. Take of contaminated clothing and wash before reuse. If skin irritation occurs, get medical attention.",
+  "eyes": "Rinse cautiously with water for several minutes. Remove contact lenses, if present and easy to do. Continue rinsing. If eye irritation occurs, get medical attention.",
+  "inhale": "Remove person to fresh air and keep comfortable for breathing. Call poison center or doctor if you feel unwell.",
+  "disp": "Dispose of contents/containers in accordance with local/regional/national regulations (See Section 13 of SDS). Containers may be triple rinsed and offered for recycling.",
+  "keep": "Keep away from children. Avoid breathing mists, eye contact or repeat contact with skin. Wash thoroughly after handling. Do not drink. Do not contaminate feed, seed or water supplies. Read SDS.",
+  "sig": "WARNING",
+  "haz": [
+   "Causes skin irritation and serious eye irritation.",
+   "May cause respiratory irritation.",
+   "May cause damage to central nervous system through prolonged or repeat exposure.",
+   "Suspected of damaging fertility or unborn child."
+  ],
+  "ghs": [
+   "GHS07",
+   "GHS08"
+  ],
+  "nothaz": false,
+  "stor": "Store in a well ventilated place. Keep container tightly closed. Store locked up. Store above 45°F.",
+  "swallow": "Rinse mouth, Do NOT induce vomiting. Drink 2 glasses of water."
  }
 }
