@@ -1,0 +1,15 @@
+{
+ "nothaz": false,
+ "sig": "WARNING",
+ "haz": [
+  "May cause damage to central nervous system through prolonged or repeat exposure."
+ ],
+ "ghs": [
+  "GHS08"
+ ],
+ "prev": "Do not breathe vapors, mists or sprays. Wash thoroughly after handling. Avoid eye contact, prolonged or repeated contact with skin. Use only outdoors or in a well-ventilated area.",
+ "resp": "Get medical attention/advice if you feel unwell. See SDS for additional first aid information.",
+ "stor": "",
+ "disp": "Dispose of contents/containers in accordance with local/regional/national regulations (See Section 13 of SDS). Containers may be triple rinsed and offered for recycling.",
+ "keep": "Keep away from children. Do not drink. Do not contaminate feed, seed or water supplies."
+}
