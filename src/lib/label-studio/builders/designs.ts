@@ -55,6 +55,111 @@ function gradeFor(input: LabelInput) {
   return g && !input.productName.includes(g) ? g : "";
 }
 
+/** the not-hazardous line printed in the hazard box */
+const NOT_HAZ_LINE = "Product is not classified as hazardous under 29 CFR 1910.1200.";
+
+/**
+ * The hazard box, centred: the official GHS pictograms with the signal word beside
+ * them (or under them when the row is too narrow), then the hazard statements under
+ * the signal word. Used twice: to size the box (resolveDesign grows it and moves the
+ * column under it down) and to draw it.
+ */
+function hazardPlan(
+  input: LabelInput,
+  inner: Box,
+  palette: Palette,
+): { ops: Op[]; blocks: TextBlock[]; need: number; warnings: string[] } {
+  const c = input.content;
+  const ink = palette["ink"] ?? NEAR_BLACK;
+  const warnings: string[] = [];
+  const statementsSize = 7;
+  const centred = (texts: string[], size: number, bold: boolean, first = 0): Para[] =>
+    texts.map((t, i) => ({
+      runs: [{ text: t, bold }],
+      size,
+      leading: 1.15,
+      align: "center" as const,
+      spaceBefore: i === 0 ? first : 1.5,
+    }));
+  if (!c.signal_word && c.not_hazardous) {
+    const blk: TextBlock = {
+      box: { ...inner, h: 10 },
+      paras: centred([NOT_HAZ_LINE], statementsSize, true),
+      color: ink,
+    };
+    const need = layoutBlock(blk, 1).height;
+    const dy = Math.max(0, (inner.h - need) / 2);
+    return {
+      ops: [],
+      blocks: [{ ...blk, box: { ...inner, y: inner.y + dy, h: inner.h - dy } }],
+      need,
+      warnings,
+    };
+  }
+  const codes = c.ghs_pictograms;
+  const sigText = c.signal_word ?? "[SIGNAL WORD]";
+  const sigSize = 14;
+  const sigH = (sigSize * 1.05) / 72;
+  const sigW = measure(sigText, sigSize, true);
+  const gap = 0.05;
+  const picMax = 0.5;
+  const n = codes.length;
+  const rowW = (pic: number) => n * pic + Math.max(0, n - 1) * gap;
+  // signal word beside the pictograms when they fit at a good size, else under them
+  let pic = n ? Math.min(picMax, (inner.w - sigW - 0.1 - Math.max(0, n - 1) * gap) / n) : 0;
+  const inline = n === 0 || pic >= 0.4;
+  if (!inline) pic = Math.min(picMax, (inner.w - Math.max(0, n - 1) * gap) / n);
+  if (n && pic < 0.3)
+    warnings.push(
+      `GHS pictograms are only ${pic.toFixed(2)} in wide here; check the minimum size.`,
+    );
+  const headH = inline ? Math.max(pic, sigH) : pic + 0.04 + sigH;
+  const statements = c.hazard_statements.filter(Boolean);
+  const stBlock: TextBlock = {
+    box: { x: inner.x, y: 0, w: inner.w, h: 10 },
+    // one centred paragraph: short lists read as one statement, long ones stay compact
+    paras: centred(statements.length ? [statements.join(" ")] : [], statementsSize, true, 3),
+    color: ink,
+  };
+  const stH = statements.length ? layoutBlock(stBlock, 1).height : 0;
+  const need = headH + stH;
+  const top = inner.y + Math.max(0, (inner.h - need) / 2);
+  const ops: Op[] = [];
+  const rowX = inline
+    ? inner.x + (inner.w - (rowW(pic) + (n ? 0.1 : 0) + sigW)) / 2
+    : inner.x + (inner.w - rowW(pic)) / 2;
+  codes.forEach((code, i) => {
+    const g = ghsSvg(code);
+    if (g.placeholder)
+      warnings.push(`GHS pictogram ${code}: no artwork for it yet (placeholder drawn).`);
+    ops.push({
+      kind: "svg",
+      x: rowX + i * (pic + gap),
+      y: top + (inline ? (headH - pic) / 2 : 0),
+      w: pic,
+      h: pic,
+      svg: g.svg,
+    });
+  });
+  const sigBaseline = inline
+    ? top + headH / 2 + (sigSize * 0.36) / 72
+    : top + pic + 0.04 + (sigSize * 0.8) / 72;
+  ops.push({
+    kind: "text",
+    x: inline ? rowX + rowW(pic) + (n ? 0.1 : 0) : inner.x + (inner.w - sigW) / 2,
+    y: sigBaseline,
+    text: sigText,
+    size: sigSize,
+    bold: true,
+    color: palette["accentOnHazard"] ?? NEAR_BLACK,
+  });
+  const stTop = top + headH;
+  const blocks: TextBlock[] = statements.length
+    ? [{ ...stBlock, box: { x: inner.x, y: stTop, w: inner.w, h: inner.y + inner.h - stTop } }]
+    : [];
+  return { ops, blocks, need, warnings };
+}
+
 function makeBuilders(style: HeaderStyle): Record<string, Builder> {
   const header = (text: string, palette: Palette, size: number): Para =>
     style === "pill"
@@ -187,8 +292,6 @@ function makeBuilders(style: HeaderStyle): Record<string, Builder> {
     const p = input.content.precautionary;
     const r = p.response ?? {};
     const out: Para[] = [];
-    const haz = input.content.hazard_statements;
-    if (haz.length) out.push({ runs: [{ text: haz.join(" "), bold: true }], size, spaceAfter: 3 });
     if (p.prevention) out.push(lead("PREVENTION:", p.prevention, size));
     if (r.general) out.push(lead("RESPONSE:", r.general, size));
     if (r.ingestion) out.push(sub("If swallowed:", r.ingestion, size));
@@ -254,10 +357,12 @@ function makeBuilders(style: HeaderStyle): Record<string, Builder> {
       const blockH = stack ? nameH + 4 / 72 + ph : nameH;
       const top = inner.y + (room - blockH) / 2;
       const baseline = top + nameH * 0.8;
+      const rowW = stack ? nameW(s) : nameW(s) + (grade ? 0.16 + pillW(s) : 0);
+      const nameX = inner.x + (inner.w - rowW) / 2;
       const ops: Op[] = [
         {
           kind: "text",
-          x: inner.x,
+          x: nameX,
           y: baseline,
           text: input.productName,
           size: s,
@@ -266,7 +371,7 @@ function makeBuilders(style: HeaderStyle): Record<string, Builder> {
         },
       ];
       if (grade) {
-        const gx = stack ? inner.x : inner.x + nameW(s) + 0.16;
+        const gx = stack ? inner.x + (inner.w - pillW(s)) / 2 : nameX + nameW(s) + 0.16;
         const py = stack ? top + nameH + 4 / 72 : baseline - nameH * 0.72 + (nameH * 0.72 - ph) / 2;
         ops.push({ kind: "rect", x: gx, y: py, w: pillW(s), h: ph, fill: WHITE, radius: 0.06 });
         ops.push({
@@ -283,7 +388,7 @@ function makeBuilders(style: HeaderStyle): Record<string, Builder> {
         ? [
             block(
               { x: inner.x, y: inner.y + inner.h - subH, w: inner.w, h: subH },
-              [{ runs: [{ text: claims, bold: true }], size: 9.5, noWrap: true }],
+              [{ runs: [{ text: claims, bold: true }], size: 9.5, noWrap: true, align: "center" }],
               onHero,
               "bottom",
             ),
@@ -297,7 +402,7 @@ function makeBuilders(style: HeaderStyle): Record<string, Builder> {
       const s = zone.font?.size ?? 40;
       const grade = gradeFor(input);
       const paras: Para[] = [
-        { runs: [{ text: input.productName, bold: true }], size: s, leading: 1.0 },
+        { runs: [{ text: input.productName, bold: true }], size: s, leading: 1.0, align: "center" },
       ];
       if (grade)
         paras.push({
@@ -305,6 +410,7 @@ function makeBuilders(style: HeaderStyle): Record<string, Builder> {
           size: s * 1.25,
           leading: 1.0,
           noWrap: true,
+          align: "center",
         });
       return { blocks: [block(inner, paras, palette["panelText"] ?? WHITE, "middle")] };
     },
@@ -321,7 +427,7 @@ function makeBuilders(style: HeaderStyle): Record<string, Builder> {
         blocks: [
           block(
             inner,
-            [{ runs, size: zone.font?.size ?? 64, leading: 1.0, noWrap: true }],
+            [{ runs, size: zone.font?.size ?? 64, leading: 1.0, noWrap: true, align: "center" }],
             NEAR_BLACK,
             "middle",
           ),
@@ -595,81 +701,10 @@ function makeBuilders(style: HeaderStyle): Record<string, Builder> {
       };
     },
 
-    /** pictograms + signal word (the statements open the precautions column) */
-    hazard_line: (input, inner, zone, palette) => {
-      const c = input.content;
-      const warnings: string[] = [];
-      const codes = c.ghs_pictograms;
-      if (!c.signal_word && c.not_hazardous) {
-        return {
-          blocks: [
-            block(
-              inner,
-              [
-                {
-                  runs: [
-                    {
-                      text: "Product is not classified as hazardous under 29 CFR 1910.1200.",
-                      bold: true,
-                    },
-                  ],
-                  size: 7,
-                  leading: 1.15,
-                },
-              ],
-              palette["ink"] ?? NEAR_BLACK,
-              "middle",
-            ),
-          ],
-        };
-      }
-      const sigText = c.signal_word ?? "[SIGNAL WORD]";
-      const sigSize = 14;
-      const sigW = measure(sigText, sigSize, true) + 0.12;
-      const gap = 0.04;
-      const pic = codes.length
-        ? Math.min(inner.h, (inner.w - sigW - gap * (codes.length - 1)) / codes.length)
-        : 0;
-      const ops: Op[] = [];
-      codes.forEach((code, i) => {
-        const g = ghsSvg(code);
-        if (g.placeholder)
-          warnings.push(`GHS pictogram ${code}: no artwork for it yet (placeholder drawn).`);
-        ops.push({
-          kind: "svg",
-          x: inner.x + i * (pic + gap),
-          y: inner.y + (inner.h - pic) / 2,
-          w: pic,
-          h: pic,
-          svg: g.svg,
-        });
-      });
-      if (codes.length && pic < 0.3)
-        warnings.push(
-          `GHS pictograms are only ${pic.toFixed(2)} in wide here; check the minimum size.`,
-        );
-      const used = codes.length ? codes.length * (pic + gap) + 0.06 : 0;
-      return {
-        ops,
-        blocks: [
-          block(
-            { x: inner.x + used, y: inner.y, w: inner.w - used, h: inner.h },
-            [
-              {
-                runs: [
-                  { text: sigText, bold: true, color: palette["accentOnHazard"] ?? NEAR_BLACK },
-                ],
-                size: sigSize,
-                leading: 1,
-                noWrap: true,
-              },
-            ],
-            palette["ink"] ?? NEAR_BLACK,
-            "middle",
-          ),
-        ],
-        warnings,
-      };
+    /** the hazard box: pictograms + signal word, the hazard statements under them, centred */
+    hazard_line: (input, inner, _zone, palette) => {
+      const { ops, blocks, warnings } = hazardPlan(input, inner, palette);
+      return { ops, blocks, warnings };
     },
 
     precautions_keep: (input, inner, zone, palette) => ({
@@ -796,10 +831,14 @@ function makeBuilders(style: HeaderStyle): Record<string, Builder> {
     (input, _inner, zone, palette) => {
       const s = zone.font?.size ?? 7;
       const ink = palette["ink"] ?? NEAR_BLACK;
-      const paras: Para[] = [
-        { ...header("Product information", palette, s), spaceBefore: 0 },
-        { runs: [{ text: description(input) }], size: s, leading: 1.15, spaceAfter: 2 },
-      ];
+      // product information only when the catalog has a description for it
+      const desc = input.content.description;
+      const paras: Para[] = desc
+        ? [
+            header("Product information", palette, s),
+            { runs: [{ text: desc }], size: s, leading: 1.15, spaceAfter: 2 },
+          ]
+        : [];
       const rates: Para[] = input.content.application_rates.length
         ? [
             header("Application rates", palette, s),
@@ -849,6 +888,8 @@ function makeBuilders(style: HeaderStyle): Record<string, Builder> {
           leading: 1.1,
         },
       );
+      // whatever opens the first column starts at its top
+      if (paras[0]) paras[0] = { ...paras[0], spaceBefore: 0 };
       const boxes = zone.columns ?? [];
       if (!boxes.length) throw new Error(`Flow zone ${zone.id} has no columns`);
       return { flow: { boxes, paras, color: ink } };
@@ -906,6 +947,40 @@ const TEMPLATES: Record<Shape, Record<Design, Template>> = {
   },
 };
 
+/**
+ * Grow the hazard box to hold its pictograms, signal word and statements, and start
+ * the body column under it that much lower. Capped at 60% of that column; past the
+ * cap the statements shrink (not under 6 pt) and the checks flag anything that
+ * still doesn't fit.
+ */
+function fitHazardBox(template: Template, input: LabelInput, palette: Palette): Template {
+  const t: Template = JSON.parse(JSON.stringify(template));
+  const haz = t.zones.find((z) => z.content === "hazard_line");
+  const body = t.zones.find((z) => z.columns?.length);
+  if (!haz) return t;
+  const pad = { t: 0, r: 0, b: 0, l: 0, ...haz.padding };
+  const innerW = haz.box.w - pad.l - pad.r;
+  const { need } = hazardPlan(
+    input,
+    { x: 0, y: 0, w: innerW, h: haz.box.h - pad.t - pad.b },
+    palette,
+  );
+  const col = body?.columns?.find(
+    (c) => Math.abs(c.x - haz.box.x) < 0.12 && c.y >= haz.box.y + haz.box.h - 1e-6,
+  );
+  const bottom = col ? col.y + col.h : haz.box.y + haz.box.h;
+  const gapBelow = col ? col.y - (haz.box.y + haz.box.h) : 0;
+  const maxH = col ? (bottom - haz.box.y) * 0.6 : haz.box.h;
+  const h = Math.min(maxH, Math.max(haz.box.h, need + pad.t + pad.b + 0.02));
+  haz.box.h = h;
+  haz.regulatory = true;
+  if (col) {
+    col.y = haz.box.y + h + gapBelow;
+    col.h = bottom - col.y;
+  }
+  return t;
+}
+
 export function resolveDesign(input: LabelInput, shape: Shape, design: Design): ResolvedLabel {
   const { palette: base, warnings } = partnerPalette(input);
   if (input.content.status !== "approved" && !input.mock)
@@ -956,7 +1031,7 @@ export function resolveDesign(input: LabelInput, shape: Shape, design: Design): 
     palette["accentOnPanel"] = check(A, P, AA_LARGE, "Grade on the side panel");
   if (design === "cards") palette["nameText"] = check(P, WHITE, AA_LARGE, "Product name");
   return resolveLabel(
-    TEMPLATES[shape][design],
+    fitHazardBox(TEMPLATES[shape][design], input, palette),
     input,
     makeBuilders(STYLE[design]),
     palette,

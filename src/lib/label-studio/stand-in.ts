@@ -100,9 +100,8 @@ export function contentForProduct(p: Product): LabelContent {
       },
       ...(L.stor ? { storage: L.stor } : {}),
       ...(L.disp ? { disposal: L.disp } : {}),
-      other: [L.keep ?? "Keep out of reach of children.", notHaz ? NOT_HAZ : ""]
-        .filter(Boolean)
-        .join(" "),
+      // the not-hazardous line prints in the hazard box
+      other: L.keep ?? "Keep out of reach of children.",
     },
     signal_word: L.sig ?? (notHaz ? null : "[SIGNAL WORD]"),
     not_hazardous: notHaz,
