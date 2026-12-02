@@ -1,0 +1,16 @@
+{
+ "nothaz": false,
+ "sig": "WARNING",
+ "haz": [
+  "Causes skin and serious eye irritation."
+ ],
+ "ghs": [
+  "GHS07"
+ ],
+ "prev": "Wear protective gloves/eye protection/face protection. Wash thoroughly after handling.",
+ "skin": "Wash with plenty of water. If skin irritation occurs, get medical attention. Take off contaminated clothing and wash it before reuse.",
+ "eyes": "Rinse cautiously with water for several minutes. Remove contact lenses if present and easy to do. Continue rinsing. If eye irritation persists, get medical attention.",
+ "disp": "Dispose of contents/containers in accordance with local/regional/national regulations (See Section 13 of SDS). Containers may be triple rinsed and offered for recycling.",
+ "stor": "DO NOT ALLOW TO DRY.",
+ "keep": "Keep away from children. Avoid breathing mists, eye contact or repeat contact with skin. Do not drink. Do not contaminate feed, seed or water supplies."
+}

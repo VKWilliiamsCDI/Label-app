@@ -1,0 +1,39 @@
+{
+ "prev": "Keep away from heat. Store away from clothing and combustible materials. Take any precaution to avoid mixing with combustibles. Wear protective gloves, chemical splash proof goggles and face protection. Do not breathe vapors, mists or sprays. Use only outdoors or in a well-ventilated area. Wash thoroughly after use. Do not eat/drink/smoke when using this product.",
+ "resp": "Get medical advice/attention if you feel unwell.",
+ "swallow": "Rinse mouth, Do NOT induce vomiting. Call doctor or poison control center.",
+ "skin": "Take off immediately all contaminated clothing. Rinse skin with water/shower. Wash contaminated clothing before reuse. If skin irritation occurs: Get medical attention.",
+ "inhale": "Remove person to fresh air and keep comfortable for breathing. Call doctor or poison control if you feel unwell.",
+ "eyes": "Rinse cautiously with water for several minutes. Remove contact lenses, if present and easy to do. If eye irritation persists, get medical attention. Get medical advice/attention if you feel unwell.",
+ "disp": "Dispose of contents/containers in accordance with local/regional/national regulations (See Section 13 of SDS). Containers may be triple rinsed and offered for recycling.",
+ "sig": "WARNING",
+ "haz": [
+  "May intensify fire; oxidizer.",
+  "Causes skin and serious eye irritation.",
+  "May cause respiratory irritation.",
+  "May cause damage to central nervous system and lungs through prolonged or repeat exposure."
+ ],
+ "ghs": [
+  "GHS03",
+  "GHS07",
+  "GHS08"
+ ],
+ "nothaz": false,
+ "stor": "Store locked up. Store in a well-ventilated place. Keep container tightly closed. Do not allow product to dry out. (See Section 7 of SDS). Store above 32°F.",
+ "keep": "KEEP AWAY FROM CHILDREN. Do not drink. Do not contaminate feed, seed or water supplies.",
+ "dir": "{product_name} should be applied at 2-6 quarts per acre in enough water to cover. Aerial application: Use 1-3 quarts per acre in a minimum of 5 gallons of water per acre. If added to the spray tank first, it will aid in lowering water pH. A jar test to check the compatibilities of unfamiliar or new combinations should be performed prior to mixing and application. The addition of a non-ionic surfactant and/or urea nitrogen will aid in uptake.",
+ "rates": [
+  {
+   "h": "Citrus and Fruit Crops: Mature trees",
+   "b": "Use 2-6 quarts per acre per application in enough water to allow for thorough coverage. Repeat application in summer and fall sprays as needed."
+  },
+  {
+   "h": "Young trees",
+   "b": "Use 2 quarts per 100 gallons of water and wet to run off."
+  },
+  {
+   "h": "Pecans",
+   "b": "Use 2-3 quarts per acre in enough water to cover. DO NOT USE ON STONE FRUITS."
+  }
+ ]
+}

@@ -1,0 +1,40 @@
+{
+ "nothaz": false,
+ "sig": "DANGER",
+ "haz": [
+  "Causes skin and serious eye irritation.",
+  "May cause allergic skin reaction.",
+  "May cause allergy or asthma symptoms or breathing difficulty."
+ ],
+ "ghs": [
+  "GHS07",
+  "GHS08"
+ ],
+ "prev": "Wear protective gloves, chemical splash proof goggles and face protection. Wash thoroughly after handling. Avoid breathing fumes, dusts, mists vapors or sprays. In case of inadequate ventilation, wear respiratory protection. Contaminated work clothing must not be allowed out of the workplace.",
+ "skin": "Wash with plenty of water. If skin irritation or rash occurs, get medical attention. Take off contaminated clothing and wash it before reuse.",
+ "eyes": "Rinse cautiously with water for several minutes. Remove contact lenses if present and easy to do. Continue rinsing. If eye irritation persists, get medical attention.",
+ "inhale": "If breathing is difficult, remove person to fresh air and keep comfortable for breathing. If experiencing respiratory symptoms: Call poison center or doctor.",
+ "disp": "Dispose of contents/containers in accordance with local/regional/national regulations (See Section 13 of SDS). Containers may be triple rinsed and offered for recycling.",
+ "keep": "Keep away from children. Avoid breathing mists, eye contact or repeat contact with skin. Do not drink. Do not contaminate feed, seed or water supplies. Read SDS. May be harmful if swallowed. Avoid contact with eyes, skin, open cuts or sores. Wash hands after use. DO NOT STORE or SAVE mixed solutions. Use all that you mix the same day. Notice: Buyer assumes all responsibilities for safety and uses not in accordance with the above directions.",
+ "stor": "Maintain product at 55°F (10°C), or above to ensure flowability.",
+ "dir": "Shake well before opening. Separation may occur during storage and shipments. Apply this product only when diluted with water for the desired applications and directions that follow. DO NOT STORE or SAVE mixed solutions. Use all that you mix within 24 hours.",
+ "rates": [
+  {
+   "h": "Vegetables, small fruit, berries, etc.",
+   "b": "Soil: Apply at 2% solution with transplants at planting. Apply 1 to 3 gallons per acre monthly during growth cycles through drip, flood, furrow, etc. irrigation. Foliar: Apply at 2 to 4 quarts per acre with a sufficient amount of water for complete coverage every 7 to 10 days during the growing cycle."
+  },
+  {
+   "h": "Citrus, apples, peaches, etc.: Young trees",
+   "b": "Soil: Apply 1 to 3 gallons per acre every 2 to 4 weeks during the growth cycle. Foliar: Apply 1 to 2 gallons every 4 to 6 weeks for best results during the growth cycle."
+  },
+  {
+   "h": "Mature trees",
+   "b": "Soil: Apply 3 to 5 gallons per acre every 2 to 4 weeks during the growth cycle. Foliar: Apply 3 to 5 gallons per acre during normal spray cycles (pre-bloom, summer, fall). Apply with sufficient water to ensure complete coverage."
+  },
+  {
+   "h": "Field Crops: Corn, cotton, wheat, soybeans, etc.",
+   "b": "Soil: Apply 2 to 3 gallons at planting as a starter in conjunction with a sound fertility program. Foliar: Apply at a 1 to 2% spray solution when plants are at the 4 to 8 inch stage and again at 30 to 40 days after planting."
+  }
+ ],
+ "note": "Third-party label (Omega Protein, Houston TX; OMRI listed). Not a Chemical Dynamics label: do not white-label without checking."
+}

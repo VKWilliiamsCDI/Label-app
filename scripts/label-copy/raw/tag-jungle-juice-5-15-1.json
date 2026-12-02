@@ -1,0 +1,46 @@
+{
+ "prev": "Avoid getting in eyes, mucous membranes or on skin. Use with adequate ventilation. Keep container capped when not in use. Keep away from children. Use of side-shielded safety glasses and gloves is recommended. Store or ship undiluted product in polypropylene or fiberglass containers. Do not contaminate feed, seed, or water supplies.",
+ "skin": "Remove contaminated clothing. Wash with plenty of clean water and soap. Consult a physician.",
+ "eyes": "Rinse with clean water for a minimum of 15 minutes. Seek medical attention.",
+ "swallow": "Drink 2 glasses of water. DO NOT INDUCE VOMITING. Seek medical attention at once.",
+ "disp": "",
+ "stor": "Store above 32°F.",
+ "sig": "CAUTION",
+ "keep": "Keep out of reach of children. Shake well before each use.",
+ "nothaz": false,
+ "dir": "Shake well before each use. {product_name} may be tank mixed with most liquid fertilizers. Do not tank mix with copper pesticides, caustic materials or peroxides. A jar compatibility test should be performed on new or unfamiliar combinations prior to mixing and application. {product_name} may also be applied through most irrigation systems.",
+ "rates": [
+  {
+   "h": "Vegetables (including solanaceous, cucurbits and brassica)",
+   "b": "Apply 4-6 quarts per 100 gallons of transplant water at planting or 30 gallons per 1000 gallons through the drip irrigation system. A second application of 4 quarts may be made at first flower and at regular intervals through first harvest."
+  },
+  {
+   "h": "Fruit Crops (including citrus, grapes, avocados, mango, pears and apples)",
+   "b": "Apply 6-8 quarts per 100 gal. of water per acre. Suggested 2-3 ounces per tree for dooryard ornamental fruit trees. Do not use on stone fruit."
+  },
+  {
+   "h": "Turf (Greens and Tees)",
+   "b": "Apply 2-4 oz. per 1000 sq. ft. in enough water to allow for thorough coverage. Repeat applications at regular intervals."
+  },
+  {
+   "h": "Establishment of lawns, sod farms and other turfgrass areas (including St. Augustine, Bentgrass, Zoysia, Carpetgrass, Bermuda, Bahia and all other types)",
+   "b": "Apply 2-3 quarts per acre in enough water to cover to ensure rapid root development and enhanced microbial activity."
+  },
+  {
+   "h": "Ornamentals (including oaks, viburnum, wax myrtle, and other woody species)",
+   "b": "Apply 4-6 quarts per 100 gallons of transplant water. Use 1 gallon of transplant solution per tree."
+  },
+  {
+   "h": "Tobacco",
+   "b": "Apply 4-6 quarts per 100 gallons of transplant water."
+  },
+  {
+   "h": "Peanuts",
+   "b": "Apply 3 quarts per acre at emergence."
+  },
+  {
+   "h": "Cotton and Soybeans",
+   "b": "Apply 2 quarts per acre as needed."
+  }
+ ]
+}

@@ -1,0 +1,21 @@
+{
+ "nothaz": false,
+ "sig": "WARNING",
+ "haz": [
+  "Causes skin irritation and serious eye irritation.",
+  "May cause damage to central nervous system through prolonged or repeat exposure."
+ ],
+ "ghs": [
+  "GHS08",
+  "GHS07"
+ ],
+ "prev": "Wash thoroughly after handling. Wear protective gloves, protective clothing, chemical splash proof goggles, and face protection. Use only outdoors or in a well-ventilated area.",
+ "resp": "Get medical attention/advice if you feel unwell.",
+ "swallow": "Rinse mouth, Drink large amounts of water. Do NOT induce vomiting. Immediately call doctor or poison center.",
+ "skin": "Wash with plenty of water. Take off contaminated clothing and wash it before reuse. If skin irritation occurs, get medical attention.",
+ "inhale": "Remove person to fresh air and keep comfortable for breathing. Call poison control or doctor if you feel unwell.",
+ "eyes": "Rinse cautiously with water for several minutes. Remove contact lenses, if present and easy to do. Continue rinsing. If eye irritation persists: Get medical attention.",
+ "stor": "Keep container tightly closed when not in use. Store in corrosive resistant container (polyethylene, polypropylene, fiberglass, or 316 stainless steel. See Section 7 of SDS).",
+ "disp": "Dispose of contents/containers in accordance with local/regional/national regulations (See Section 13 of SDS).",
+ "keep": "Keep away from children. Do not drink. Do not contaminate feed, seed or water supplies. Read SDS."
+}
