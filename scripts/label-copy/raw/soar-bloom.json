@@ -1,0 +1,34 @@
+{
+ "prev": "Avoid getting in eyes, mucous membranes or on skin. Use of side-shielded safety glasses is recommended. Use with adequate ventilation. Keep container capped when not in use. Do not contaminate feed, seed or water supplies. Keep away from children. Note: Avoid spraying on concrete or painted surfaces as staining may occur.",
+ "skin": "Remove contaminated clothing. Wash with plenty of clean water and soap. Consult a physician.",
+ "eyes": "Rinse with clean water for a minimum of 15 minutes. Seek medical attention.",
+ "swallow": "Drink 2 glasses of water. DO NOT INDUCE VOMITING. Seek medical attention at once.",
+ "disp": "Triple rinse empty containers and offer for recycling or dispose of in accordance with federal, state and local authorities.",
+ "keep": "Keep out of reach of children.",
+ "nothaz": false,
+ "sig": "CAUTION",
+ "stor": "Store above 42°F.",
+ "dir": "1. Do not mix with foliar or ground applied liquid fertilizers containing phosphates. 2. A jar-test to check the compatibilities of unfamiliar or new combinations should be performed prior mixing and application. 3. Aerial Application: Apply the recommended rate in adequate water to ensure proper mixing and coverage. The addition of a non-ionic surfactant will improve coverage. 4. Total maximum of 2 gallons per acre per growing season.",
+ "rates": [
+  {
+   "h": "Citrus (including oranges, grapefruit, tangerines, limes and lemons)",
+   "b": "Apply 2-4 quarts per acre at pre-bloom to early pinhead stage in enough water to allow for thorough coverage."
+  },
+  {
+   "h": "Cotton and other Malvaceae, including Okra",
+   "b": "Apply 1-2 quarts per acre beginning at first square through first flower, and repeat at mid-flower and again at full flower in enough water to allow for thorough coverage."
+  },
+  {
+   "h": "Beans and other Legumes",
+   "b": "Apply 1-2 quarts per acre at first flower, and repeat application every 7 to 10 days during pod development in enough water for thorough coverage."
+  },
+  {
+   "h": "Fruits, Nuts and Vine Crops (including peaches, pears, apples, pecans and grapes)",
+   "b": "Apply 1-2 quarts at early bloom and repeat at mid to full flower stage in enough water for thorough coverage."
+  },
+  {
+   "h": "Vegetables (including solanaceous, brassica, and cucurbit crops)",
+   "b": "Apply 1-2 quarts per acre at first flower and repeat every 7-10 days during fruiting period in enough water for thorough coverage."
+  }
+ ]
+}

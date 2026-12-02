@@ -1,0 +1,26 @@
+{
+ "prev": "Do not breathe vapors, mists or sprays. Wash thoroughly after handling. Use only outdoors or in a well-ventilated area. Wear chemical splash proof goggles and chemical resistant gloves.",
+ "resp": "Get medical attention/advice if you feel unwell.",
+ "swallow": "Rinse mouth, Do NOT induce vomiting. Drink 2 glasses of water.",
+ "skin": "Rinse skin with water/shower. Wash contaminated clothing separate from other laundry before reuse.",
+ "inhale": "Remove person to fresh air and keep comfortable for breathing.",
+ "eyes": "Rinse cautiously with water for several minutes. Remove contact lenses, if present and easy to do.",
+ "stor": "Keep container tightly closed when not in use. Store above 32°F.",
+ "disp": "Dispose of contents/containers in accordance with local/regional/national regulations (See Section 13 of SDS). Containers may be triple rinsed and offered for recycling.",
+ "keep": "Keep away from children. Do not drink. Do not contaminate feed, seed or water supplies.",
+ "nothaz": false,
+ "sig": "WARNING",
+ "haz": [
+  "May cause damage to central nervous system through prolonged or repeat exposure."
+ ],
+ "ghs": [
+  "GHS08"
+ ],
+ "dir": "Use 1 to 1½ quarts per 100 gallons of water and apply at a minimum of 100 gallons of water per acre. Severe deficiencies use 2 quarts per 100 gallons of water and apply at a minimum of 100 gallons of water per acre. Aerial application: Should not exceed 2 quarts per 5 gallons of water. Do not apply by air unless a non-ionic surfactant is used equivalent to Triton CS-7 or Chemical Dynamics Active 80. A jar test to check the compatibilities of new or unfamiliar combinations should be performed prior to mixing and application. The addition of a non-ionic surfactant will aid in surface coverage and leaf absorption and is recommended for both ground and aerial application.",
+ "rates": [
+  {
+   "h": "Citrus and other tropical fruits requiring zinc and manganese",
+   "b": "Apply 1 to 1½ quarts per 100 gallons of water. As a soil drench, use 1 quart per 100 gallons of water."
+  }
+ ]
+}

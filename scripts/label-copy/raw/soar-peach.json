@@ -1,0 +1,34 @@
+{
+ "prev": "Do not breathe vapors, mists or sprays. Wash thoroughly after handling. Use only outdoors or in a well-ventilated area. Wear chemical splash proof goggles and chemical resistant gloves.",
+ "resp": "Get medical attention/advice if you feel unwell.",
+ "swallow": "Rinse mouth, Do NOT induce vomiting. Drink 2 glasses of water.",
+ "skin": "Rinse skin with water/shower. Wash contaminated clothing separate from other laundry before reuse.",
+ "inhale": "Remove person to fresh air and keep comfortable for breathing.",
+ "eyes": "Rinse cautiously with water for several minutes. Remove contact lenses, if present and easy to do.",
+ "stor": "Store above 32°F.",
+ "disp": "Dispose of contents/containers in accordance with local/regional/national regulations (See Section 13 of SDS). Containers may be triple rinsed and offered for recycling.",
+ "keep": "Keep away from children. Do not take internally. Do not contaminate feed, seed or water supplies. Use only outdoors or in a well-ventilated area.",
+ "sig": "WARNING",
+ "haz": [
+  "May cause damage to central nervous system through prolonged or repeat exposure."
+ ],
+ "ghs": [
+  "GHS08"
+ ],
+ "nothaz": false,
+ "dir": "{product_name} should be applied in enough water to allow for thorough coverage. 1. Do not mix with foliar or ground applied liquid fertilizers containing polyphosphates. 2. A jar-test to check the compatibilities of unfamiliar or new combinations should be performed prior mixing and application. 3. Aerial Application: Apply the recommended rate in adequate water to ensure proper mixing and coverage. The addition of a non-ionic surfactant will improve coverage. 4. Total maximum of 4 gallons per acre per growing season.",
+ "rates": [
+  {
+   "h": "Peaches",
+   "b": "Apply {product_name} at full bloom and/or leaf emergence at a rate of 2 to 4 quarts per acre in enough water to cover. Repeat soon after fruit pruning/thinning at 2 to 4 quarts per acre in enough water to cover. To maintain micronutrient levels or correct deficiencies throughout the growing season, apply at 2 to 4 quarts per acre in enough water to cover."
+  },
+  {
+   "h": "Other deciduous fruits (including starfruit, mangos, avocados, apples, pears, grapes, etc.)",
+   "b": "Apply 2 to 4 quarts per acre in the late bloom at petal fall stage and again in the late spring or early summer spray at 2 to 4 quarts per acre in enough water to cover."
+  },
+  {
+   "h": "Young trees",
+   "b": "Apply 1 to 2 quarts per 100 gallons of water as a thorough coverage spray."
+  }
+ ]
+}
