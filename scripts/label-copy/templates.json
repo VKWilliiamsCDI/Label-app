@@ -1,0 +1,193 @@
+{
+ "ceia": {
+  "use": "Use sufficient water for thorough and uniform coverage of foliage or soil. Always make a bench test to check compatibility of unknown mixes. Avoid tank mixing with heavy-phosphate fertilizers or alkaline products. Apply in early morning or late evening, avoid excessive heat or dry conditions.",
+  "prev": "Wash thoroughly after handling. Use only outdoors or in a well-ventilated area. Wear chemical splash proof goggles and chemical resistant gloves.",
+  "resp": "Get medical attention/advice if you feel unwell.",
+  "eyes": "Rinse cautiously with water for several minutes. Remove contact lenses, if present and easy to do. Continue rinsing. If eye irritation persists, get medical attention.",
+  "swallow": "Rinse mouth, Do NOT induce vomiting. Drink 2 glasses of water.",
+  "skin": "Rinse skin with water/shower. Wash contaminated clothing separate from other laundry before reuse. If skin irritation occurs, get medical attention.",
+  "inhale": "Remove person to fresh air and keep comfortable for breathing.",
+  "stor": "Keep container tightly closed when not in use. Store above 42°F.",
+  "disp": "Dispose of contents/containers in accordance with local/regional/national regulations (See Section 13 of SDS). Containers may be triple rinsed and offered for recycling.",
+  "keep": "Keep away from children. Do not drink. Do not contaminate feed, seed or water. Read SDS.",
+  "nothaz": true
+ },
+ "ceia_rates": {
+  "rates": [
+   {
+    "h": "Curative / Low CEC / High Sand Application",
+    "b": "Apply 6-12 ounces per 1000 sqft per month during growing season as needed. Total minimum season rates of 20 quarts per acre should be applied to highly stressed areas."
+   },
+   {
+    "h": "Maintenance Rate",
+    "b": "Apply 1-6 ounces per 1000 sqft per month during growing season as part of a complete agronomic fertility program."
+   },
+   {
+    "h": "Drench Applications",
+    "b": "Apply 8-64 ounces per 10-100 gallons of water as needed."
+   },
+   {
+    "h": "Fertigation",
+    "b": "Apply through irrigation systems at a rate of 1-4 gallons per acre per treatment. Repeat as needed."
+   }
+  ]
+ },
+ "ceia_warn": {
+  "nothaz": false,
+  "sig": "WARNING",
+  "haz": [
+   "Causes skin and serious eye irritation.",
+   "May cause damage to central nervous system through prolonged or repeat exposure."
+  ],
+  "ghs": [
+   "GHS07",
+   "GHS08"
+  ]
+ },
+ "ceia_corr": {
+  "prev": "Do not breathe vapors, mists or sprays. Wash thoroughly after handling. Wear protective clothing, chemical splash proof goggles, face protection, and chemical resistant gloves. Avoid spraying on concrete or painted surfaces as staining may occur.",
+  "resp": "Immediately call doctor.",
+  "eyes": "Rinse cautiously with water for several minutes. Remove contact lenses, if present and easy to do. Continue rinsing. Immediately call doctor.",
+  "swallow": "Rinse mouth. Do NOT induce vomiting. Immediately call doctor or poison center.",
+  "skin": "Immediately take off all contaminated clothing. Rinse skin with water/shower. Wash contaminated clothing before reuse. Immediately call doctor.",
+  "inhale": "Remove person to fresh air and keep comfortable for breathing. Immediately call doctor. Absorb spillage to prevent material damage.",
+  "stor": "Store locked up. Store in a corrosive resistant container (polypropylene, polyethylene, See Section 7 of SDS). Store above 42°F. Keep in original container.",
+  "nothaz": false,
+  "sig": "DANGER",
+  "haz": [
+   "Causes severe skin burns and serious eye damage.",
+   "May be corrosive to metals."
+  ],
+  "ghs": [
+   "GHS05"
+  ]
+ },
+ "ceia_turf": {
+  "rates": [
+   {
+    "h": "Fairways, Lawns, Sports Turf, Sod",
+    "b": "Maintenance: Apply 3-9 oz per 1000 sq ft as needed. Curative: 6-12 oz per 1000 sq ft as needed."
+   },
+   {
+    "h": "Green, Tees, Fine Turf",
+    "b": "Apply 3-6 oz per 1000 sq ft biweekly or as needed in enough water cover."
+   },
+   {
+    "h": "Ornamentals and Transplants",
+    "b": "1-2 quarts per 100 gallons of water, drench thoroughly."
+   }
+  ]
+ },
+ "verdant": {
+  "use": "Use sufficient water for thorough and uniform coverage of foliage or soil. Always make a bench test to check compatibility of unknown mixes. Avoid tank mixing with heavy-phosphate fertilizers or alkaline products. Apply in early morning or late evening, avoid excessive heat or dry conditions.",
+  "prev": "Wash thoroughly after handling. Use only outdoors or in a well-ventilated area. Wear chemical splash proof goggles and chemical resistant gloves.",
+  "resp": "Get medical attention/advice if you feel unwell.",
+  "eyes": "Rinse cautiously with water for several minutes. Remove contact lenses, if present and easy to do. Continue rinsing. If eye irritation persists, get medical attention.",
+  "swallow": "Rinse mouth, Do NOT induce vomiting. Drink 2 glasses of water.",
+  "skin": "Rinse skin with water/shower. Wash contaminated clothing separate from other laundry before reuse. If skin irritation occurs, get medical attention.",
+  "inhale": "Remove person to fresh air and keep comfortable for breathing.",
+  "stor": "Keep container tightly closed when not in use. Store above 42°F.",
+  "disp": "Dispose of contents/containers in accordance with local/regional/national regulations (See Section 13 of SDS). Containers may be triple rinsed and offered for recycling.",
+  "keep": "Keep away from children. Do not drink. Do not contaminate feed, seed or water. Read SDS.",
+  "nothaz": true
+ },
+ "verdant_turf": {
+  "rates": [
+   {
+    "h": "Fairways, Lawns, Sports Turf",
+    "b": "Apply 2-4 oz per 1000 sqft biweekly or as needed in enough water to cover."
+   },
+   {
+    "h": "Greens, Tees, Fine Turf",
+    "b": "Apply 2-6 oz per 1000 sqft biweekly or as needed in enough water to cover."
+   },
+   {
+    "h": "Ornamentals & Transplants",
+    "b": "1-2 qts per 100 gallons of water, drench thoroughly."
+   }
+  ]
+ },
+ "warn_irritant": {
+  "nothaz": false,
+  "sig": "WARNING",
+  "haz": [
+   "Causes skin and serious eye irritation."
+  ],
+  "ghs": [
+   "GHS07"
+  ]
+ },
+ "verdant_gc": {
+  "rates": [
+   {
+    "h": "Warm & Cool Season Turf",
+    "b": "For maintenance: Apply 3-6 oz per 1000 sqft. For severe deficiency: Apply 8-12 oz per 1000 biweekly or as needed."
+   },
+   {
+    "h": "Ornamentals",
+    "b": "Apply 1-2 quarts per 100 gallons of water and spray to runoff as needed."
+   },
+   {
+    "h": "Commercial Sod",
+    "b": "Apply 1-3 gal per acre to green up turf as needed or before harvest."
+   }
+  ]
+ },
+ "verdant_iron": {
+  "rates": [
+   {
+    "h": "Lawns",
+    "b": "Apply 2-4 oz per 1000 sqft every 21-30 days or as needed in sufficient enough water to cover."
+   },
+   {
+    "h": "Fairways, Tees, Sports Turf",
+    "b": "Apply 2-4 oz per 1000 sqft biweekly or as needed in sufficient enough water to cover."
+   },
+   {
+    "h": "Quick Green Up",
+    "b": "Apply 5-9 oz per 1000 sqft or as needed per application."
+   },
+   {
+    "h": "Greens, Tees, Fine Turf",
+    "b": "Apply 1-3 oz per 1000 sqft weekly or as needed in enough water to cover."
+   },
+   {
+    "h": "Ornamentals & Palms",
+    "b": "Apply 1-2 qts per 100 gal of water and spray to runoff as needed."
+   }
+  ]
+ },
+ "heron": {
+  "use": "Use sufficient water for thorough and uniform coverage of foliage or soil. Always make a bench test to check compatibility of unknown mixes. Avoid tank mixing with heavy-phosphate fertilizers or alkaline products. Apply in early morning or late evening, avoid excessive heat or dry conditions.",
+  "prev": "Wash thoroughly after handling. Use only outdoors or in a well-ventilated area. Wear chemical splash proof goggles and chemical resistant gloves.",
+  "resp": "Get medical attention/advice if you feel unwell.",
+  "eyes": "Rinse cautiously with water for several minutes. Remove contact lenses, if present and easy to do. Continue rinsing. If eye irritation persists, get medical attention.",
+  "swallow": "Rinse mouth, Do NOT induce vomiting. Drink 2 glasses of water.",
+  "skin": "Rinse skin with water/shower. Wash contaminated clothing separate from other laundry before reuse. If skin irritation occurs, get medical attention.",
+  "inhale": "Remove person to fresh air and keep comfortable for breathing.",
+  "stor": "Keep container tightly closed when not in use. Store above 42°F.",
+  "disp": "Dispose of contents/containers in accordance with local/regional/national regulations (See Section 13 of SDS). Containers may be triple rinsed and offered for recycling.",
+  "keep": "Keep away from children. Do not drink. Do not contaminate feed, seed or water. Read SDS.",
+  "nothaz": true
+ },
+ "heron_n": {
+  "rates": [
+   {
+    "h": "Turfgrasses",
+    "b": "Apply 3-12 oz per 1000 sqft biweekly or as needed."
+   },
+   {
+    "h": "Tees & Greens",
+    "b": "Apply 3-9 oz per 1000 sqft as needed."
+   },
+   {
+    "h": "Ornamental",
+    "b": "Apply 2-6 quarts per 100 gallons and spray to runoff."
+   },
+   {
+    "h": "Commercial Sod",
+    "b": "Apply 1 to 3 gallons per acre."
+   }
+  ]
+ }
+}

@@ -1,0 +1,42 @@
+{
+ "use": "Use sufficient water for thorough and uniform coverage of foliage or soil. Always make a bench test to check compatibility of unknown mixes. Avoid tank mixing with heavy-phosphate fertilizers or alkaline products. Apply in early morning or late evening, avoid excessive heat or dry conditions.",
+ "prev": "Wash thoroughly after handling. Use only outdoors or in a well-ventilated area. Wear chemical splash proof goggles and chemical resistant gloves.",
+ "resp": "Get medical attention/advice if you feel unwell.",
+ "eyes": "Rinse cautiously with water for several minutes. Remove contact lenses, if present and easy to do. Continue rinsing. If eye irritation persists, get medical attention.",
+ "swallow": "Rinse mouth, Do NOT induce vomiting. Drink 2 glasses of water.",
+ "skin": "Rinse skin with water/shower. Wash contaminated clothing separate from other laundry before reuse. If skin irritation occurs, get medical attention.",
+ "inhale": "Remove person to fresh air and keep comfortable for breathing.",
+ "stor": "Keep container tightly closed when not in use. Store above 42°F.",
+ "disp": "Dispose of contents/containers in accordance with local/regional/national regulations (See Section 13 of SDS). Containers may be triple rinsed and offered for recycling.",
+ "keep": "Keep away from children. Do not drink. Do not contaminate feed, seed or water. Read SDS.",
+ "nothaz": false,
+ "sig": "WARNING",
+ "haz": [
+  "Causes skin and serious eye irritation."
+ ],
+ "ghs": [
+  "GHS07"
+ ],
+ "rates": [
+  {
+   "h": "Lawns",
+   "b": "Apply 2-4 oz per 1000 sqft every 21-30 days or as needed in sufficient enough water to cover."
+  },
+  {
+   "h": "Fairways, Tees, Sports Turf",
+   "b": "Apply 2-4 oz per 1000 sqft biweekly or as needed in sufficient enough water to cover."
+  },
+  {
+   "h": "Quick Green Up",
+   "b": "Apply 5-9 oz per 1000 sqft or as needed per application."
+  },
+  {
+   "h": "Greens, Tees, Fine Turf",
+   "b": "Apply 1-3 oz per 1000 sqft weekly or as needed in enough water to cover."
+  },
+  {
+   "h": "Ornamentals & Palms",
+   "b": "Apply 1-2 qts per 100 gal of water and spray to runoff as needed."
+  }
+ ]
+}

@@ -1,0 +1,41 @@
+{
+ "use": "Use sufficient water for thorough and uniform coverage of foliage or soil. Always make a bench test to check compatibility of unknown mixes. Avoid tank mixing with heavy-phosphate fertilizers or alkaline products. Apply in early morning or late evening, avoid excessive heat or dry conditions.",
+ "prev": "Do not breathe vapors, mists or sprays. Wash thoroughly after handling. Wear protective clothing, chemical splash proof goggles, face protection, and chemical resistant gloves. Avoid spraying on concrete or painted surfaces as staining may occur.",
+ "resp": "Immediately call doctor.",
+ "eyes": "Rinse cautiously with water for several minutes. Remove contact lenses, if present and easy to do. Continue rinsing. Immediately call doctor.",
+ "swallow": "Rinse mouth. Do NOT induce vomiting. Immediately call doctor or poison center.",
+ "skin": "Immediately take off all contaminated clothing. Rinse skin with water/shower. Wash contaminated clothing before reuse. Immediately call doctor.",
+ "inhale": "Remove person to fresh air and keep comfortable for breathing. Immediately call doctor. Absorb spillage to prevent material damage.",
+ "stor": "Store locked up. Store in a corrosive resistant container (polypropylene, polyethylene, See Section 7 of SDS). Store above 42°F. Keep in original container.",
+ "disp": "Dispose of contents/containers in accordance with local/regional/national regulations (See Section 13 of SDS). Containers may be triple rinsed and offered for recycling.",
+ "keep": "Keep away from children. Do not drink. Do not contaminate feed, seed or water. Read SDS.",
+ "nothaz": false,
+ "rates": [
+  {
+   "h": "Fairways, Lawns, Sports Turf, Sod",
+   "b": "Maintenance: Apply 3-9 oz per 1000 sq ft as needed. Curative: 6-12 oz per 1000 sq ft as needed."
+  },
+  {
+   "h": "Green, Tees, Fine Turf",
+   "b": "Apply 3-6 oz per 1000 sq ft biweekly or as needed in enough water cover."
+  },
+  {
+   "h": "Ornamentals and Transplants",
+   "b": "1-2 quarts per 100 gallons of water, drench thoroughly."
+  },
+  {
+   "h": "Fairways and Sports Turf",
+   "b": "Apply 3-9 ounces per 1,000 sq ft during periods of environmental or mechanical stress."
+  }
+ ],
+ "sig": "DANGER",
+ "haz": [
+  "May be corrosive to metals.",
+  "Causes severe skin burns and serious eye damage."
+ ],
+ "ghs": [
+  "GHS03",
+  "GHS05"
+ ],
+ "note": "Label shows the oxidizer pictogram (GHS03) but no oxidizer hazard statement; verify against the SDS."
+}

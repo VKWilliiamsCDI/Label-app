@@ -1,0 +1,44 @@
+{
+ "use": "Use sufficient water for thorough and uniform coverage of foliage or soil. Always make a bench test to check compatibility of unknown mixes. Avoid tank mixing with heavy-phosphate fertilizers or alkaline products. Apply in early morning or late evening, avoid excessive heat or dry conditions.",
+ "prev": "Wash thoroughly after handling. Use only outdoors or in a well-ventilated area. Wear chemical splash proof goggles and chemical resistant gloves.",
+ "resp": "Get medical attention/advice if you feel unwell.",
+ "eyes": "Rinse cautiously with water for several minutes. Remove contact lenses, if present and easy to do. Continue rinsing. If eye irritation persists, get medical attention.",
+ "swallow": "Rinse mouth, Do NOT induce vomiting. Drink 2 glasses of water.",
+ "skin": "Rinse skin with water/shower. Wash contaminated clothing separate from other laundry before reuse. If skin irritation occurs, get medical attention.",
+ "inhale": "Remove person to fresh air and keep comfortable for breathing.",
+ "stor": "Keep container tightly closed when not in use. Store above 42°F.",
+ "disp": "Dispose of contents/containers in accordance with local/regional/national regulations (See Section 13 of SDS). Containers may be triple rinsed and offered for recycling.",
+ "keep": "Keep away from children. Do not drink. Do not contaminate feed, seed or water. Read SDS.",
+ "nothaz": false,
+ "sig": "WARNING",
+ "haz": [
+  "Causes skin and serious eye irritation.",
+  "May cause damage to central nervous system through prolonged or repeat exposure."
+ ],
+ "ghs": [
+  "GHS07",
+  "GHS08"
+ ],
+ "rates": [
+  {
+   "h": "Curative / Grow In / Sodding",
+   "b": "Apply 0.5 ounces per 1000 sqft every 15 days for 45 days then adjust."
+  },
+  {
+   "h": "High Traffic / Range Tees / Aerification",
+   "b": "Apply 24-43 ounces per acre every 30 days. Split rate, every other week applications may be preferred."
+  },
+  {
+   "h": "Fairways / Tees / Sports / Professional Lawn",
+   "b": "Apply 8-32 ounces per acre over 30-day interval, single or split applications, preferably in a nutritional spray program."
+  },
+  {
+   "h": "Greens",
+   "b": "Apply 2-6 ounces per acre weekly in a regular spray program. During cultural practices, increase rate per acre to desired growth based on site specific turf cultivars and needs of professional turfgrass manager."
+  },
+  {
+   "h": "Landscape Ornamentals / Flowering Plants",
+   "b": "Apply 1-3 pints per 100 gallons of water to runoff."
+  }
+ ]
+}
