@@ -1,0 +1,171 @@
+{
+  "format": "squat",
+  "reference": "Squat design 2 'Header bands' (Super K white-label options, rev 10 26 26)",
+  "stamp": {
+    "x": 10.6,
+    "y": 5.3,
+    "align": "end",
+    "color": "ink"
+  },
+  "zones": [
+    {
+      "id": "logo",
+      "box": {
+        "x": 0.3,
+        "y": 0.3,
+        "w": 5.22,
+        "h": 1.52
+      },
+      "content": "logo_on_white"
+    },
+    {
+      "id": "hero",
+      "box": {
+        "x": 5.72,
+        "y": 0.3,
+        "w": 4.98,
+        "h": 1.52
+      },
+      "fill": "accent",
+      "radius": 0.12,
+      "content": "hero_bands",
+      "padding": {
+        "t": 0.14,
+        "r": 0.22,
+        "b": 0.14,
+        "l": 0.24
+      }
+    },
+    {
+      "id": "info-rates",
+      "box": {
+        "x": 0.3,
+        "y": 2.04,
+        "w": 2.48,
+        "h": 3.3
+      },
+      "content": "info_rates",
+      "font": {
+        "size": 8,
+        "min": 6,
+        "leading": 1.2
+      },
+      "regulatory": true
+    },
+    {
+      "id": "ga-directions",
+      "box": {
+        "x": 2.98,
+        "y": 2.04,
+        "w": 2.5,
+        "h": 2.48
+      },
+      "content": "ga_directions_bands",
+      "font": {
+        "size": 7.5,
+        "min": 6,
+        "leading": 1.2
+      },
+      "regulatory": true
+    },
+    {
+      "id": "mfg",
+      "box": {
+        "x": 2.98,
+        "y": 4.6,
+        "w": 2.5,
+        "h": 0.74
+      },
+      "fill": "tintP",
+      "radius": 0.08,
+      "content": "mfg_cdi",
+      "padding": {
+        "t": 0.05,
+        "r": 0.08,
+        "b": 0.05,
+        "l": 0.08
+      }
+    },
+    {
+      "id": "hazard",
+      "box": {
+        "x": 5.66,
+        "y": 2.04,
+        "w": 2.55,
+        "h": 0.56
+      },
+      "fill": "tintA",
+      "radius": 0.08,
+      "content": "hazard_line",
+      "padding": {
+        "t": 0.06,
+        "r": 0.1,
+        "b": 0.06,
+        "l": 0.1
+      },
+      "font": {
+        "size": 8.5,
+        "min": 6,
+        "leading": 1.15
+      },
+      "regulatory": true
+    },
+    {
+      "id": "precautions",
+      "box": {
+        "x": 5.66,
+        "y": 2.7,
+        "w": 2.55,
+        "h": 2.64
+      },
+      "content": "precautions_keep",
+      "font": {
+        "size": 6.8,
+        "min": 6,
+        "leading": 1.17
+      },
+      "regulatory": true
+    },
+    {
+      "id": "conditions",
+      "box": {
+        "x": 8.4,
+        "y": 2.04,
+        "w": 2.31,
+        "h": 2.36
+      },
+      "content": "conditions",
+      "font": {
+        "size": 6.8,
+        "min": 6,
+        "leading": 1.17
+      },
+      "regulatory": true
+    },
+    {
+      "id": "net",
+      "box": {
+        "x": 8.4,
+        "y": 4.5,
+        "w": 2.31,
+        "h": 0.86
+      },
+      "stroke": "primary",
+      "strokePt": 1.2,
+      "radius": 0.08,
+      "content": "net_box",
+      "padding": {
+        "t": 0.08,
+        "r": 0.12,
+        "b": 0.16,
+        "l": 0.12
+      },
+      "font": {
+        "size": 8,
+        "min": 6,
+        "leading": 1.35
+      },
+      "regulatory": true
+    }
+  ]
+}

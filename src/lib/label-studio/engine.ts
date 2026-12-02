@@ -1,5 +1,5 @@
 import { FORMATS, PRINT, type FormatSpec } from "./print-config";
-import { fitBlocks, type TextBlock } from "./text";
+import { fitBlocks, measure, type TextBlock } from "./text";
 import type { Benefit, LabelContent, Partner } from "./types";
 
 /**
@@ -28,7 +28,16 @@ export type Op =
       strokePt?: number;
       radius?: number;
     }
-  | { kind: "text"; x: number; y: number; text: string; size: number; bold: boolean; color: string }
+  | {
+      kind: "text";
+      x: number;
+      y: number;
+      text: string;
+      size: number;
+      bold: boolean;
+      italic?: boolean;
+      color: string;
+    }
   | { kind: "image"; x: number; y: number; w: number; h: number; href: string }
   /** inline vector art (barcode, GHS pictograms); `rotate` is degrees clockwise about the box centre */
   | { kind: "svg"; x: number; y: number; w: number; h: number; svg: string; rotate?: number }
@@ -57,6 +66,11 @@ export interface ZoneTemplate {
   regulatory?: boolean;
   /** degrees clockwise, for the barcode */
   rotate?: number;
+  /** rounded corners on the fill / outline, inches (ignored on edges that bleed) */
+  radius?: number;
+  /** outline color binding or hex, drawn over the fill */
+  stroke?: string;
+  strokePt?: number;
 }
 
 export interface Template {
@@ -64,6 +78,8 @@ export interface Template {
   /** printed under the zone outlines in the preview, so people know what it's from */
   reference: string;
   zones: ZoneTemplate[];
+  /** where the version stamp goes (default: bottom-left inside the safe zone) */
+  stamp?: { x: number; y: number; align?: "start" | "end"; color?: string };
 }
 
 /** Everything a builder can see. */
@@ -97,6 +113,8 @@ export interface FrontCopy {
   coverageLine?: string;
   /** "2.5 GAL (9.46 L)"; defaults from the jug size */
   netContents?: string;
+  /** short claims for the squat designs' chips / subline, e.g. "Foliar potassium", "Near 6.5 pH" */
+  claims?: string[];
   madeInUsa: boolean;
 }
 
@@ -202,7 +220,18 @@ export function resolveLabel(
   const zones: ResolvedZone[] = template.zones.map((z) => {
     const fill = z.fill ? (palette[z.fill] ?? z.fill) : undefined;
     const fillBox = fill ? bleedBox(z.box, z.bleed, PRINT.bleedIn) : undefined;
-    const ops: Op[] = fill && fillBox ? [{ kind: "rect", ...fillBox, fill }] : [];
+    const radius = z.bleed?.length ? 0 : (z.radius ?? 0);
+    const ops: Op[] =
+      fill && fillBox ? [{ kind: "rect", ...fillBox, fill, ...(radius ? { radius } : {}) }] : [];
+    if (z.stroke) {
+      ops.push({
+        kind: "rect",
+        ...z.box,
+        stroke: palette[z.stroke] ?? z.stroke,
+        strokePt: z.strokePt ?? 1,
+        ...(radius ? { radius } : {}),
+      });
+    }
     let scale = 1;
     let overflow = false;
     if (z.content) {
@@ -232,14 +261,20 @@ export function resolveLabel(
 
   const content = input.content;
   const stampText = `version ${content.version}${content.status === "draft" ? " (DRAFT)" : ""}`;
+  const at = template.stamp;
+  const stampSize = 4.5;
   const stamp: Op = {
     kind: "text",
-    x: PRINT.safeIn + 0.02,
-    y: format.trimH - PRINT.safeIn - 0.01,
+    x: at
+      ? at.align === "end"
+        ? at.x - measure(stampText, stampSize)
+        : at.x
+      : PRINT.safeIn + 0.02,
+    y: at ? at.y : format.trimH - PRINT.safeIn - 0.01,
     text: stampText,
-    size: 4.5,
+    size: stampSize,
     bold: false,
-    color: palette["stamp"] ?? "#1A1A1A",
+    color: (at?.color ? palette[at.color] : undefined) ?? palette["stamp"] ?? "#1A1A1A",
   };
   return {
     format,

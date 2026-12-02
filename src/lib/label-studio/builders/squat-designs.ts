@@ -1,0 +1,746 @@
+import { AA, AA_LARGE, NEAR_BLACK, WHITE, ensureContrast, textOn, tint } from "../color";
+import {
+  resolveLabel,
+  type Box,
+  type Builder,
+  type LabelInput,
+  type Op,
+  type Palette,
+  type ResolvedLabel,
+  type Template,
+} from "../engine";
+import { ghsSvg } from "../ghs";
+import { CDI_HOUSE } from "../print-config";
+import { measure, type Para, type Run, type TextBlock } from "../text";
+import { netWeightLbs, type GaRow } from "../types";
+import bandsTemplate from "../templates/squat-bands.json";
+import cardsTemplate from "../templates/squat-cards.json";
+import panelTemplate from "../templates/squat-panel.json";
+import { partnerLogo, partnerPalette } from "./shared";
+import { MOCK_STAMP, substituteName } from "./tall-back";
+
+/**
+ * The three squat (11 × 5.5 in wraparound) designs from the Super K white-label
+ * options sheet: 2 "Header bands", 3 "Side panel", 4 "Cards". Two partner colors
+ * drive everything: primary (headings, panels, rules) and accent (hero, GA).
+ * Section copy follows that sheet: Product Information, Application Rates,
+ * Guaranteed Analysis, Directions for Use, Manufactured by Chemical Dynamics,
+ * hazard line, precautions, Conditions of Sale, net box.
+ */
+
+export type SquatDesign = "bands" | "panel" | "cards";
+
+export const SQUAT_DESIGNS: { id: SquatDesign; name: string; sub: string }[] = [
+  { id: "bands", name: "Header bands", sub: "Name in a color block, pill headings" },
+  { id: "panel", name: "Side panel", sub: "Full-height color panel on the left" },
+  { id: "cards", name: "Cards", sub: "Big two-color name, tinted cards" },
+];
+
+const SI = (what: string) => `[${what}: approved copy from compliance]`;
+const pct = (n: number) => `${n.toFixed(2)}%`;
+const fmt = (n: number) => String(Math.round(n * 100) / 100);
+const caps = (s: string) => s.toUpperCase();
+
+type HeaderStyle = "pill" | "accent" | "primary";
+
+/** grade shown next to the name, unless the name already contains it */
+function gradeFor(input: LabelInput) {
+  const g = input.front?.analysisLine ?? "";
+  return g && !input.productName.includes(g) ? g : "";
+}
+
+function makeBuilders(style: HeaderStyle): Record<string, Builder> {
+  const header = (text: string, palette: Palette, size: number): Para =>
+    style === "pill"
+      ? {
+          runs: [{ text: caps(text), bold: true, color: palette["pillText"] ?? WHITE }],
+          size: size + 0.5,
+          leading: 1.1,
+          bg: { fill: palette["primary"] ?? NEAR_BLACK, radius: 0.2, padX: 0.1, padY: 0.035 },
+          spaceBefore: 6,
+          spaceAfter: 4,
+        }
+      : {
+          runs: [
+            {
+              text: caps(text),
+              bold: true,
+              color: palette[style === "accent" ? "accentText" : "primaryText"] ?? NEAR_BLACK,
+            },
+          ],
+          size: size + 2.5,
+          leading: 1.1,
+          spaceBefore: 8,
+          spaceAfter: 3,
+        };
+
+  const lead = (label: string, body: string, size: number, extra: Partial<Para> = {}): Para => ({
+    runs: [{ text: `${label} `, bold: true }, { text: body }],
+    size,
+    spaceAfter: 2,
+    ...extra,
+  });
+  const sub = (label: string, body: string, size: number): Para => ({
+    runs: [{ text: `${label} `, italic: true }, { text: body }],
+    size,
+    spaceAfter: 1.5,
+  });
+
+  const description = (input: LabelInput) => input.content.description ?? SI("Product information");
+  const ratesParas = (input: LabelInput, size: number): Para[] => {
+    const rates = input.content.application_rates;
+    if (!rates.length) return [{ runs: [{ text: SI("Application rates") }], size }];
+    return rates.map((r) => ({ runs: [{ text: r.body }], size, spaceAfter: 2 }));
+  };
+  const directionsText = (input: LabelInput) =>
+    substituteName(
+      input.content.directions ?? `{product_name}: ${SI("Directions for use")}`,
+      input.productName,
+    );
+
+  /** GA rows with a hairline under each and the value right-aligned in color */
+  function gaRuled(
+    input: LabelInput,
+    size: number,
+    value: string,
+    rule: string,
+    text?: string,
+  ): Para[] {
+    const ga = input.content.guaranteed_analysis;
+    if (input.mock)
+      return [
+        {
+          runs: [{ text: MOCK_STAMP, bold: true }],
+          size: size + 0.5,
+          align: "center",
+          spaceAfter: 4,
+        },
+      ];
+    const rowPara = (r: GaRow): Para[] => {
+      const name = r.symbol ? `${r.nutrient} (${r.symbol})` : r.nutrient;
+      const out: Para[] = [
+        {
+          runs: [
+            {
+              text: r.not_more_than ? `${name}, not more than` : name,
+              ...(text ? { color: text } : {}),
+            },
+          ],
+          right: { text: pct(r.percent), bold: true, color: value },
+          rule: { color: rule, weightPt: 0.6 },
+          size,
+          spaceAfter: 1.5,
+        },
+      ];
+      for (const c of r.children ?? [])
+        out.push({
+          runs: [{ text: `${pct(c.percent)} ${c.form}`, ...(text ? { color: text } : {}) }],
+          indent: 0.12,
+          size: size - 0.5,
+          spaceAfter: 0.5,
+        });
+      return out;
+    };
+    const paras = ga.rows.flatMap(rowPara);
+    if (!paras.length) paras.push({ runs: [{ text: SI("Guaranteed analysis") }], size });
+    if (ga.footnote) paras.push({ runs: [{ text: ga.footnote }], size: size - 1, spaceBefore: 2 });
+    if (input.content.derived_from)
+      paras.push({
+        runs: [{ text: `Derived From: ${input.content.derived_from}` }],
+        size: size - 1,
+        spaceBefore: 3,
+      });
+    return paras;
+  }
+
+  const gaHeader = (palette: Palette, size: number, color?: string): Para => ({
+    runs: [
+      {
+        text: "GUARANTEED ANALYSIS",
+        bold: true,
+        color: color ?? palette["accentText"] ?? NEAR_BLACK,
+      },
+    ],
+    size: size + 3,
+    leading: 1.1,
+    spaceAfter: 3,
+  });
+
+  const precautions = (input: LabelInput, size: number, withKeep: boolean): Para[] => {
+    const p = input.content.precautionary;
+    const r = p.response ?? {};
+    const out: Para[] = [];
+    if (p.prevention) out.push(lead("PRECAUTIONS:", p.prevention, size));
+    if (r.general) out.push(lead("RESPONSE:", r.general, size));
+    if (r.ingestion) out.push(sub("If swallowed:", r.ingestion, size));
+    if (r.skin) out.push(sub("If on skin (or hair):", r.skin, size));
+    if (r.inhalation) out.push(sub("If inhaled:", r.inhalation, size));
+    if (r.eyes) out.push(sub("If in eyes:", r.eyes, size));
+    if (p.storage) out.push(lead("STORAGE:", p.storage, size));
+    if (p.disposal) out.push(lead("CONTAINER DISPOSAL:", p.disposal, size));
+    if (withKeep && p.other)
+      out.push({ runs: [{ text: p.other }], size: size - 0.8, spaceBefore: 5 });
+    return out;
+  };
+
+  const block = (
+    inner: Box,
+    paras: Para[],
+    color: string,
+    valign?: TextBlock["valign"],
+  ): TextBlock => ({
+    box: inner,
+    paras,
+    color,
+    ...(valign ? { valign } : {}),
+  });
+
+  const b: Record<string, Builder> = {
+    /** logo on a white ground (the logo box in every design) */
+    logo_on_white: (input, inner, zone, palette) =>
+      partnerLogo(input, inner, zone, {
+        ...palette,
+        band: WHITE,
+        bandText: palette["muted"] ?? "#8A8A8A",
+      }),
+
+    /** design 2: name + grade pill + claims line inside the accent block */
+    hero_bands: (input, inner, _zone, palette) => {
+      const onHero = palette["heroText"] ?? WHITE;
+      const grade = gradeFor(input);
+      const claims = (input.front?.claims ?? []).filter(Boolean).map(caps).join("  |  ");
+      const subH = claims ? 0.3 : 0;
+      let s = 60;
+      const fits = (sz: number) => {
+        const pillW = grade ? measure(grade, sz * 0.66, true) + 0.3 : 0;
+        return (
+          measure(input.productName, sz, true) + (grade ? 0.16 + pillW : 0) <= inner.w &&
+          (sz * 1.0) / 72 <= inner.h - subH
+        );
+      };
+      while (s > 18 && !fits(s)) s -= 1;
+      const nameH = s / 72;
+      const top = inner.y + (inner.h - subH - nameH) / 2;
+      const baseline = top + nameH * 0.8;
+      const ops: Op[] = [
+        {
+          kind: "text",
+          x: inner.x,
+          y: baseline,
+          text: input.productName,
+          size: s,
+          bold: true,
+          color: onHero,
+        },
+      ];
+      if (grade) {
+        const gs = s * 0.66;
+        const gx = inner.x + measure(input.productName, s, true) + 0.16;
+        const pw = measure(grade, gs, true) + 0.3;
+        const ph = (gs * 1.25) / 72;
+        ops.push({
+          kind: "rect",
+          x: gx,
+          y: baseline - nameH * 0.72 + (nameH * 0.72 - ph) / 2,
+          w: pw,
+          h: ph,
+          fill: WHITE,
+          radius: 0.06,
+        });
+        ops.push({
+          kind: "text",
+          x: gx + 0.15,
+          y: baseline - nameH * 0.72 + (nameH * 0.72 - ph) / 2 + ph * 0.5 + (gs * 0.36) / 72,
+          text: grade,
+          size: gs,
+          bold: true,
+          color: palette["accentOnWhite"] ?? NEAR_BLACK,
+        });
+      }
+      const blocks: TextBlock[] = claims
+        ? [
+            block(
+              { x: inner.x, y: inner.y + inner.h - subH, w: inner.w, h: subH },
+              [{ runs: [{ text: claims, bold: true }], size: 9.5, noWrap: true }],
+              onHero,
+              "bottom",
+            ),
+          ]
+        : [];
+      return { ops, blocks };
+    },
+
+    /** design 3: name then grade, stacked on the side panel */
+    name_stack: (input, inner, zone, palette) => {
+      const s = zone.font?.size ?? 40;
+      const grade = gradeFor(input);
+      const paras: Para[] = [
+        { runs: [{ text: input.productName, bold: true }], size: s, leading: 1.0 },
+      ];
+      if (grade)
+        paras.push({
+          runs: [{ text: grade, bold: true, color: palette["accentOnPanel"] ?? WHITE }],
+          size: s * 1.25,
+          leading: 1.0,
+          noWrap: true,
+        });
+      return { blocks: [block(inner, paras, palette["panelText"] ?? WHITE, "middle")] };
+    },
+
+    /** design 4: "Super K 0-0-24" on one line, name in primary, grade in accent */
+    name_inline: (input, inner, zone, palette) => {
+      const grade = gradeFor(input);
+      const runs: Run[] = [
+        { text: input.productName, bold: true, color: palette["nameText"] ?? NEAR_BLACK },
+      ];
+      if (grade)
+        runs.push({ text: ` ${grade}`, bold: true, color: palette["accentOnWhite"] ?? NEAR_BLACK });
+      return {
+        blocks: [
+          block(
+            inner,
+            [{ runs, size: zone.font?.size ?? 64, leading: 1.0, noWrap: true }],
+            NEAR_BLACK,
+            "middle",
+          ),
+        ],
+      };
+    },
+
+    /** design 4: claim chips */
+    chips: (input, inner, _zone, palette) => {
+      const claims = (input.front?.claims ?? []).filter(Boolean).slice(0, 3).map(caps);
+      if (!claims.length) return {};
+      let size = 9;
+      const padX = 0.28;
+      const gap = 0.14;
+      const total = (sz: number) =>
+        claims.reduce((w, c) => w + measure(c, sz, true) + 2 * padX, 0) + gap * (claims.length - 1);
+      while (size > 6 && total(size) > inner.w) size -= 0.25;
+      const ops: Op[] = [];
+      let x = inner.x;
+      for (const c of claims) {
+        const w = measure(c, size, true) + 2 * padX;
+        ops.push({
+          kind: "rect",
+          x,
+          y: inner.y,
+          w,
+          h: inner.h,
+          fill: palette["tintP"] ?? "#EEE",
+          radius: inner.h / 2,
+        });
+        ops.push({
+          kind: "text",
+          x: x + padX,
+          y: inner.y + inner.h / 2 + (size * 0.36) / 72,
+          text: c,
+          size,
+          bold: true,
+          color: palette["primaryText"] ?? NEAR_BLACK,
+        });
+        x += w + gap;
+      }
+      return { ops };
+    },
+
+    info_rates: (input, inner, zone, palette) => {
+      const s = zone.font?.size ?? 8;
+      const ink = palette["ink"] ?? NEAR_BLACK;
+      return {
+        blocks: [
+          block(
+            inner,
+            [
+              { ...header("Product information", palette, s), spaceBefore: 0 },
+              { runs: [{ text: description(input) }], size: s + 0.5, leading: 1.3, spaceAfter: 2 },
+              header("Application rates", palette, s),
+              ...ratesParas(input, s - 1),
+            ],
+            ink,
+          ),
+        ],
+      };
+    },
+
+    info_directions: (input, inner, zone, palette) => {
+      const s = zone.font?.size ?? 8;
+      return {
+        blocks: [
+          block(
+            inner,
+            [
+              { ...header("Product information", palette, s), spaceBefore: 0 },
+              { runs: [{ text: description(input) }], size: s + 0.5, leading: 1.35, spaceAfter: 4 },
+              { ...header("Directions for use", palette, s), spaceBefore: 10 },
+              { runs: [{ text: directionsText(input) }], size: s + 0.5, leading: 1.35 },
+            ],
+            palette["ink"] ?? NEAR_BLACK,
+          ),
+        ],
+      };
+    },
+
+    rates: (input, inner, zone, palette) => {
+      const s = zone.font?.size ?? 7.8;
+      return {
+        blocks: [
+          block(
+            inner,
+            [
+              { ...header("Application rates", palette, s), spaceBefore: 0 },
+              ...ratesParas(input, s + 0.5),
+            ],
+            palette["ink"] ?? NEAR_BLACK,
+          ),
+        ],
+      };
+    },
+
+    ga_ruled: (input, inner, zone, palette) => {
+      const s = zone.font?.size ?? 7.5;
+      const accent = palette["accentText"] ?? NEAR_BLACK;
+      return {
+        blocks: [
+          block(
+            inner,
+            [gaHeader(palette, s), ...gaRuled(input, s, accent, accent)],
+            palette["ink"] ?? NEAR_BLACK,
+          ),
+        ],
+      };
+    },
+
+    ga_directions: (input, inner, zone, palette) => {
+      const s = zone.font?.size ?? 7.5;
+      const accent = palette["accentText"] ?? NEAR_BLACK;
+      return {
+        blocks: [
+          block(
+            inner,
+            [
+              gaHeader(palette, s),
+              ...gaRuled(input, s, accent, palette["ruleOnCard"] ?? "#9AA5A0"),
+              { ...header("Directions for use", palette, s), spaceBefore: 9 },
+              { runs: [{ text: directionsText(input) }], size: s + 0.5, leading: 1.3 },
+            ],
+            palette["ink"] ?? NEAR_BLACK,
+          ),
+        ],
+      };
+    },
+
+    /** design 2: GA in a tinted panel that grows with its rows, then directions under it */
+    ga_directions_bands: (input, inner, zone, palette) => {
+      const s = zone.font?.size ?? 7.5;
+      const accent = palette["accentText"] ?? NEAR_BLACK;
+      const group = { id: "ga", fill: palette["tintA"] ?? "#FDECDE", radius: 0.08, pad: 0.1 };
+      const ga = [gaHeader(palette, s), ...gaRuled(input, s, accent, accent)].map((p) => ({
+        ...p,
+        group,
+      }));
+      return {
+        blocks: [
+          block(
+            inner,
+            [
+              ...ga,
+              { ...header("Directions for use", palette, s), spaceBefore: 8 },
+              { runs: [{ text: directionsText(input) }], size: s, leading: 1.3 },
+            ],
+            palette["ink"] ?? NEAR_BLACK,
+          ),
+        ],
+      };
+    },
+
+    ga_on_panel: (input, inner, zone, palette) => {
+      const s = zone.font?.size ?? 7.5;
+      const t = palette["panelText"] ?? WHITE;
+      return {
+        blocks: [
+          block(
+            inner,
+            [
+              {
+                runs: [{ text: "GUARANTEED ANALYSIS", bold: true }],
+                size: s + 2.5,
+                leading: 1.1,
+                spaceAfter: 4,
+              },
+              ...gaRuled(input, s + 0.5, t, t, t),
+            ],
+            t,
+          ),
+        ],
+      };
+    },
+
+    directions: (input, inner, zone, palette) => {
+      const s = zone.font?.size ?? 7.5;
+      return {
+        blocks: [
+          block(
+            inner,
+            [
+              { ...header("Directions for use", palette, s), spaceBefore: 0 },
+              { runs: [{ text: directionsText(input) }], size: s, leading: 1.3 },
+            ],
+            palette["ink"] ?? NEAR_BLACK,
+          ),
+        ],
+      };
+    },
+
+    /** MANUFACTURED BY / CHEMICAL DYNAMICS / address / weight per gallon */
+    mfg_cdi: (input, inner, _zone, palette) => {
+      const wt = input.content.weight_per_gallon_lbs;
+      const name = palette["primaryText"] ?? NEAR_BLACK;
+      return {
+        blocks: [
+          block(
+            inner,
+            [
+              { runs: [{ text: "MANUFACTURED BY" }], size: 6.5, align: "center", leading: 1.2 },
+              {
+                runs: [{ text: caps(CDI_HOUSE.name), bold: true, italic: true, color: name }],
+                size: 14,
+                align: "center",
+                leading: 1.1,
+                noWrap: true,
+              },
+              {
+                runs: [
+                  {
+                    text: `${CDI_HOUSE.street} | ${CDI_HOUSE.city}, ${CDI_HOUSE.state} ${CDI_HOUSE.zip} | ${CDI_HOUSE.phone}`,
+                  },
+                ],
+                size: 6,
+                align: "center",
+                leading: 1.25,
+                noWrap: true,
+              },
+              ...(wt != null
+                ? [
+                    {
+                      runs: [{ text: `Weight per gallon: ${fmt(wt)} lbs` }],
+                      size: 5.5,
+                      align: "center" as const,
+                      leading: 1.2,
+                    },
+                  ]
+                : []),
+            ],
+            palette["ink"] ?? NEAR_BLACK,
+            "middle",
+          ),
+        ],
+        warnings: wt == null ? ["Weight per gallon is missing for this product."] : [],
+      };
+    },
+
+    hazard_line: (input, inner, zone, palette) => {
+      const c = input.content;
+      const s = zone.font?.size ?? 8.5;
+      const ops: Op[] = [];
+      const warnings: string[] = [];
+      const pic = Math.min(0.46, inner.h);
+      c.ghs_pictograms.slice(0, 3).forEach((code, i) => {
+        const g = ghsSvg(code);
+        if (g.placeholder) warnings.push(`GHS pictogram ${code}: official artwork not loaded yet.`);
+        ops.push({
+          kind: "svg",
+          x: inner.x + i * (pic + 0.04),
+          y: inner.y + (inner.h - pic) / 2,
+          w: pic,
+          h: pic,
+          svg: g.svg,
+        });
+      });
+      const used = c.ghs_pictograms.length
+        ? Math.min(3, c.ghs_pictograms.length) * (pic + 0.04) + 0.06
+        : 0;
+      const runs: Run[] = [
+        {
+          text: `${c.signal_word ?? "[SIGNAL WORD]"}: `,
+          bold: true,
+          color: palette["accentOnHazard"] ?? NEAR_BLACK,
+        },
+        { text: c.hazard_statements.join(" ") || SI("Hazard statement") },
+      ];
+      return {
+        ops,
+        blocks: [
+          block(
+            { x: inner.x + used, y: inner.y, w: inner.w - used, h: inner.h },
+            [{ runs, size: s, leading: 1.15 }],
+            palette["ink"] ?? NEAR_BLACK,
+            "middle",
+          ),
+        ],
+        warnings,
+      };
+    },
+
+    precautions_keep: (input, inner, zone, palette) => ({
+      blocks: [
+        block(
+          inner,
+          precautions(input, zone.font?.size ?? 6.8, true),
+          palette["ink"] ?? NEAR_BLACK,
+        ),
+      ],
+    }),
+
+    precautions_conditions: (input, inner, zone, palette) => {
+      const s = zone.font?.size ?? 6.8;
+      return {
+        blocks: [
+          block(
+            inner,
+            [
+              ...precautions(input, s, false),
+              { ...header("Conditions of sale", palette, s), spaceBefore: 10 },
+              {
+                runs: [{ text: input.content.warranty_text ?? SI("Conditions of sale") }],
+                size: s - 0.3,
+                leading: 1.15,
+              },
+            ],
+            palette["ink"] ?? NEAR_BLACK,
+          ),
+        ],
+      };
+    },
+
+    keep_away: (input, inner, zone, palette) => {
+      const t = input.content.precautionary.other;
+      return t
+        ? {
+            blocks: [
+              block(
+                inner,
+                [{ runs: [{ text: t }], size: zone.font?.size ?? 6 }],
+                palette["ink"] ?? NEAR_BLACK,
+                "bottom",
+              ),
+            ],
+          }
+        : {};
+    },
+
+    conditions: (input, inner, zone, palette) => {
+      const s = zone.font?.size ?? 6.8;
+      return {
+        blocks: [
+          block(
+            inner,
+            [
+              { ...header("Conditions of sale", palette, s), spaceBefore: 0 },
+              {
+                runs: [{ text: input.content.warranty_text ?? SI("Conditions of sale") }],
+                size: s,
+                leading: 1.17,
+              },
+            ],
+            palette["ink"] ?? NEAR_BLACK,
+          ),
+        ],
+      };
+    },
+  };
+
+  const netBox =
+    (colorKey: string): Builder =>
+    (input, inner, zone, palette) => {
+      const s = zone.font?.size ?? 8;
+      const net = netWeightLbs(input.content.weight_per_gallon_lbs, input.jugSizeGal);
+      const contents =
+        input.front?.netContents ??
+        (input.jugSizeGal != null
+          ? `${fmt(input.jugSizeGal)} gal (${(input.jugSizeGal * 3.78541).toFixed(2)} L)`
+          : "");
+      const row = (label: string, value: string): Para => ({
+        runs: [{ text: `${label} ` }, { text: value, bold: true }],
+        size: s,
+        leading: zone.font?.leading ?? 1.35,
+      });
+      return {
+        blocks: [
+          block(
+            inner,
+            [
+              row("Net Weight:", net != null ? `${fmt(net)} lbs` : ""),
+              row("Net Contents:", contents),
+              row("Lot Number:", ""),
+            ],
+            palette[colorKey] ?? NEAR_BLACK,
+            "middle",
+          ),
+        ],
+        warnings: net == null ? ["Net weight needs weight per gallon and a jug size."] : [],
+      };
+    };
+  b["net_box"] = netBox("ink");
+  b["net_box_panel"] = netBox("panelText");
+  return b;
+}
+
+const TEMPLATES: Record<SquatDesign, { template: Template; style: HeaderStyle }> = {
+  bands: { template: bandsTemplate as Template, style: "pill" },
+  panel: { template: panelTemplate as Template, style: "accent" },
+  cards: { template: cardsTemplate as Template, style: "primary" },
+};
+
+export function resolveSquatDesign(input: LabelInput, design: SquatDesign): ResolvedLabel {
+  const { palette: base, warnings } = partnerPalette(input);
+  if (input.content.status !== "approved" && !input.mock)
+    warnings.unshift(
+      `label_content for ${input.content.product_id} is a draft: it can only be exported in Mock mode.`,
+    );
+  const P = base.primary;
+  const A = base.accent;
+  const tintP = tint(P, 0.86);
+  const tintA = tint(A, 0.85);
+  const card = tint(P, 0.92);
+  // WCAG AA: 4.5:1 for text under 14 pt bold; 3:1 for the big name / grade
+  const check = (color: string, bg: string, min: number, what: string) => {
+    const r = ensureContrast(color, bg, min, what);
+    if (r.warning) warnings.push(r.warning);
+    return r.color;
+  };
+  const ground = design === "cards" ? card : WHITE;
+  const ink = check(P, ground, AA, "Body text");
+  const palette: Palette = {
+    ...base,
+    white: WHITE,
+    ink,
+    muted: "#8A8A8A",
+    tintP,
+    tintA,
+    card,
+    pillText: textOn(P),
+    heroText: textOn(A),
+    panelText: textOn(P),
+    ruleOnCard: tint(P, 0.55),
+    stamp: ink,
+  };
+  palette["primaryText"] =
+    design === "panel" ? ink : check(P, design === "cards" ? card : tintP, AA, "Primary headings");
+  palette["accentText"] = check(
+    A,
+    design === "bands" ? tintA : ground,
+    AA,
+    "Accent headings and GA values",
+  );
+  palette["accentOnHazard"] = check(A, design === "bands" ? tintA : WHITE, AA, "Signal word");
+  if (design === "bands")
+    palette["accentOnWhite"] = check(A, WHITE, AA_LARGE, "Grade in the white pill");
+  if (design === "cards")
+    palette["accentOnWhite"] = check(A, WHITE, AA_LARGE, "Grade next to the name");
+  if (design === "panel")
+    palette["accentOnPanel"] = check(A, P, AA_LARGE, "Grade on the side panel");
+  if (design === "cards") palette["nameText"] = check(P, WHITE, AA_LARGE, "Product name");
+  const { template, style } = TEMPLATES[design];
+  return resolveLabel(template, input, makeBuilders(style), palette, warnings);
+}

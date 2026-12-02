@@ -1,5 +1,5 @@
 import type { Product } from "@/data/products";
-import { resolveSquat } from "./builders/squat";
+import { resolveSquatDesign, type SquatDesign } from "./builders/squat-designs";
 import { resolveTallBack } from "./builders/tall-back";
 import { npkFromGa, resolveTallFront } from "./builders/tall-front";
 import type { FrontCopy, LabelInput, ResolvedLabel } from "./engine";
@@ -23,6 +23,8 @@ export interface LabelSpec {
   };
   logo: ImageInfo | null;
   format: "tall" | "squat";
+  /** squat layout (ignored for tall) */
+  design?: SquatDesign;
   jugGal: number | null;
   upc?: string;
   mock: boolean;
@@ -50,13 +52,14 @@ export function inputFor(spec: LabelSpec): LabelInput {
 export function resolveFor(
   format: "tall" | "squat",
   input: LabelInput,
+  design: SquatDesign = "bands",
 ): { title: string; label: ResolvedLabel }[] {
   return format === "tall"
     ? [
         { title: "Front", label: resolveTallFront(input) },
         { title: "Back", label: resolveTallBack(input) },
       ]
-    : [{ title: "Wraparound", label: resolveSquat(input) }];
+    : [{ title: "Wraparound", label: resolveSquatDesign(input, design) }];
 }
 
 export const slug = (s: string) =>

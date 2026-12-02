@@ -14,6 +14,10 @@ import type { LabelContent, Partner } from "./types";
  */
 const SI = (what: string) => `[${what}: approved copy from compliance]`;
 
+/** CDI's standard Conditions of Sale (from the Super K label, rev 10 26 26). */
+export const CDI_CONDITIONS_OF_SALE =
+  "Seller warrants that products will be labeled as required under state and federal law and that they conform to the label description. Any non-conformance must be reported in writing to Seller within thirty (30) days after purchase as a prerequisite to maintaining any claim against Seller. Buyer agrees to inspect all products purchased immediately upon delivery. THE SELLER'S LIABILITY ON THIS WARRANTY IS LIMITED IN AMOUNT TO THE PURCHASE PRICE OF THE PRODUCT. THIS WARRANTY IS IN LIEU OF ALL OTHER WARRANTIES, EXPRESSED OR IMPLIED, INCLUDING WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE. THERE ARE NO WARRANTIES WHICH EXTEND BEYOND THIS STATEMENT.";
+
 export function contentForProduct(p: Product): LabelContent {
   const c = draftFromProduct(p);
   return {
@@ -21,7 +25,7 @@ export function contentForProduct(p: Product): LabelContent {
     directions: c.directions ?? `{product_name}: ${SI("Directions for use")}`,
     small_plot_rate: c.small_plot_rate ?? SI("Small-plot rate"),
     coverage_per_unit: c.coverage_per_unit ?? SI("Coverage per jug"),
-    warranty_text: c.warranty_text ?? SI("Warranty and limitation of liability"),
+    warranty_text: c.warranty_text ?? CDI_CONDITIONS_OF_SALE,
     precautionary: {
       prevention: SI("Prevention statements"),
       response: { general: SI("Response statements") },
@@ -61,6 +65,10 @@ export function defaultFront(p: Product, content: LabelContent): FrontCopy {
     ],
     headline: "Feed the plot. Grow the results.",
     madeInUsa: true,
+    claims: [
+      TYPE_WORDS[p.type] ?? (liquid ? "Liquid fertilizer" : "Fertilizer"),
+      ...(slow ? ["Slow-release nitrogen"] : []),
+    ],
   };
 }
 

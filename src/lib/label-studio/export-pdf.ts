@@ -47,6 +47,8 @@ interface Ctx {
   b: number;
   regular: PDFFont;
   bold: PDFFont;
+  italic: PDFFont;
+  boldItalic: PDFFont;
   images: Map<string, PDFImage>;
 }
 
@@ -237,7 +239,7 @@ async function drawOp(doc: PDFDocument, c: Ctx, op: Op) {
         x: X(c, op.x),
         y: Y(c, op.y),
         size: op.size,
-        font: op.bold ? c.bold : c.regular,
+        font: op.italic ? (op.bold ? c.boldItalic : c.italic) : op.bold ? c.bold : c.regular,
         color: hex(op.color),
       });
       return;
@@ -280,6 +282,8 @@ export async function labelsToPdf(labels: ResolvedLabel[], opts: PdfOptions): Pr
   doc.setCreator("CDI Label Studio");
   const regular = await doc.embedFont(StandardFonts.Helvetica);
   const bold = await doc.embedFont(StandardFonts.HelveticaBold);
+  const italic = await doc.embedFont(StandardFonts.HelveticaOblique);
+  const boldItalic = await doc.embedFont(StandardFonts.HelveticaBoldOblique);
   const images = new Map<string, PDFImage>();
   for (const label of labels) {
     const b = label.bleed;
@@ -289,7 +293,7 @@ export async function labelsToPdf(labels: ResolvedLabel[], opts: PdfOptions): Pr
     // TrimBox / BleedBox so prepress tools know where the cut is
     page.setBleedBox(0, 0, pageW, pageH);
     page.setTrimBox(b * 72, b * 72, label.format.trimW * 72, label.format.trimH * 72);
-    const c: Ctx = { page, pageH, b, regular, bold, images };
+    const c: Ctx = { page, pageH, b, regular, bold, italic, boldItalic, images };
     for (const z of label.zones) for (const op of z.ops) await drawOp(doc, c, op);
     await drawOp(doc, c, label.stamp);
     if (opts.draftWatermark) {

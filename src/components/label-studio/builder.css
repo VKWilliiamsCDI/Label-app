@@ -12,8 +12,8 @@
   --lsb-err: #b3261e;
   --lsb-ok: #177530;
   display: grid;
-  grid-template-columns: minmax(0, 380px) minmax(0, 1fr);
-  gap: 20px;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
   align-items: start;
   color: var(--lsb-ink);
   font:
@@ -25,9 +25,12 @@
   box-sizing: border-box;
   min-width: 0;
 }
+/* steps 1-4 sit side by side above the proof */
 .lsb-form {
   display: grid;
   gap: 12px;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr));
+  align-items: start;
 }
 .lsb-card {
   background: var(--lsb-panel);
@@ -243,8 +246,6 @@
   padding: 6px 8px !important;
 }
 .lsb-out {
-  position: sticky;
-  top: 12px;
   display: grid;
   gap: 10px;
 }
@@ -332,15 +333,6 @@
   padding: 7px 10px;
   font-size: 13px;
   line-height: 1.4;
-}
-@media (max-width: 980px) {
-  .lsb {
-    grid-template-columns: minmax(0, 1fr);
-  }
-  .lsb-out {
-    position: static;
-    order: -1;
-  }
 }
 @media (max-width: 640px) {
   .lsb-sheets.lsb-tall {
@@ -438,4 +430,12 @@
 }
 .lsb-bad {
   color: var(--lsb-err);
+}
+
+.lsb-seg3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.lsb-seg3 button small {
+  display: block;
+  line-height: 1.25;
 }

@@ -59,3 +59,55 @@ export const AA_LARGE = 3;
 
 export const isHex = (v: unknown): v is string =>
   typeof v === "string" && /^#[0-9A-Fa-f]{6}$/.test(v);
+
+const rgbOf = (hex: string) => {
+  const n = parseInt(hex.replace("#", ""), 16);
+  return [(n >> 16) & 255, (n >> 8) & 255, n & 255] as const;
+};
+const hexOf = (r: number, g: number, b: number) =>
+  "#" +
+  [r, g, b]
+    .map((v) =>
+      Math.round(Math.max(0, Math.min(255, v)))
+        .toString(16)
+        .padStart(2, "0"),
+    )
+    .join("")
+    .toUpperCase();
+
+/** a → b by t (0..1) */
+export function mix(a: string, b: string, t: number): string {
+  const [ar, ag, ab] = rgbOf(a);
+  const [br, bg, bb] = rgbOf(b);
+  return hexOf(ar + (br - ar) * t, ag + (bg - ag) * t, ab + (bb - ab) * t);
+}
+
+/** a pale panel tint of a brand color */
+export const tint = (hex: string, t = 0.86) => mix(hex, WHITE, t);
+
+/**
+ * Keep the hue, fix the contrast: move `color` toward black or white (whichever
+ * the background needs) in small steps until it reaches `min` against `bg`.
+ */
+export function ensureContrast(
+  color: string,
+  bg: string,
+  min: number,
+  what: string,
+): { color: string; warning?: string } {
+  if (contrast(color, bg) >= min) return { color };
+  const toward = luminance(bg) > 0.4 ? "#000000" : WHITE;
+  for (let t = 0.05; t <= 1.0001; t += 0.05) {
+    const c = mix(color, toward, t);
+    if (contrast(c, bg) >= min) {
+      return {
+        color: c,
+        warning: `${what}: ${color} on ${bg} is ${contrast(color, bg).toFixed(1)}:1, ${toward === WHITE ? "lightened" : "darkened"} to ${c} to reach ${min}:1.`,
+      };
+    }
+  }
+  return {
+    color: toward,
+    warning: `${what}: no shade of ${color} reads on ${bg}; used ${toward}.`,
+  };
+}

@@ -44,6 +44,7 @@ function DrawOp({ op }: { op: Op }) {
           y={u(op.y)}
           fontSize={op.size}
           fontWeight={op.bold ? 700 : 400}
+          fontStyle={op.italic ? "italic" : undefined}
           fill={op.color}
           fontFamily={LABEL_FONT}
           xmlSpace="preserve"

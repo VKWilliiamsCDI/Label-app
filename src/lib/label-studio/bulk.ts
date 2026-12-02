@@ -1,6 +1,7 @@
 import { PRODUCTS, type Product } from "@/data/products";
 import { normHeader, parseCsv, toCsv } from "./csv";
 import type { LabelSpec } from "./make-label";
+import type { SquatDesign } from "./builders/squat-designs";
 import { suggestPrimaryAccent, type ImageInfo } from "./palette-from-image";
 
 /**
@@ -26,6 +27,8 @@ const ALIASES: Record<string, string[]> = {
   ],
   accent: ["accent", "accent_hex", "accent_color", "color_2", "hex_2", "color2", "hex2"],
   format: ["format", "size", "label_size", "shape"],
+  design: ["design", "squat_design", "layout", "style", "template"],
+  claims: ["claims", "chips", "badges"],
   jug_gal: ["jug_gal", "jug_size", "jug_size_gal", "jug", "gallons", "gal"],
   upc: ["upc", "upc_a", "barcode"],
   logo: ["logo", "logo_file", "logo_path", "logo_filename", "logo_png", "file", "filename"],
@@ -47,6 +50,7 @@ export const TEMPLATE_COLUMNS = [
   "primary",
   "accent",
   "format",
+  "design",
   "jug_gal",
   "upc",
   "logo",
@@ -56,49 +60,43 @@ export const TEMPLATE_COLUMNS = [
   "website",
   "tagline",
   "headline",
+  "claims",
   "sample",
 ];
 
 export function templateCsv(): string {
-  return toCsv([
-    TEMPLATE_COLUMNS,
-    [
-      "Merit Seed Co.",
-      "Heron 18-3-6",
-      "Merit Wildlife & Forage 18-3-6",
-      "#7A1E30",
-      "#E8A824",
-      "tall",
-      "2.5",
-      "",
-      "merit.png",
-      "100 Farm Rd",
-      "Valdosta, GA 31601",
-      "555-0100",
-      "meritseed.example",
-      "",
-      "",
-      "no",
-    ],
-    [
-      "Plot Twist",
-      "dz-18-3-6",
-      "Plant Juice",
-      "#2E5E2B",
-      "#F2A900",
-      "squat",
-      "2.5",
-      "012345678905",
-      "plot-twist.png",
-      "",
-      "",
-      "",
-      "",
-      "",
-      "",
-      "yes",
-    ],
-  ]);
+  const rows: Record<string, string>[] = [
+    {
+      partner: "Merit Seed Co.",
+      product: "Heron 18-3-6",
+      label_name: "Merit Wildlife & Forage 18-3-6",
+      primary: "#7A1E30",
+      accent: "#E8A824",
+      format: "tall",
+      jug_gal: "2.5",
+      logo: "merit.png",
+      street: "100 Farm Rd",
+      city: "Valdosta, GA 31601",
+      phone: "555-0100",
+      website: "meritseed.example",
+      sample: "no",
+    },
+    {
+      partner: "Plot Twist",
+      product: "dz-18-3-6",
+      label_name: "Plant Juice",
+      primary: "#1D7A5F",
+      accent: "#F08020",
+      format: "squat",
+      design: "cards",
+      jug_gal: "2.5",
+      upc: "012345678905",
+      logo: "plot-twist.png",
+      claims: "Foliar feed | Slow-release N | Made for food plots",
+      sample: "yes",
+    },
+  ];
+  return toCsv([TEMPLATE_COLUMNS, ...rows.map((r) => TEMPLATE_COLUMNS.map((c) => r[c] ?? ""))]);
 }
 
 const norm = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, "");
@@ -146,8 +144,19 @@ const yes = (v: string) => /^(1|y|yes|true|x|sample|mock)$/i.test(v.trim());
 export interface BulkDefaults {
   product: Product;
   format: "tall" | "squat";
+  design: SquatDesign;
   jugGal: number | null;
   mock: boolean;
+}
+
+/** "2" / "bands" / "header bands", "3" / "panel", "4" / "cards" */
+export function designOf(text: string): SquatDesign | null {
+  const t = text.trim().toLowerCase();
+  if (!t) return null;
+  if (/^2\b|band|header/.test(t)) return "bands";
+  if (/^3\b|panel|side/.test(t)) return "panel";
+  if (/^4\b|card/.test(t)) return "cards";
+  return null;
 }
 
 export interface BulkRow {
@@ -220,6 +229,13 @@ export function buildRows(
     if (fmtText && !/^(s|t)/.test(fmtText))
       notes.push(`Size "${get("format")}" not recognised; used ${defaults.format}.`);
 
+    const designText = get("design");
+    const design = designOf(designText) ?? defaults.design;
+    if (designText && !designOf(designText))
+      notes.push(
+        `Design "${designText}" not recognised (use bands, panel or cards); used ${defaults.design}.`,
+      );
+
     const jugText = get("jug_gal");
     const jugNum = jugText ? Number(jugText.replace(/[^\d.]/g, "")) : NaN;
     const jugGal = jugNum > 0 ? jugNum : defaults.jugGal;
@@ -263,6 +279,7 @@ export function buildRows(
             },
             logo,
             format,
+            design,
             jugGal,
             upc: get("upc"),
             mock: sampleText ? yes(sampleText) : defaults.mock,
@@ -271,6 +288,14 @@ export function buildRows(
               ...(get("headline") ? { headline: get("headline") } : {}),
               ...(get("product_type") ? { productType: get("product_type") } : {}),
               ...(get("secondary_claim") ? { secondaryClaim: get("secondary_claim") } : {}),
+              ...(get("claims")
+                ? {
+                    claims: get("claims")
+                      .split(/[|;,]/)
+                      .map((c) => c.trim())
+                      .filter(Boolean),
+                  }
+                : {}),
             },
           };
     return {

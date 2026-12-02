@@ -1,6 +1,10 @@
 import { useEffect, useMemo, useState, type ChangeEvent } from "react";
 import { PRODUCTS, type Product } from "@/data/products";
-import { resolveSquat } from "@/lib/label-studio/builders/squat";
+import {
+  SQUAT_DESIGNS,
+  resolveSquatDesign,
+  type SquatDesign,
+} from "@/lib/label-studio/builders/squat-designs";
 import { resolveTallBack } from "@/lib/label-studio/builders/tall-back";
 import { npkFromGa, resolveTallFront } from "@/lib/label-studio/builders/tall-front";
 import type { FrontCopy, LabelInput, ResolvedLabel } from "@/lib/label-studio/engine";
@@ -69,6 +73,7 @@ export function Builder({ saveFile }: BuilderProps) {
   const content = useMemo(() => contentForProduct(product), [product]);
 
   const [format, setFormat] = useState<"tall" | "squat">("tall");
+  const [design, setDesign] = useState<SquatDesign>("bands");
   const [productName, setProductName] = useState(product.name);
   const [partnerName, setPartnerName] = useState("");
   const [street, setStreet] = useState("");
@@ -83,6 +88,7 @@ export function Builder({ saveFile }: BuilderProps) {
   const [upc, setUpc] = useState("");
   const [mock, setMock] = useState(false);
   const [front, setFront] = useState<FrontCopy>(() => defaultFront(product, content));
+  const [claimsText, setClaimsText] = useState(() => (front.claims ?? []).join(", "));
   const [overlays, setOverlays] = useState<Overlays>({
     bleed: true,
     trim: true,
@@ -95,7 +101,9 @@ export function Builder({ saveFile }: BuilderProps) {
   // a new product resets the name and the front copy defaults
   useEffect(() => {
     setProductName(product.name);
-    setFront(defaultFront(product, content));
+    const f = defaultFront(product, content);
+    setFront(f);
+    setClaimsText((f.claims ?? []).join(", "));
   }, [product, content]);
 
   const jug = Number(jugGal) > 0 ? Number(jugGal) : null;
@@ -123,6 +131,10 @@ export function Builder({ saveFile }: BuilderProps) {
       front: {
         ...front,
         analysisLine: front.analysisLine || npkFromGa({ content } as LabelInput) || "",
+        claims: claimsText
+          .split(/[,|]/)
+          .map((c) => c.trim())
+          .filter(Boolean),
       },
     }),
     [
@@ -142,6 +154,7 @@ export function Builder({ saveFile }: BuilderProps) {
       jug,
       mock,
       front,
+      claimsText,
     ],
   );
 
@@ -152,12 +165,12 @@ export function Builder({ saveFile }: BuilderProps) {
             { title: "Front", label: resolveTallFront(input) },
             { title: "Back", label: resolveTallBack(input) },
           ]
-        : [{ title: "Wraparound", label: resolveSquat(input) }];
+        : [{ title: "Wraparound", label: resolveSquatDesign(input, design) }];
     } catch (e) {
       console.error(e);
       return [];
     }
-  }, [format, input]);
+  }, [format, design, input]);
 
   const checks = useMemo(() => {
     const all = labels.flatMap((l) =>
@@ -216,7 +229,8 @@ export function Builder({ saveFile }: BuilderProps) {
         labels.map((l) => l.label),
         { cutPath: overlays.trim, draftWatermark: draft, title: `${input.productName} ${format}` },
       );
-      const name = `${slug(input.partner.name)}-${slug(input.productName)}-${format}${draft ? "-draft" : ""}.pdf`;
+      const kind = format === "squat" ? `squat-${design}` : format;
+      const name = `${slug(input.partner.name)}-${slug(input.productName)}-${kind}${draft ? "-draft" : ""}.pdf`;
       await saveFile(name, bytes, "application/pdf");
       setStatus({ kind: "ok", text: `Saved ${name}` });
     } catch (e) {
@@ -407,6 +421,28 @@ export function Builder({ saveFile }: BuilderProps) {
               </button>
             ))}
           </div>
+          {format === "squat" && (
+            <>
+              <label id="lsb-design-label">Squat design</label>
+              <div
+                className="lsb-seg lsb-seg3"
+                role="radiogroup"
+                aria-labelledby="lsb-design-label"
+              >
+                {SQUAT_DESIGNS.map((d) => (
+                  <button
+                    key={d.id}
+                    type="button"
+                    role="radio"
+                    aria-checked={design === d.id}
+                    onClick={() => setDesign(d.id)}
+                  >
+                    <b title={d.sub}>{d.name}</b>
+                  </button>
+                ))}
+              </div>
+            </>
+          )}
           <div className="lsb-two">
             <label>
               Jug size (gal)
@@ -437,9 +473,16 @@ export function Builder({ saveFile }: BuilderProps) {
           <summary>
             <h2>
               4. Marketing copy{" "}
-              {format === "squat" ? "(squat uses type + description)" : "(tall front)"}
+              {format === "squat" ? "(squat: name, analysis, claims)" : "(tall front)"}
             </h2>
           </summary>
+          <label htmlFor="lsb-claims">Claims (squat chips / header line, comma separated)</label>
+          <input
+            id="lsb-claims"
+            value={claimsText}
+            placeholder="Foliar potassium, Near 6.5 pH, No chloride"
+            onChange={(e) => setClaimsText(e.target.value)}
+          />
           <label htmlFor="lsb-tag">Tagline</label>
           <input
             id="lsb-tag"

@@ -1,0 +1,92 @@
+{
+  "format": "squat",
+  "reference": "Squat design 3 'Side panel' (Super K white-label options, rev 10 26 26)",
+  "stamp": { "x": 2.92, "y": 5.3, "align": "end", "color": "panelText" },
+  "zones": [
+    {
+      "id": "side",
+      "box": { "x": 0, "y": 0, "w": 3.19, "h": 5.5 },
+      "bleed": ["top", "left", "bottom"],
+      "fill": "primary"
+    },
+    {
+      "id": "logo",
+      "box": { "x": 0.28, "y": 0.28, "w": 2.64, "h": 1.11 },
+      "fill": "white",
+      "radius": 0.1,
+      "content": "logo_on_white",
+      "padding": { "t": 0.08, "r": 0.1, "b": 0.08, "l": 0.1 }
+    },
+    {
+      "id": "name",
+      "box": { "x": 0.28, "y": 1.5, "w": 2.64, "h": 1.22 },
+      "content": "name_stack",
+      "font": { "size": 40, "min": 16, "leading": 1.0 }
+    },
+    {
+      "id": "ga",
+      "box": { "x": 0.28, "y": 2.78, "w": 2.64, "h": 1.55 },
+      "content": "ga_on_panel",
+      "font": { "size": 7.5, "min": 6, "leading": 1.2 },
+      "regulatory": true
+    },
+    {
+      "id": "net",
+      "box": { "x": 0.28, "y": 4.4, "w": 2.64, "h": 0.78 },
+      "stroke": "panelText",
+      "strokePt": 1.2,
+      "radius": 0.08,
+      "content": "net_box_panel",
+      "padding": { "t": 0.08, "r": 0.14, "b": 0.08, "l": 0.14 },
+      "font": { "size": 8, "min": 6, "leading": 1.35 },
+      "regulatory": true
+    },
+    {
+      "id": "info-directions",
+      "box": { "x": 3.43, "y": 0.3, "w": 2.29, "h": 4.12 },
+      "content": "info_directions",
+      "font": { "size": 8, "min": 6, "leading": 1.25 },
+      "regulatory": true
+    },
+    {
+      "id": "mfg",
+      "box": { "x": 3.43, "y": 4.52, "w": 2.29, "h": 0.78 },
+      "fill": "tintP",
+      "radius": 0.08,
+      "content": "mfg_cdi",
+      "padding": { "t": 0.05, "r": 0.08, "b": 0.05, "l": 0.08 }
+    },
+    {
+      "id": "rates",
+      "box": { "x": 5.9, "y": 0.3, "w": 2.27, "h": 4.5 },
+      "content": "rates",
+      "font": { "size": 7.8, "min": 6, "leading": 1.22 },
+      "regulatory": true
+    },
+    {
+      "id": "keep-away",
+      "box": { "x": 5.9, "y": 4.86, "w": 2.27, "h": 0.44 },
+      "content": "keep_away",
+      "font": { "size": 6, "min": 6, "leading": 1.15 },
+      "regulatory": true
+    },
+    {
+      "id": "hazard",
+      "box": { "x": 8.37, "y": 0.28, "w": 2.37, "h": 0.58 },
+      "stroke": "accent",
+      "strokePt": 1.2,
+      "radius": 0.08,
+      "content": "hazard_line",
+      "padding": { "t": 0.06, "r": 0.1, "b": 0.06, "l": 0.1 },
+      "font": { "size": 8.5, "min": 6, "leading": 1.15 },
+      "regulatory": true
+    },
+    {
+      "id": "precautions",
+      "box": { "x": 8.37, "y": 0.96, "w": 2.37, "h": 4.34 },
+      "content": "precautions_conditions",
+      "font": { "size": 6.8, "min": 6, "leading": 1.17 },
+      "regulatory": true
+    }
+  ]
+}

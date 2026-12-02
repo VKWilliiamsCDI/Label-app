@@ -8,6 +8,7 @@ import {
   type BulkRow,
   type ParsedCsv,
 } from "@/lib/label-studio/bulk";
+import { SQUAT_DESIGNS, type SquatDesign } from "@/lib/label-studio/builders/squat-designs";
 import { labelsToPdf } from "@/lib/label-studio/export-pdf";
 import { inputFor, resolveFor, slug } from "@/lib/label-studio/make-label";
 import { analyzeImage, readAsDataUrl, type ImageInfo } from "@/lib/label-studio/palette-from-image";
@@ -43,6 +44,7 @@ export function BulkBuilder({ saveFile }: { saveFile: SaveFile }) {
   const [logoErr, setLogoErr] = useState("");
   const [productId, setProductId] = useState(DEFAULT_PRODUCT.id);
   const [format, setFormat] = useState<"tall" | "squat">("tall");
+  const [design, setDesign] = useState<SquatDesign>("bands");
   const [jugGal, setJugGal] = useState("2.5");
   const [mock, setMock] = useState(false);
   const [selected, setSelected] = useState(0);
@@ -52,10 +54,11 @@ export function BulkBuilder({ saveFile }: { saveFile: SaveFile }) {
     () => ({
       product: PRODUCTS.find((p) => p.id === productId) ?? DEFAULT_PRODUCT,
       format,
+      design,
       jugGal: Number(jugGal) > 0 ? Number(jugGal) : null,
       mock,
     }),
-    [productId, format, jugGal, mock],
+    [productId, format, design, jugGal, mock],
   );
   const rows: BulkRow[] = useMemo(
     () => (csv ? buildRows(csv, defaults, logos) : []),
@@ -66,7 +69,7 @@ export function BulkBuilder({ saveFile }: { saveFile: SaveFile }) {
   const preview = useMemo(() => {
     if (!current?.spec) return [];
     try {
-      return resolveFor(current.spec.format, inputFor(current.spec));
+      return resolveFor(current.spec.format, inputFor(current.spec), current.spec.design);
     } catch {
       return [];
     }
@@ -113,7 +116,7 @@ export function BulkBuilder({ saveFile }: { saveFile: SaveFile }) {
     if (!row.spec) throw new Error(`Row ${row.line} has errors.`);
     const input = inputFor(row.spec);
     const draft = input.content.status !== "approved" && !input.mock;
-    const labels = resolveFor(row.spec.format, input).map((l) => l.label);
+    const labels = resolveFor(row.spec.format, input, row.spec.design).map((l) => l.label);
     const bytes = await labelsToPdf(labels, {
       cutPath: true,
       draftWatermark: draft,
@@ -121,7 +124,7 @@ export function BulkBuilder({ saveFile }: { saveFile: SaveFile }) {
     });
     return {
       bytes,
-      name: `${slug(row.partner)}-${slug(input.productName)}-${row.spec.format}${draft ? "-draft" : ""}.pdf`,
+      name: `${slug(row.partner)}-${slug(input.productName)}-${row.spec.format === "squat" ? `squat-${row.spec.design ?? "bands"}` : "tall"}${draft ? "-draft" : ""}.pdf`,
     };
   }
 
@@ -212,8 +215,9 @@ export function BulkBuilder({ saveFile }: { saveFile: SaveFile }) {
             <p className="lsb-hint">
               {TEMPLATE_COLUMNS.join(", ")}. <b>product</b> takes the id or brand + name ("Heron
               18-3-6"); <b>primary</b>/<b>accent</b> take hex codes (blank = from the logo);{" "}
-              <b>format</b> is tall or squat; <b>logo</b> is the file name of a logo you upload in
-              step 2; <b>sample</b> is yes or no.
+              <b>format</b> is tall or squat; <b>design</b> (squat) is bands, panel or cards (2, 3,
+              4); <b>claims</b> are separated by |; <b>logo</b> is the file name of a logo you
+              upload in step 2; <b>sample</b> is yes or no.
             </p>
           </details>
         </section>
@@ -270,6 +274,24 @@ export function BulkBuilder({ saveFile }: { saveFile: SaveFile }) {
               >
                 <b>{name}</b>
                 <small>{sub}</small>
+              </button>
+            ))}
+          </div>
+          <label id="lsb-bulk-design-label">Squat design (rows that don't say)</label>
+          <div
+            className="lsb-seg lsb-seg3"
+            role="radiogroup"
+            aria-labelledby="lsb-bulk-design-label"
+          >
+            {SQUAT_DESIGNS.map((d) => (
+              <button
+                key={d.id}
+                type="button"
+                role="radio"
+                aria-checked={design === d.id}
+                onClick={() => setDesign(d.id)}
+              >
+                <b>{d.name}</b>
               </button>
             ))}
           </div>
@@ -349,7 +371,13 @@ export function BulkBuilder({ saveFile }: { saveFile: SaveFile }) {
                     <td>{r.line}</td>
                     <td>{r.partner}</td>
                     <td>{r.spec ? `${r.spec.labelName} · ${r.spec.product.brand}` : "—"}</td>
-                    <td>{r.spec?.format ?? "—"}</td>
+                    <td>
+                      {r.spec
+                        ? r.spec.format === "squat"
+                          ? `squat · ${SQUAT_DESIGNS.find((d) => d.id === r.spec?.design)?.name ?? ""}`
+                          : "tall"
+                        : "—"}
+                    </td>
                     <td>
                       {r.spec && (
                         <span className="lsb-dots">
