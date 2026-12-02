@@ -1,0 +1,19 @@
+{
+ "nothaz": false,
+ "sig": "WARNING",
+ "haz": [
+  "Causes skin and serious eye irritation.",
+  "May be corrosive to metals.",
+  "May cause damage to central nervous system through prolonged or repeat exposure."
+ ],
+ "ghs": [
+  "GHS05",
+  "GHS08"
+ ],
+ "prev": "Wash thoroughly after handling. Wear protective gloves, protective clothing, chemical splash proof goggles and face shield. Do not breathe vapors, mists or sprays. Wash thoroughly after handling. Use only outdoors or in a well-ventilated area. Keep only in original containers.",
+ "skin": "Wash with plenty of water. Take of contaminated clothing and wash before reuse. If skin irritation occurs, get medical attention.",
+ "eyes": "Rinse cautiously with water for several minutes. If present and easy to do. Continue rinsing. If eye irritation persists, get medical attention. Get medical attention/advice if you feel unwell. Absorb spillage to prevent material damage.",
+ "stor": "Store in corrosive resistant container (polyethylene or polypropylene). Store above 42°F. Do not reuse container.",
+ "disp": "",
+ "keep": "Avoid eye contact, prolonged or repeated contact with skin. Avoid direct heat or fire. Do not drink. Keep away from children."
+}

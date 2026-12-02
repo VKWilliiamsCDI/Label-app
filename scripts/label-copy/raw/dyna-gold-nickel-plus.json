@@ -1,0 +1,28 @@
+{
+ "nothaz": false,
+ "sig": "DANGER",
+ "haz": [
+  "May cause damage to central nervous system through prolonged or repeat exposure.",
+  "Causes skin irritation.",
+  "May cause an allergic skin reaction.",
+  "May cause allergy or asthma symptoms or breathing difficulties if inhaled.",
+  "Suspected of causing genetic defects.",
+  "May cause cancer.",
+  "May damage fertility or the unborn child.",
+  "Causes damage to organs through prolonged or repeated exposure."
+ ],
+ "ghs": [
+  "GHS07",
+  "GHS08"
+ ],
+ "prev": "Obtain special instructions before use. Do not handle until all safety precautions have been read and understood. Do not breathe dust/gas/mist/spray. Wash skin thoroughly after handling. Do not eat, drink or smoke when using this product. Use only outdoors or in a well-ventilated area. Contaminated work clothing should not be allowed out of the workplace. Avoid release to the environment. Wear protective gloves and goggles. In case of inadequate ventilation wear respiratory protection.",
+ "resp": "Get medical attention/advice if you feel unwell. Collect spillage. If concerned, get medical advice/attention.",
+ "eyes": "Rinse cautiously with water for several minutes. Remove contact lenses, if present and easy to do. Continue rinsing.",
+ "swallow": "Rinse mouth. Call a POISON CENTER or doctor/physician if you feel unwell.",
+ "skin": "Rinse skin with plenty of soap and water/shower. If skin irritation or rash occurs: Get medical advice/attention. Wash contaminated clothing separate from other laundry before reuse.",
+ "inhale": "Remove person to fresh air and keep comfortable for breathing.",
+ "stor": "Keep container tightly closed when not in use. Store above 42°F. Store locked up.",
+ "disp": "Dispose of contents/containers in accordance with local/regional/national regulations (See Section 13 of SDS).",
+ "keep": "Keep away from children. Do not drink. Do not contaminate feed, seed or water supplies. Read SDS.",
+ "note": "Carcinogen / mutagen / reproductive hazards: review carefully before offering as a white-label product."
+}
