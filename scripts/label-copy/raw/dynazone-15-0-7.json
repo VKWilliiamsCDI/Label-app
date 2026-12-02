@@ -1,0 +1,20 @@
+{
+ "prev": "Wear protective gloves, chemical splash proof goggles and face protection. Wash thoroughly after handling.",
+ "resp": "Get medical attention/advice if you feel unwell.",
+ "skin": "Wash with plenty of water. Take off contaminated clothing and wash it before reuse. If skin irritation occurs: Get medical attention.",
+ "eyes": "Rinse cautiously with water for several minutes. Remove contact lenses, if present and easy to do. Continue rinsing. If eye irritation persists, seek medical attention.",
+ "swallow": "Rinse mouth, Do NOT induce vomiting. Drink 2 glasses of water.",
+ "inhale": "Remove person to fresh air and keep comfortable for breathing.",
+ "disp": "Dispose of contents/containers in accordance with local/regional/national regulations (See Section 13 of SDS). Containers may be triple rinsed and offered for recycling.",
+ "keep": "Keep away from children. Do not drink. Do not contaminate feed, seed or water supplies.",
+ "sig": "WARNING",
+ "haz": [
+  "Causes skin and serious eye irritation."
+ ],
+ "ghs": [
+  "GHS07"
+ ],
+ "nothaz": false,
+ "stor": "Store above 32°F and below 105°F (See Section 7 of SDS). DO NOT ALLOW TO DRY.",
+ "note": "Tag header reads 'GUARANTEED ANALYSIS: 0-0-0' for a 15-0-7 product."
+}

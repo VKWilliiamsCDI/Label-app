@@ -1,0 +1,19 @@
+{
+ "prev": "Avoid breathing vapors, mists or sprays. Use only outdoors or in well-ventilated area. Wash thoroughly after handling. Wear protective gloves, chemical splash proof goggles, and face protection. Keep only in original container.",
+ "swallow": "Rinse mouth, Do NOT induce vomiting. Drink large amounts of water. Get medical attention immediately. Never give anything by mouth to an unconscious person.",
+ "skin": "Wash with plenty of water. Take off contaminated clothing and wash it before reuse. If skin irritation occurs, get medical attention.",
+ "inhale": "Remove person to fresh air and keep comfortable for breathing. Call poison control center or doctor if you feel unwell.",
+ "eyes": "Rinse cautiously with water for several minutes. Remove contact lenses, if present and easy to do. Continue rinsing. If eye irritation persists, get medical attention. Absorb spillage to prevent material damage.",
+ "stor": "Store locked up. Store in a well-ventilated place. Keep container tightly closed. Store in corrosive resistant container such as polyethylene, polypropylene or fiberglass. See Section 7 of SDS.",
+ "disp": "Dispose of contents/containers in accordance with local/regional/national regulations (See Section 13 of SDS). Containers may be triple rinsed and offered for recycling.",
+ "keep": "Keep away from children. Do not drink. Do not contaminate feed, seed or water supplies.",
+ "sig": "WARNING",
+ "haz": [
+  "Causes skin and serious eye irritation.",
+  "May be corrosive to metals."
+ ],
+ "ghs": [
+  "GHS05"
+ ],
+ "nothaz": false
+}
