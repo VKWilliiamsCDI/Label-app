@@ -31,7 +31,7 @@ PDF and PPTX can't drift. The preview font is Arimo (Helvetica widths).
 
 `/label-studio/new` (`components/label-studio/Builder.tsx`): pick any of the 285 catalog products,
 upload a logo (its colors are pulled automatically) and/or a color scheme (an image, or a text file
-of hex codes), choose Tall (front + back) or Squat, preview, and download a PDF proof.
+of hex codes), choose Tall or Squat and one of three designs, preview, and download a PDF proof.
 
 - Content comes from the catalog via `stand-in.ts`; compliance text it doesn't have shows as
   [bracketed] stand-ins. Until label_content is approved the PDF carries a DRAFT PROOF watermark
