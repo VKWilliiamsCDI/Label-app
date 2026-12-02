@@ -102,14 +102,24 @@ const PRODUCT_INDEX = (() => {
 })();
 
 export function findProduct(text: string): { product?: Product; error?: string } {
-  const hits = PRODUCT_INDEX.get(norm(text)) ?? [];
+  const key = norm(text);
+  let hits = PRODUCT_INDEX.get(key) ?? [];
+  // no exact name: accept the start of one ("Dyna Gold Corn" → Dyna Gold Corn Mix) when only one product fits
+  if (!hits.length && key.length >= 4) {
+    const found = new Set<Product>();
+    for (const [k, list] of PRODUCT_INDEX) if (k.startsWith(key)) list.forEach((p) => found.add(p));
+    hits = [...found];
+  }
   if (hits.length === 1) return { product: hits[0] as Product };
   if (!hits.length)
     return {
       error: `No CDI product matches "${text}". Use the product id or brand + name, e.g. "Heron 18-3-6".`,
     };
   return {
-    error: `"${text}" matches ${hits.length} products (${hits.map((p) => `${p.brand} ${p.name}`).join(", ")}). Add the brand or use the id.`,
+    error: `"${text}" matches ${hits.length} products (${hits
+      .slice(0, 4)
+      .map((p) => `${p.brand} ${p.name}`)
+      .join(", ")}${hits.length > 4 ? ", …" : ""}). Add the brand or use the id.`,
   };
 }
 

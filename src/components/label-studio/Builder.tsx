@@ -44,6 +44,10 @@ const GROUPS = BRAND_ORDER.map((brand) => ({
   items: PRODUCTS.filter((p) => p.brand === brand).sort((a, b) => a.name.localeCompare(b.name)),
 })).filter((g) => g.items.length);
 
+/** letters and digits only, so "dynagold", "Dyna-Gold" and "Dyna Gold" all match */
+const squash = (t: string) => t.toLowerCase().replace(/[^a-z0-9]+/g, "");
+const SEARCH_TEXT = new Map(PRODUCTS.map((p) => [p.id, squash(`${productLabel(p)} ${p.id}`)]));
+
 const DEFAULT_PRODUCT = PRODUCTS.find((p) => p.id === "dz-18-3-6") ?? (PRODUCTS[0] as Product);
 
 const SHAPES: [Shape, string, string][] = [
@@ -68,6 +72,37 @@ export function saveErrorMessage(e: unknown): string {
 
 export function Builder({ saveFile }: { saveFile: SaveFile }) {
   const [productId, setProductId] = useState(DEFAULT_PRODUCT.id);
+  const [find, setFind] = useState("");
+  // every word typed must appear (spaces and dashes ignored)
+  const { shownGroups, matchCount } = useMemo(() => {
+    const words = find.split(/\s+/).map(squash).filter(Boolean);
+    if (!words.length) return { shownGroups: GROUPS, matchCount: PRODUCTS.length };
+    const hit = (p: Product) => {
+      const t = SEARCH_TEXT.get(p.id) ?? "";
+      return words.every((w) => t.includes(w)) || t.includes(words.join(""));
+    };
+    const count = PRODUCTS.filter(hit).length;
+    // nothing matches: keep the current pick listed so the select still shows it
+    const keep = (p: Product) => hit(p) || (!count && p.id === productId);
+    return {
+      shownGroups: GROUPS.map((g) => ({ ...g, items: g.items.filter(keep) })).filter(
+        (g) => g.items.length,
+      ),
+      matchCount: count,
+    };
+  }, [find, productId]);
+  const onFind = (v: string) => {
+    setFind(v);
+    const words = v.split(/\s+/).map(squash).filter(Boolean);
+    if (!words.length) return;
+    const first = PRODUCTS.find((p) => {
+      const t = SEARCH_TEXT.get(p.id) ?? "";
+      return words.every((w) => t.includes(w)) || t.includes(words.join(""));
+    });
+    const cur = SEARCH_TEXT.get(productId) ?? "";
+    const curOk = words.every((w) => cur.includes(w)) || cur.includes(words.join(""));
+    if (first && !curOk) setProductId(first.id);
+  };
   const product = useMemo(
     () => PRODUCTS.find((p) => p.id === productId) ?? DEFAULT_PRODUCT,
     [productId],
@@ -212,9 +247,25 @@ export function Builder({ saveFile }: { saveFile: SaveFile }) {
       <form className="lsb-form" onSubmit={(e) => e.preventDefault()}>
         <section className="lsb-card">
           <h2>1. Product</h2>
+          <label htmlFor="lsb-find">Search products</label>
+          <input
+            id="lsb-find"
+            type="search"
+            placeholder="e.g. dynagold corn, 18-3-6, k-sil"
+            value={find}
+            onChange={(e) => onFind(e.target.value)}
+            aria-describedby="lsb-find-hint"
+          />
+          <p className="lsb-hint" id="lsb-find-hint" aria-live="polite">
+            {find
+              ? matchCount
+                ? `${matchCount} match${matchCount === 1 ? "" : "es"} in the list below`
+                : "No matches: try fewer letters"
+              : `All ${PRODUCTS.length} products`}
+          </p>
           <label htmlFor="lsb-product">CDI product</label>
           <select id="lsb-product" value={productId} onChange={(e) => setProductId(e.target.value)}>
-            {GROUPS.map((g) => (
+            {shownGroups.map((g) => (
               <optgroup key={g.brand} label={g.brand}>
                 {g.items.map((p) => (
                   <option key={p.id} value={p.id}>

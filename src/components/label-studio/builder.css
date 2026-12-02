@@ -67,6 +67,7 @@
   margin: 10px 0 4px;
 }
 .lsb input:not([type]),
+.lsb input[type="search"],
 .lsb input[inputmode],
 .lsb select,
 .lsb-colors input:not([type="color"]) {
