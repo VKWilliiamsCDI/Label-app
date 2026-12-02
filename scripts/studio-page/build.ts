@@ -10,7 +10,6 @@
  */
 import { createCipheriv, pbkdf2Sync, randomBytes } from "node:crypto";
 import { dirname, join } from "node:path";
-import { CD_LEAF_SVG, CD_PRIMARY_LOGO } from "../../src/lib/label-studio/brand";
 
 const password = process.env["STUDIO_PAGE_PASSWORD"];
 if (!password) {
@@ -60,9 +59,7 @@ await Bun.write(
   tpl
     .replace("__SALT__", salt.toString("base64"))
     .replace("__IV__", iv.toString("base64"))
-    .replace("__CT__", ct.toString("base64"))
-    .replace("__CD_LOGO__", CD_PRIMARY_LOGO.src)
-    .replace("__CD_LEAF__", CD_LEAF_SVG.replace("<svg ", '<svg aria-hidden="true" ')),
+    .replace("__CT__", ct.toString("base64")),
 );
 console.log(
   `${out}: ${(js.length / 1024).toFixed(0)} KB js, ${(css.length / 1024).toFixed(0)} KB css, encrypted`,
