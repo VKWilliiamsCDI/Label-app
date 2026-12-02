@@ -1,0 +1,26 @@
+{
+ "nothaz": false,
+ "stor": "Store above 42°F.",
+ "prev": "Avoid getting in eyes, mucous membranes or on skin. Use of chemical splash-proof goggles is recommended. Use with adequate ventilation. Keep container capped when not in use. Do not contaminate feed, seed or water supplies. Keep away from children.",
+ "eyes": "Skin or eye contact: Flush thoroughly with water and seek medical attention.",
+ "skin": "Skin or eye contact: Flush thoroughly with water and seek medical attention.",
+ "inhale": "Keep comfortable for breathing. Provide medical attention if necessary.",
+ "swallow": "Rinse mouth. Do NOT induce vomiting. Drink large amounts of water. Never give anything by mouth to an unconscious person. Call Doctor or Poison Control.",
+ "disp": "Triple rinse empty containers and offer for recycling or dispose of in accordance with federal, state and local authorities.",
+ "dir": "{product_name} should be applied at weekly intervals at 1 to 2 pints per application in enough water to cover. Aerial application: Apply 1 to 2 pints per acre in enough water to cover. If added to the spray tank first it will aid in lowering the water pH. A jar test to check the compatibilities of new or unfamiliar combinations should be performed prior to mixing and application. The addition of a non-ionic surfactant and/or urea nitrogen will aid in uptake.",
+ "rates": [
+  {
+   "h": "Citrus and Fruit Crops",
+   "b": "Use 1 to 2 quarts per acre per application in enough water to cover. Repeat applications as needed."
+  },
+  {
+   "h": "Vegetables and Row Crops",
+   "b": "Use 1 to 2 pints per acre per application in enough water to cover. Repeat applications as needed."
+  },
+  {
+   "h": "Other Crops Requiring Copper",
+   "b": "Use small rates of 1 to 2 pints per acre in adequate water and repeat in two to four applications."
+  }
+ ],
+ "note": "No signal word printed."
+}

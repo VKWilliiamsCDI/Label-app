@@ -1,0 +1,43 @@
+{
+ "sig": "DANGER",
+ "haz": [
+  "May intensify fire; oxidizer.",
+  "Causes severe skin burns and eye damage.",
+  "May be corrosive to metals.",
+  "May cause damage to central nervous system and lungs through prolonged or repeat exposure."
+ ],
+ "ghs": [
+  "GHS03",
+  "GHS05",
+  "GHS08"
+ ],
+ "prev": "Keep away from heat. Keep/Store away from clothing and combustible materials. Take any precaution to avoid mixing with combustibles. Wear protective gloves, chemical splash proof goggles and face protection. Do not breathe vapors, mists or sprays. Use only in a well-ventilated area. Wash thoroughly after use. Do not eat/drink/smoke when using this product. Keep in original container.",
+ "swallow": "Rinse mouth, Do NOT induce vomiting. Immediately call doctor.",
+ "skin": "Take off immediately all contaminated clothing. Rinse skin with water/shower. Wash contaminated clothing before reuse. Immediately call doctor.",
+ "inhale": "Remove person to fresh air and keep comfortable for breathing. Immediately call doctor.",
+ "eyes": "Rinse cautiously with water for several minutes. Remove contact lenses, if present and easy to do. Continue rinsing. Immediately call doctor.",
+ "resp": "Get medical advice/attention if you feel unwell. Absorb spillage to prevent material damage.",
+ "stor": "Store locked up. Store in a well-ventilated place. Keep container tightly closed. Store in corrosive resistant container (polyethylene, polypropylene or fiberglass, see Section 7 of SDS). Store above 32°F.",
+ "disp": "Dispose of contents/containers in accordance with local/regional/national regulations (See Section 13 of SDS). Containers may be triple rinsed and offered for recycling.",
+ "keep": "Keep away from children. Do not drink. Do not contaminate feed, seed or water supplies. Do not allow to dry out. NOTE: Avoid spraying on concrete or painted surfaces as staining may occur. A jar compatibility test should be performed prior to mixing and application of unfamiliar combinations.",
+ "nothaz": false,
+ "dir": "Ground Foliar (Dilute): Use a minimum of 100 gallons of water per acre. Concentrate: Use a minimum of 20 gallons of water per acre. Aerial Application: Do Not use without the addition of a non-ionic surfactant, in at least 5 gallons of water per acre. Apply with aircraft equipped with Beco-Mist type nozzles only. (1) When using less than 50 gallons of water per acre, a non-ionic surfactant at the recommended rate per 100 gallons of water will aid surface coverage and leaf absorption. NOTE: When using with citrus spray oils of the 435 class, surfactants are not needed. (2) Do not use with liquid foliar or ground fertilizer containing phosphates. (3) A jar test to check the compatibilities of new or unfamiliar chemical combinations should be performed prior to mixing and application. (4) A surfactant is necessary when using on young trees.",
+ "rates": [
+  {
+   "h": "Fruit and Nuts (citrus, avocados, mangos, pecans): Mature trees",
+   "b": "Apply 2-3 quarts per acre per application. Repeat application if desired at 1-2 quarts per acre in summer and fall applications."
+  },
+  {
+   "h": "Young trees",
+   "b": "Apply 1-2 quarts per 100 gallons of water and wet to run off. Applications every 6-8 weeks throughout growing season have given excellent results."
+  },
+  {
+   "h": "Vegetable Crops",
+   "b": "Apply 1-2 pints per acre per application."
+  },
+  {
+   "h": "Field Crops (corn, peanuts, small grains, soybeans)",
+   "b": "Use 1/2 to 1 pint per acre per application. DO NOT USE ON STONE FRUITS."
+  }
+ ]
+}

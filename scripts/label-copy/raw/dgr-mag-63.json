@@ -1,0 +1,46 @@
+{
+ "sig": "WARNING",
+ "haz": [
+  "Causes skin and eye irritation.",
+  "May cause respiratory irritation."
+ ],
+ "ghs": [
+  "GHS07"
+ ],
+ "nothaz": false,
+ "prev": "Avoid breathing mists or sprays. Use only outdoors or in a well-ventilated area. Wash exposed areas thoroughly after use. Wear chemical splash proof goggles, face protection and protective gloves.",
+ "inhale": "Remove person to fresh air and keep comfortable for breathing. Call a poison control center or doctor if you feel unwell.",
+ "eyes": "Rinse cautiously with water for several minutes. Remove contact lenses if present and easy to do. Continue rinsing. If eye irritation persists: Get medical attention.",
+ "skin": "Wash with plenty of water. If skin irritation occurs, get medical attention.",
+ "stor": "Store in a well-ventilated place. Keep container tightly closed. Store locked up. Store above 32°F.",
+ "disp": "Dispose of contents/containers in accordance with local/regional/national regulations (See Section 13 of SDS). Containers may be triple rinsed and offered for recycling.",
+ "keep": "Keep away from children. Do not drink. Do not contaminate feed, seed or water supplies. Do not allow to dry out.",
+ "dir": "Ground Foliar (Dilute): Use a minimum of 100 gallons of water per acre. Concentrate: Use a minimum of 20 gallons of water per acre. Aerial Application: Do Not use without the addition of a non-ionic surfactant, in at least 5 gallons of water per acre. Apply with aircraft equipped with Beco-Mist type nozzles only. (1) When using less than 50 gallons of water per acre, a non-ionic surfactant at the recommended rate per 100 gallons of water will aid surface coverage and leaf absorption. NOTE: When using with citrus spray oils of the 435 class, surfactants are not needed. (2) Do not use with liquid foliar or ground fertilizer containing phosphates. (3) When compatibilities are unknown or questionable, contact your supplier or use a jar compatibility test. (4) A surfactant is necessary when using on young trees.",
+ "use": "When added to spray tank before other materials at rates of 1 quart per 500 gallons of water, will lower pH of 7.4 to approximately 6.0 pH. It is important that a non-ionic surfactant be added to aid in surface coverage which will help in leaf absorption.",
+ "rates": [
+  {
+   "h": "Fruit and Nuts (citrus, avocados, mangos, pecans): Mature trees",
+   "b": "Apply 1 to 4 quarts per acre per application. Repeat application if desired at 1-2 quarts per acre in summer and fall sprays."
+  },
+  {
+   "h": "Young trees",
+   "b": "Apply 2 quarts per 100 gallons of water and wet to run off. Applications every 6-8 weeks throughout the growing season have given excellent results."
+  },
+  {
+   "h": "Vegetable Crops",
+   "b": "1-4 pints per acre per application."
+  },
+  {
+   "h": "Field Crops (corn, peanuts, soybeans, and small grains)",
+   "b": "Use 2 to 3 pints per acre per application in enough water to allow for thorough coverage. For optimum results, 3 to 4 applications at regular intervals may be necessary. More frequent applications at the lower rates will provide better results."
+  },
+  {
+   "h": "Turf, Greens, Tees",
+   "b": "Apply 5 to 6 ounces per 1000 sq. ft. in enough water to cover. Repeat as needed."
+  },
+  {
+   "h": "Fairways",
+   "b": "As a supplement to Dolomite, apply 2 to 4 gallons per acre in enough water to cover."
+  }
+ ]
+}

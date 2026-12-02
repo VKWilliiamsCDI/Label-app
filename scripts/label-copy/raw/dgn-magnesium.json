@@ -1,0 +1,34 @@
+{
+ "prev": "Avoid getting in eyes, mucous membranes or on skin. Use of side-shielded safety glasses is recommended. Use with adequate ventilation. Keep container capped when not in use. Do not contaminate feed, seed or water supplies. Keep away from children.",
+ "skin": "Remove contaminated clothing. Wash with plenty of clean water and soap. Consult a physician.",
+ "eyes": "Rinse with clean water for a minimum of 15 minutes. Seek medical attention.",
+ "swallow": "Drink 2 glasses of water. DO NOT INDUCE VOMITING. Seek medical attention at once.",
+ "disp": "Triple rinse empty containers and offer for recycling or dispose of in accordance with federal, state and local authorities.",
+ "keep": "Keep out of reach of children.",
+ "nothaz": false,
+ "sig": "CAUTION",
+ "stor": "Store above 32°F.",
+ "dir": "{product_name} should be applied at 1 to 2 quarts per application in 100 gallons of water per acre. Aerial application: 1 quart per acre in 5 to 10 gallons of water per acre. If added to the spray tank first, it will aid in lowering the water pH. A jar test to check the compatibilities of unfamiliar or new combinations should be performed prior to mixing and application. The addition of a non-ionic surfactant will aid in surface coverage which will help leaf absorption.",
+ "rates": [
+  {
+   "h": "Citrus and Fruit Crops",
+   "b": "Use 1 to 4 quarts per acre per application in enough water to allow for thorough coverage but not to run off. Repeat applications as needed."
+  },
+  {
+   "h": "Vegetables and Row Crops",
+   "b": "Use 1 to 2 quarts per acre per application in enough water to allow for thorough coverage but not run off. Repeat applications as needed."
+  },
+  {
+   "h": "Other crops Requiring Magnesium",
+   "b": "Use lower rates of 1 to 2 pints per acre in enough water to allow for thorough coverage but not run off. Repeat in 2 to 4 applications."
+  },
+  {
+   "h": "Turf, Greens, & Tees",
+   "b": "Apply 4 to 6 ounces per 1000 square feet in enough water to cover. Repeat as needed."
+  },
+  {
+   "h": "Fairways",
+   "b": "As supplement to Dolomite apply 2 to 4 gallon in enough water to cover."
+  }
+ ]
+}

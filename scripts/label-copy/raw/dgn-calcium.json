@@ -1,0 +1,34 @@
+{
+ "prev": "Wash thoroughly after handling. Use only outdoors or in a well-ventilated area. Wear chemical splash proof goggles and chemical resistant gloves.",
+ "resp": "Get medical attention/advice if you feel unwell.",
+ "swallow": "Rinse mouth, Do NOT induce vomiting. Drink 2 glasses of water.",
+ "skin": "Rinse skin with water/shower. Wash contaminated clothing separate from other laundry before reuse. If skin irritation occurs: Get medical attention.",
+ "inhale": "Remove person to fresh air and keep comfortable for breathing.",
+ "eyes": "Rinse cautiously with water for several minutes. Remove contact lenses, if present and easy to do.",
+ "stor": "Keep container tightly closed when not in use. Store above 45°F.",
+ "disp": "Dispose of contents/containers in accordance with local/regional/national regulations (See Section 13 of SDS). Containers may be triple rinsed and offered for recycling.",
+ "keep": "Keep away from children. Do not drink. Do not contaminate feed, seed or water supplies.",
+ "nothaz": false,
+ "sig": "WARNING",
+ "haz": [
+  "Causes serious eye irritation."
+ ],
+ "ghs": [
+  "GHS07"
+ ],
+ "dir": "Foliar Spray: {product_name} will disperse in water with minimal agitation, and may be applied with most pesticides. Apply 1-3 quarts per acre in enough water to cover through conventional sprayers, and with low volume equipment use 1 quart per acre in at least 5 gallons of water per acre and a non-ionic surfactant such as Active 80. Caution: Do not use in a tank mix with high phosphate products such as 10-34-0. For foliar application, {product_name} should be added to the spray tank first and will aid in lowering the water pH. Check the compatibilities of untried chemical mixes. The addition of a non-ionic surfactant will aid in uptake.",
+ "rates": [
+  {
+   "h": "Crops",
+   "b": "Recommended to prevent or correct Calcium deficiencies in the following crops: alfalfa, almonds, avocados, apples, barley, beans, broccoli, cabbage, cauliflower, carrots, celery, citrus, corn, cotton, cucumbers, eggplant, grapes, lettuce, milo, melons, nectarines, rice, pears, peaches, pecans, peppers, plums, potatoes, peanuts, strawberries, tomatoes, turf, turnips, watermelons and wheat."
+  },
+  {
+   "h": "Broadcast Ground Application",
+   "b": "Severe Deficiency: 4 quarts per acre. Moderate Deficiency: 2 quarts per acre. Maintenance: 1 quart per acre."
+  },
+  {
+   "h": "Row Application",
+   "b": "Use at rates of 2 quarts per acre as a supplement to broadcast application."
+  }
+ ]
+}

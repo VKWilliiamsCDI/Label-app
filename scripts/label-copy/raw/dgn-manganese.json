@@ -1,0 +1,38 @@
+{
+ "prev": "Wash thoroughly after handling. Use only outdoors or in a well-ventilated area. Wear chemical splash proof goggles and chemical resistant gloves.",
+ "resp": "Get medical attention/advice if you feel unwell.",
+ "swallow": "Rinse mouth, Do NOT induce vomiting. Drink 2 glasses of water.",
+ "skin": "Rinse skin with water/shower. Wash contaminated clothing separate from other laundry before reuse.",
+ "inhale": "Remove person to fresh air and keep comfortable for breathing.",
+ "eyes": "Rinse cautiously with water for several minutes. Remove contact lenses, if present and easy to do.",
+ "stor": "Keep container tightly closed when not in use. Store above 32°F.",
+ "disp": "Dispose of contents/containers in accordance with local/regional/national regulations (See Section 13 of SDS). Containers may be triple rinsed and offered for recycling.",
+ "keep": "Keep away from children. Do not drink. Do not contaminate feed, seed or water supplies.",
+ "nothaz": false,
+ "sig": "WARNING",
+ "haz": [
+  "May cause damage to central nervous system through prolonged or repeat exposure."
+ ],
+ "ghs": [
+  "GHS08"
+ ],
+ "dir": "{product_name} should be applied at 1 to 2 quarts per application in 100 gallons of water per acre. Aerial application: Apply 1 quart per acre in 5 to 10 gallons of water. If added to the spray tank first, it will aid in lowering the water pH. A jar test to check the compatibilities of new or unfamiliar combinations should be performed prior to mixing and application. The addition of a non-ionic surfactant and/or urea nitrogen will aid in uptake.",
+ "rates": [
+  {
+   "h": "Citrus and Fruit Trees",
+   "b": "Use 1 to 4 quarts per acre per application in 100 gallons of water. Repeat applications as needed."
+  },
+  {
+   "h": "Vegetables and Row Crops",
+   "b": "Use 1 to 2 quarts per acre per application in enough water to cover. Repeat applications as needed."
+  },
+  {
+   "h": "Other Crops Requiring Manganese",
+   "b": "For best results applications of 1 to 2 pints per acre in adequate water and repeat in two to four applications."
+  },
+  {
+   "h": "Turf",
+   "b": "Apply 8 ounces per 1000 square feet in enough water to cover. Repeat as needed. In Florida, application rates should not exceed the recommendations in \"BMP's for the Enhancement of Environmental Quality on Florida Golf Courses\"."
+  }
+ ]
+}

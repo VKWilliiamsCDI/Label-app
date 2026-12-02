@@ -362,5 +362,89 @@
    "GHS08"
   ],
   "nothaz": false
+ },
+ "dgr_mag": {
+  "sig": "WARNING",
+  "haz": [
+   "Causes skin and eye irritation.",
+   "May cause respiratory irritation."
+  ],
+  "ghs": [
+   "GHS07"
+  ],
+  "nothaz": false,
+  "prev": "Avoid breathing mists or sprays. Use only outdoors or in a well-ventilated area. Wash exposed areas thoroughly after use. Wear chemical splash proof goggles, face protection and protective gloves.",
+  "inhale": "Remove person to fresh air and keep comfortable for breathing. Call a poison control center or doctor if you feel unwell.",
+  "eyes": "Rinse cautiously with water for several minutes. Remove contact lenses if present and easy to do. Continue rinsing. If eye irritation persists: Get medical attention.",
+  "skin": "Wash with plenty of water. If skin irritation occurs, get medical attention.",
+  "stor": "Store in a well-ventilated place. Keep container tightly closed. Store locked up. Store above 32°F.",
+  "disp": "Dispose of contents/containers in accordance with local/regional/national regulations (See Section 13 of SDS). Containers may be triple rinsed and offered for recycling.",
+  "keep": "Keep away from children. Do not drink. Do not contaminate feed, seed or water supplies. Do not allow to dry out.",
+  "dir": "Ground Foliar (Dilute): Use a minimum of 100 gallons of water per acre. Concentrate: Use a minimum of 20 gallons of water per acre. Aerial Application: Do Not use without the addition of a non-ionic surfactant, in at least 5 gallons of water per acre. Apply with aircraft equipped with Beco-Mist type nozzles only. (1) When using less than 50 gallons of water per acre, a non-ionic surfactant at the recommended rate per 100 gallons of water will aid surface coverage and leaf absorption. NOTE: When using with citrus spray oils of the 435 class, surfactants are not needed. (2) Do not use with liquid foliar or ground fertilizer containing phosphates. (3) When compatibilities are unknown or questionable, contact your supplier or use a jar compatibility test. (4) A surfactant is necessary when using on young trees.",
+  "use": "When added to spray tank before other materials at rates of 1 quart per 500 gallons of water, will lower pH of 7.4 to approximately 6.0 pH. It is important that a non-ionic surfactant be added to aid in surface coverage which will help in leaf absorption.",
+  "rates": [
+   {
+    "h": "Fruit and Nuts (citrus, avocados, mangos, pecans): Mature trees",
+    "b": "Apply 1 to 4 quarts per acre per application. Repeat application if desired at 1-2 quarts per acre in summer and fall sprays."
+   },
+   {
+    "h": "Young trees",
+    "b": "Apply 2 quarts per 100 gallons of water and wet to run off. Applications every 6-8 weeks throughout the growing season have given excellent results."
+   },
+   {
+    "h": "Vegetable Crops",
+    "b": "1-4 pints per acre per application."
+   },
+   {
+    "h": "Field Crops (corn, peanuts, soybeans, and small grains)",
+    "b": "Use 2 to 3 pints per acre per application in enough water to allow for thorough coverage. For optimum results, 3 to 4 applications at regular intervals may be necessary. More frequent applications at the lower rates will provide better results."
+   },
+   {
+    "h": "Turf, Greens, Tees",
+    "b": "Apply 5 to 6 ounces per 1000 sq. ft. in enough water to cover. Repeat as needed."
+   },
+   {
+    "h": "Fairways",
+    "b": "As a supplement to Dolomite, apply 2 to 4 gallons per acre in enough water to cover."
+   }
+  ]
+ },
+ "dgn_foliar": {
+  "dir": "Foliar Spray: {product_name} will disperse in water with minimal agitation, and may be applied with most pesticides. Apply 1-3 quarts per acre in enough water to cover through conventional sprayers, and with low volume equipment use 1 quart per acre in at least 5 gallons of water per acre and a non-ionic surfactant such as Active 80. Caution: Do not use in a tank mix with high phosphate products such as 10-34-0. For foliar application, {product_name} should be added to the spray tank first and will aid in lowering the water pH. Check compatibilities of untried chemical mixes. The addition of a non-ionic surfactant will help leaf absorption.",
+  "rates": [
+   {
+    "h": "Crops",
+    "b": "Recommended to prevent and correct micronutrient deficiencies in the following crops: alfalfa, almonds, avocados, apples, barley, beans, broccoli, cabbage, cauliflower, carrots, celery, citrus, corn, cotton, cucumbers, eggplant, grapes, lettuce, milo, melons, nectarines, rice, pears, peaches, pecans, peppers, plums, potatoes, peanuts, strawberries, tomatoes, turf, turnips, watermelons and wheat."
+   },
+   {
+    "h": "Broadcast Ground Application",
+    "b": "Severe Deficiency: 4 quarts per acre. Moderate Deficiency: 2 quarts per acre. Maintenance: 1 quart per acre."
+   },
+   {
+    "h": "Row Application",
+    "b": "Use at rates of 2 quarts per acre as a supplement to broadcast application."
+   }
+  ]
+ },
+ "irr_cns": {
+  "prev": "Do not breathe vapors, mists or sprays. Wash thoroughly after handling. Use only outdoors or in a well-ventilated area. Wear chemical splash proof goggles, face protection and chemical resistant gloves.",
+  "resp": "Get medical attention/advice if you feel unwell.",
+  "swallow": "Rinse mouth, Do NOT induce vomiting. Drink 2 glasses of water. Call poison center or physician.",
+  "skin": "Wash with plenty of water. Take off contaminated clothing and wash before reuse. If skin irritation occurs, get medical attention/advice.",
+  "inhale": "Remove person to fresh air and keep comfortable for breathing. Get medical attention if you feel unwell.",
+  "eyes": "Rinse cautiously with water for several minutes. Remove contact lenses, if present and easy to do. Continue rinsing. If eye irritation persists, get medical advice/attention.",
+  "disp": "Dispose of contents/containers in accordance with local/regional/national regulations (See Section 13 of SDS). Containers may be triple rinsed and offered for recycling.",
+  "sig": "WARNING",
+  "nothaz": false,
+  "haz": [
+   "Causes skin and serious eye irritation.",
+   "May cause damage to central nervous and lungs system through prolonged or repeat exposure."
+  ],
+  "ghs": [
+   "GHS07",
+   "GHS08"
+  ],
+  "stor": "Store in a well-ventilated place. Keep container tightly closed. Store locked up. Store above 32°F.",
+  "keep": "Keep away from children. Do not drink. Do not contaminate feed, seed or water supplies."
  }
 }

@@ -1,0 +1,47 @@
+{
+ "prev": "Wear protective gloves and chemical splash-proof goggles. Do not breathe vapors, mists or sprays. Wash thoroughly after handling. Use only outdoors or in a well-ventilated area.",
+ "resp": "",
+ "swallow": "Rinse mouth, Do NOT induce vomiting. Drink 2 glasses of water.",
+ "skin": "Rinse skin with water/shower. Wash contaminated clothing separate from other laundry before reuse.",
+ "inhale": "Remove person to fresh air and keep comfortable for breathing.",
+ "eyes": "Rinse cautiously with water for several minutes. Remove contact lenses, if present and easy to do.",
+ "stor": "Keep containers tightly closed when not in use.",
+ "disp": "Dispose of contents/containers in accordance with local/regional/national regulations (See Section 13 of SDS). Triple rinse (or equivalent) containers and offered for recycling.",
+ "keep": "Keep away from children. Do not contaminate feed, seed or water supplies.",
+ "nothaz": false,
+ "sig": "WARNING",
+ "haz": [
+  "May cause damage to central nervous system through prolonged or repeat exposure."
+ ],
+ "ghs": [
+  "GHS08"
+ ],
+ "dir": "{product_name} should be applied at least once a month in enough water to allow for thorough coverage, usually a minimum of 40 gallons per acre. When spray volumes lower than 40 gal/acre are used, water in after application. Fertigation: 30 gallons of {product_name} may be mixed in 1000 gallons of water and applied through any type of irrigation system. When used first in the mixing order, it will help in reducing the pH of the final spray solution. A jar-test to check the compatibilities of unfamiliar or new combinations should be performed prior to mixing and application. The addition of a non-ionic surfactant and/or urea will aid in plant uptake.",
+ "rates": [
+  {
+   "h": "Turf/Sod/Lawns",
+   "b": "Apply 3-6 oz. per 1000 sq. ft."
+  },
+  {
+   "h": "Bahiagrass",
+   "b": "Apply 2-3 oz. per 1000 sq. ft. and repeat every 30 days."
+  },
+  {
+   "h": "Bermudagrass (including Tifway and other hybrid varieties)",
+   "b": "Apply 4-6 oz. per 1000 sq. ft. and repeat every 15 days."
+  },
+  {
+   "h": "Carpetgrass",
+   "b": "Apply 3-4 oz. per 1000 sq. ft. and repeat every 30-60 days."
+  },
+  {
+   "h": "St. Augustine grass (including Floratam)",
+   "b": "Apply 4-6 oz. per 1000 sq. ft. and repeat every 7-15 days."
+  },
+  {
+   "h": "Zoysiagrass (especially on calcareous soils)",
+   "b": "Apply 6-8 oz. per 1000 sq. ft. and repeat every 7-15 days."
+  }
+ ],
+ "note": "Label also prints CAUTION / Keep Out Of Reach Of Children alongside the WARNING signal word."
+}
