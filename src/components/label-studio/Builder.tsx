@@ -12,6 +12,7 @@ import {
   type ImageInfo,
 } from "@/lib/label-studio/palette-from-image";
 import { contentForProduct, defaultCopy } from "@/lib/label-studio/stand-in";
+import { DesignSwitch } from "./DesignSwitch";
 import { LabelPreview, type Overlays } from "./LabelPreview";
 import "./builder.css";
 
@@ -399,6 +400,7 @@ export function Builder({ saveFile }: { saveFile: SaveFile }) {
 
       <div className="lsb-out">
         <div className="lsb-bar">
+          <DesignSwitch format={format} design={design} onFormat={setFormat} onDesign={setDesign} />
           <div className="lsb-toggles">
             {(
               [

@@ -8,12 +8,13 @@ import {
   type BulkRow,
   type ParsedCsv,
 } from "@/lib/label-studio/bulk";
-import { DESIGNS, type Design } from "@/lib/label-studio/builders/designs";
+import { DESIGNS, type Design, type Shape } from "@/lib/label-studio/builders/designs";
 import { labelsToPdf } from "@/lib/label-studio/export-pdf";
 import { inputFor, pdfName, resolveSpec } from "@/lib/label-studio/make-label";
 import { analyzeImage, readAsDataUrl, type ImageInfo } from "@/lib/label-studio/palette-from-image";
 import { isZip, logoMime, toDataUrl, unzip } from "@/lib/label-studio/unzip";
 import { saveErrorMessage, type SaveFile } from "./Builder";
+import { DesignSwitch } from "./DesignSwitch";
 import { LabelPreview } from "./LabelPreview";
 
 /**
@@ -49,9 +50,15 @@ export function BulkBuilder({ saveFile }: { saveFile: SaveFile }) {
     }),
     [productId, format, design, jugGal, mock],
   );
+  /** size / design picked for one row on the proof toolbar; beats the CSV */
+  const [overrides, setOverrides] = useState<Record<number, { format: Shape; design: Design }>>({});
   const rows: BulkRow[] = useMemo(
-    () => (csv ? buildRows(csv, defaults, logos) : []),
-    [csv, defaults, logos],
+    () =>
+      (csv ? buildRows(csv, defaults, logos) : []).map((r) => {
+        const o = overrides[r.line];
+        return o && r.spec ? { ...r, spec: { ...r.spec, ...o } } : r;
+      }),
+    [csv, defaults, logos, overrides],
   );
   const ready = rows.filter((r) => r.spec);
   const current = rows[selected] ?? rows[0];
@@ -60,7 +67,7 @@ export function BulkBuilder({ saveFile }: { saveFile: SaveFile }) {
     try {
       return [
         {
-          title: current.spec.format === "tall" ? "Tall" : "Squat",
+          title: `${current.spec.format === "tall" ? "Tall" : "Squat"} · ${DESIGNS.find((d) => d.id === current.spec?.design)?.name ?? ""}`,
           label: resolveSpec(current.spec),
         },
       ];
@@ -136,6 +143,7 @@ export function BulkBuilder({ saveFile }: { saveFile: SaveFile }) {
     }
     setCsvName(file.name);
     setCsv(parsed);
+    setOverrides({});
     setSelected(0);
     setStatus(null);
   }
@@ -377,6 +385,42 @@ export function BulkBuilder({ saveFile }: { saveFile: SaveFile }) {
       </form>
 
       <div className="lsb-out">
+        {current?.spec && (
+          <div className="lsb-bar">
+            <DesignSwitch
+              label={`Row ${current.line}:`}
+              format={current.spec.format}
+              design={current.spec.design}
+              onFormat={(f) =>
+                setOverrides((o) => ({
+                  ...o,
+                  [current.line]: { format: f, design: current.spec?.design ?? "bands" },
+                }))
+              }
+              onDesign={(d) =>
+                setOverrides((o) => ({
+                  ...o,
+                  [current.line]: { format: current.spec?.format ?? "tall", design: d },
+                }))
+              }
+            />
+            {overrides[current.line] && (
+              <button
+                type="button"
+                className="lsb-link"
+                onClick={() =>
+                  setOverrides((o) => {
+                    const next = { ...o };
+                    delete next[current.line];
+                    return next;
+                  })
+                }
+              >
+                Back to the CSV's choice
+              </button>
+            )}
+          </div>
+        )}
         <div className="lsb-bar">
           <p className="lsb-hint" style={{ margin: 0 }}>
             {rows.length

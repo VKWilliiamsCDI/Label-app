@@ -422,3 +422,43 @@
   display: block;
   line-height: 1.25;
 }
+
+/* size + design switch on the proof toolbar */
+.lsb-switch {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.lsb-switch-label {
+  font-weight: 700;
+  font-size: 13px;
+}
+.lsb-switch-set {
+  display: inline-flex;
+  border: 1px solid var(--lsb-line);
+  border-radius: 6px;
+  overflow: hidden;
+  background: #fff;
+}
+.lsb-switch-set button {
+  font: 700 13px var(--lsb-font);
+  min-height: 36px;
+  padding: 0 12px;
+  border: 0;
+  border-left: 1px solid var(--lsb-line);
+  background: #fff;
+  color: var(--lsb-ink);
+  cursor: pointer;
+}
+.lsb-switch-set button:first-child {
+  border-left: 0;
+}
+.lsb-switch-set button[aria-checked="true"] {
+  background: var(--lsb-brand);
+  color: #fff;
+}
+.lsb-switch-set button:focus-visible {
+  outline: 2px solid var(--lsb-brand-dark);
+  outline-offset: -2px;
+}
