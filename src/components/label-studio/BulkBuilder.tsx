@@ -12,6 +12,7 @@ import { DESIGNS, type Design } from "@/lib/label-studio/builders/designs";
 import { labelsToPdf } from "@/lib/label-studio/export-pdf";
 import { inputFor, pdfName, resolveSpec } from "@/lib/label-studio/make-label";
 import { analyzeImage, readAsDataUrl, type ImageInfo } from "@/lib/label-studio/palette-from-image";
+import { isZip, logoMime, toDataUrl, unzip } from "@/lib/label-studio/unzip";
 import { saveErrorMessage, type SaveFile } from "./Builder";
 import { LabelPreview } from "./LabelPreview";
 
@@ -68,11 +69,62 @@ export function BulkBuilder({ saveFile }: { saveFile: SaveFile }) {
     }
   }, [current]);
 
+  const [logoNote, setLogoNote] = useState("");
+
+  /** read logo images (from files or a zip) into the name → image map */
+  async function addLogos(items: { name: string; data: () => Promise<string> }[], from: string) {
+    const next = new Map(logos);
+    const bad: string[] = [];
+    for (const it of items) {
+      try {
+        next.set(it.name.toLowerCase(), await analyzeImage(await it.data()));
+      } catch {
+        bad.push(it.name);
+      }
+    }
+    setLogos(next);
+    const ok = items.length - bad.length;
+    setLogoNote(
+      `${ok} logo${ok === 1 ? "" : "s"} added${from ? ` from ${from}` : ""}. ${next.size} in all.`,
+    );
+    if (bad.length) setLogoErr(`Couldn't read: ${bad.join(", ")}. Use PNG, JPG, SVG or WebP.`);
+  }
+
+  const zipLogos = async (bytes: Uint8Array) =>
+    (await unzip(bytes, (n) => !!logoMime(n))).map((e) => ({
+      name: e.name,
+      data: () => toDataUrl(e.data, logoMime(e.name) ?? "image/png"),
+    }));
+
+  /** a .csv, or a .zip holding one .csv plus its logos */
   async function onCsv(e: ChangeEvent<HTMLInputElement>) {
     setCsvErr("");
     const file = e.target.files?.[0];
     if (!file) return;
-    const parsed = readBulkCsv(await file.text());
+    let text: string;
+    try {
+      if (isZip(file)) {
+        const bytes = new Uint8Array(await file.arrayBuffer());
+        const csvs = await unzip(bytes, (n) => /\.csv$/i.test(n));
+        if (!csvs.length) {
+          setCsvErr(`${file.name} has no .csv file in it.`);
+          return;
+        }
+        if (csvs.length > 1) {
+          setCsvErr(
+            `${file.name} has ${csvs.length} CSV files (${csvs.map((c) => c.path).join(", ")}); put just one in the ZIP.`,
+          );
+          return;
+        }
+        text = new TextDecoder().decode((csvs[0] as { data: Uint8Array }).data);
+        const found = await zipLogos(bytes);
+        if (found.length) await addLogos(found, file.name);
+      } else text = await file.text();
+    } catch (err) {
+      setCsvErr(err instanceof Error ? err.message : String(err));
+      return;
+    }
+    const parsed = readBulkCsv(text);
     if ("error" in parsed) {
       setCsv(null);
       setCsvErr(parsed.error);
@@ -88,21 +140,28 @@ export function BulkBuilder({ saveFile }: { saveFile: SaveFile }) {
     setStatus(null);
   }
 
+  /** logo images and/or .zip files of logos */
   async function onLogos(e: ChangeEvent<HTMLInputElement>) {
     setLogoErr("");
     const files = [...(e.target.files ?? [])];
+    e.target.value = "";
     if (!files.length) return;
-    const next = new Map(logos);
-    const bad: string[] = [];
-    for (const f of files) {
-      try {
-        next.set(f.name.toLowerCase(), await analyzeImage(await readAsDataUrl(f)));
-      } catch {
-        bad.push(f.name);
+    const items: { name: string; data: () => Promise<string> }[] = [];
+    const zips: string[] = [];
+    try {
+      for (const f of files) {
+        if (isZip(f)) {
+          const found = await zipLogos(new Uint8Array(await f.arrayBuffer()));
+          if (!found.length) setLogoErr(`${f.name} has no PNG, JPG, SVG or WebP files in it.`);
+          items.push(...found);
+          zips.push(f.name);
+        } else items.push({ name: f.name, data: () => readAsDataUrl(f) });
       }
+    } catch (err) {
+      setLogoErr(err instanceof Error ? err.message : String(err));
+      return;
     }
-    setLogos(next);
-    if (bad.length) setLogoErr(`Couldn't read: ${bad.join(", ")}. Use PNG, JPG, SVG or WebP.`);
+    if (items.length) await addLogos(items, zips.join(", "));
   }
 
   async function makePdf(row: BulkRow) {
@@ -182,8 +241,13 @@ export function BulkBuilder({ saveFile }: { saveFile: SaveFile }) {
             One row per partner label. Only <b>partner</b> is required; blank cells use the defaults
             below.
           </p>
-          <label htmlFor="lsb-bulk-csv">CSV file</label>
-          <input id="lsb-bulk-csv" type="file" accept=".csv,text/csv" onChange={onCsv} />
+          <label htmlFor="lsb-bulk-csv">CSV, or a ZIP with the CSV and its logos</label>
+          <input
+            id="lsb-bulk-csv"
+            type="file"
+            accept=".csv,text/csv,.zip,application/zip"
+            onChange={onCsv}
+          />
           {csvName && csv && (
             <p className="lsb-hint">
               {csvName}: {csv.rows.length} rows
@@ -213,18 +277,32 @@ export function BulkBuilder({ saveFile }: { saveFile: SaveFile }) {
 
         <section className="lsb-card">
           <h2>2. Logos</h2>
-          <label htmlFor="lsb-bulk-logos">Logo files (select many at once)</label>
+          <label htmlFor="lsb-bulk-logos">Logo files or ZIPs of logos (select many)</label>
           <input
             id="lsb-bulk-logos"
             type="file"
             multiple
-            accept="image/png,image/jpeg,image/svg+xml,image/webp"
+            accept="image/png,image/jpeg,image/svg+xml,image/webp,.zip,application/zip"
             onChange={onLogos}
           />
           <p className="lsb-hint">
-            Matched to the CSV's logo column by file name.{" "}
-            {logos.size ? `${logos.size} uploaded.` : ""}
+            Matched to the CSV's logo column by file name (any folder in the ZIP, any case, with or
+            without the extension). Upload more any time; they add up.
           </p>
+          {logoNote && <p className="lsb-ok">{logoNote}</p>}
+          {logos.size > 0 && (
+            <button
+              type="button"
+              className="lsb-link"
+              style={{ padding: 0 }}
+              onClick={() => {
+                setLogos(new Map());
+                setLogoNote("");
+              }}
+            >
+              Clear all logos
+            </button>
+          )}
           {logoErr && <p className="lsb-err">{logoErr}</p>}
         </section>
 

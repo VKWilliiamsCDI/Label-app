@@ -74,7 +74,10 @@ The earlier tall front + back pair (Plot Twist proofs) and its barcode were repl
 The builder's **Bulk from CSV** tab (`BulkBuilder.tsx`, `bulk.ts`): one row per partner label.
 Columns are matched by name with common aliases; only `partner` is required, blanks use the tab's
 defaults. `product` takes an id or brand + name (ambiguous names are flagged), `primary`/`accent`
-take hex codes (blank = pulled from the logo), `logo` is the file name of an uploaded logo. Rows
+take hex codes (blank = pulled from the logo), `logo` is the file name of an uploaded logo.
+Logos can be uploaded as images or as ZIPs of images (any folders; matched by file name, any case,
+with or without extension), and the CSV step also takes one ZIP holding the CSV plus its logos
+(`unzip.ts`: stored/deflated entries via the built-in DecompressionStream; no ZIP64 or passwords). Rows
 with errors are listed and skipped. Download everything as one combined PDF, or a ZIP with one PDF
 per row (`zip.ts`, stored). A template CSV downloads from the tab.
 
