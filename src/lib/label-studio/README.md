@@ -41,21 +41,24 @@ of hex codes), choose Tall (front + back) or Squat, preview, and download a PDF 
 - Standalone copy: `STUDIO_PAGE_PASSWORD=... bun run studio:page out.html` bundles the builder into
   one encrypted HTML file that opens with the password.
 
-## Squat designs
+## Designs
 
-Three squat layouts from the Super K white-label options sheet (rev 10 26 26), picked under
-Size → Squat design (and the `design` CSV column: bands / panel / cards, or 2 / 3 / 4):
+Three designs from the Super K white-label options sheet (rev 10 26 26), each in both shapes —
+**Tall** (one 7 × 6.75 in label) and **Squat** (11 × 5.5 in wraparound) — picked under
+"Size and design" (and the `format` + `design` CSV columns: bands / panel / cards, or 2 / 3 / 4):
 
-- **Header bands** (`templates/squat-bands.json`): logo box + name/grade in an accent block,
-  four columns with pill headings; the GA panel grows with its rows.
-- **Side panel** (`squat-panel.json`): full-height primary panel with logo, name, grade, GA and
-  net box; three text columns.
-- **Cards** (`squat-cards.json`): big two-color name with claim chips; four tinted cards.
+- **Header bands** (`templates/{tall,squat}-bands.json`): logo box + name/grade in an accent
+  block, pill headings; the GA panel grows with its rows.
+- **Side panel** (`*-panel.json`): full-height primary panel with logo, name, grade, GA and net
+  box; text columns beside it.
+- **Cards** (`*-cards.json`): big two-color name with claim chips; tinted cards.
 
-All three print MANUFACTURED BY Chemical Dynamics and CDI's standard Conditions of Sale. Colors
-come from the partner's main + accent; text colors are moved toward black/white (keeping the hue)
+All print MANUFACTURED BY Chemical Dynamics and CDI's standard Conditions of Sale. Colors come
+from the partner's main + accent; text colors are moved toward black/white (keeping the hue)
 until they pass WCAG AA (4.5:1 small text, 3:1 for the big name/grade), and each adjustment is
-listed in the checks. Builders: `builders/squat-designs.ts`.
+listed in the checks. Builders: `builders/designs.ts`.
+
+The earlier tall front + back pair (Plot Twist proofs) and its barcode were replaced by these.
 
 ## Bulk from CSV
 
@@ -69,8 +72,7 @@ per row (`zip.ts`, stored). A template CSV downloads from the tab.
 ## Status
 
 1. Migration + seeds — done.
-   2–4. Tall back, tall front, squat templates — done, stand-in copy; need the proofs/dieline for the
-   1/16 in overlay check.
+   2–4. Tall and squat templates — three designs each, stand-in copy; need dielines to confirm sizes.
 2. PDF — done (fonts not embedded yet). PPTX — to do.
 3. Sample mode — done (stamp wording pending compliance). Version stamp — done.
 4. Compliance editor + approval gate — to do.

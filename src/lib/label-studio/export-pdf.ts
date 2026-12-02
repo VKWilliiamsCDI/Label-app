@@ -61,7 +61,7 @@ function roundedRectPath(w: number, h: number, r: number) {
   return `M${r} 0H${w - r}A${r} ${r} 0 0 1 ${w} ${r}V${h - r}A${r} ${r} 0 0 1 ${w - r} ${h}H${r}A${r} ${r} 0 0 1 0 ${h - r}V${r}A${r} ${r} 0 0 1 ${r} 0Z`;
 }
 
-// ---- tiny SVG reader for our own art (bwip-js barcode, GHS, Lucide icons) ----
+// ---- tiny SVG reader for our own vector art (GHS pictograms) ----
 
 interface SvgShape {
   d: string;

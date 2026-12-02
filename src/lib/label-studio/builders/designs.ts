@@ -13,24 +13,29 @@ import { ghsSvg } from "../ghs";
 import { CDI_HOUSE } from "../print-config";
 import { measure, type Para, type Run, type TextBlock } from "../text";
 import { netWeightLbs, type GaRow } from "../types";
-import bandsTemplate from "../templates/squat-bands.json";
-import cardsTemplate from "../templates/squat-cards.json";
-import panelTemplate from "../templates/squat-panel.json";
-import { partnerLogo, partnerPalette } from "./shared";
-import { MOCK_STAMP, substituteName } from "./tall-back";
+import squatBands from "../templates/squat-bands.json";
+import squatCards from "../templates/squat-cards.json";
+import squatPanel from "../templates/squat-panel.json";
+import tallBands from "../templates/tall-bands.json";
+import tallCards from "../templates/tall-cards.json";
+import tallPanel from "../templates/tall-panel.json";
+import { MOCK_STAMP, partnerLogo, partnerPalette, substituteName } from "./shared";
 
 /**
- * The three squat (11 × 5.5 in wraparound) designs from the Super K white-label
- * options sheet: 2 "Header bands", 3 "Side panel", 4 "Cards". Two partner colors
- * drive everything: primary (headings, panels, rules) and accent (hero, GA).
- * Section copy follows that sheet: Product Information, Application Rates,
- * Guaranteed Analysis, Directions for Use, Manufactured by Chemical Dynamics,
- * hazard line, precautions, Conditions of Sale, net box.
+ * The three label designs from the Super K white-label options sheet, each in
+ * two shapes: squat (11 × 5.5 in wraparound) and tall (7 × 6.75 in, one label).
+ * 2 "Header bands", 3 "Side panel", 4 "Cards". Two partner colors drive
+ * everything: primary (headings, panels, rules) and accent (hero, GA). Section
+ * copy follows that sheet: Product Information, Application Rates, Guaranteed
+ * Analysis, Directions for Use, Manufactured by Chemical Dynamics, hazard line,
+ * precautions, Conditions of Sale, net box.
  */
 
-export type SquatDesign = "bands" | "panel" | "cards";
+export type Shape = "tall" | "squat";
 
-export const SQUAT_DESIGNS: { id: SquatDesign; name: string; sub: string }[] = [
+export type Design = "bands" | "panel" | "cards";
+
+export const DESIGNS: { id: Design; name: string; sub: string }[] = [
   { id: "bands", name: "Header bands", sub: "Name in a color block, pill headings" },
   { id: "panel", name: "Side panel", sub: "Full-height color panel on the left" },
   { id: "cards", name: "Cards", sub: "Big two-color name, tinted cards" },
@@ -45,7 +50,7 @@ type HeaderStyle = "pill" | "accent" | "primary";
 
 /** grade shown next to the name, unless the name already contains it */
 function gradeFor(input: LabelInput) {
-  const g = input.front?.analysisLine ?? "";
+  const g = input.copy?.analysisLine ?? "";
   return g && !input.productName.includes(g) ? g : "";
 }
 
@@ -204,23 +209,36 @@ function makeBuilders(style: HeaderStyle): Record<string, Builder> {
         bandText: palette["muted"] ?? "#8A8A8A",
       }),
 
-    /** design 2: name + grade pill + claims line inside the accent block */
+    /** design 2: name + grade pill (beside it, or under it when narrow) + claims line, in the accent block */
     hero_bands: (input, inner, _zone, palette) => {
       const onHero = palette["heroText"] ?? WHITE;
       const grade = gradeFor(input);
-      const claims = (input.front?.claims ?? []).filter(Boolean).map(caps).join("  |  ");
-      const subH = claims ? 0.3 : 0;
+      const claims = (input.copy?.claims ?? []).filter(Boolean).map(caps).join("  |  ");
+      const subH = claims ? 0.28 : 0;
+      const room = inner.h - subH;
+      const pillW = (sz: number) => (grade ? measure(grade, sz * 0.66, true) + 0.3 : 0);
+      const nameW = (sz: number) => measure(input.productName, sz, true);
+      const sideBySide = (sz: number) =>
+        nameW(sz) + (grade ? 0.16 + pillW(sz) : 0) <= inner.w && sz / 72 <= room;
+      const stacked = (sz: number) =>
+        Math.max(nameW(sz), pillW(sz)) <= inner.w &&
+        (sz + (grade ? sz * 0.66 * 1.25 + 4 : 0)) / 72 <= room;
       let s = 60;
-      const fits = (sz: number) => {
-        const pillW = grade ? measure(grade, sz * 0.66, true) + 0.3 : 0;
-        return (
-          measure(input.productName, sz, true) + (grade ? 0.16 + pillW : 0) <= inner.w &&
-          (sz * 1.0) / 72 <= inner.h - subH
-        );
-      };
-      while (s > 18 && !fits(s)) s -= 1;
+      while (s > 18 && !sideBySide(s)) s -= 1;
+      let stack = false;
+      if (grade && s < 34) {
+        let t = 60;
+        while (t > 18 && !stacked(t)) t -= 1;
+        if (t > s) {
+          s = t;
+          stack = true;
+        }
+      }
+      const gs = s * 0.66;
+      const ph = (gs * 1.25) / 72;
       const nameH = s / 72;
-      const top = inner.y + (inner.h - subH - nameH) / 2;
+      const blockH = stack ? nameH + 4 / 72 + ph : nameH;
+      const top = inner.y + (room - blockH) / 2;
       const baseline = top + nameH * 0.8;
       const ops: Op[] = [
         {
@@ -234,23 +252,13 @@ function makeBuilders(style: HeaderStyle): Record<string, Builder> {
         },
       ];
       if (grade) {
-        const gs = s * 0.66;
-        const gx = inner.x + measure(input.productName, s, true) + 0.16;
-        const pw = measure(grade, gs, true) + 0.3;
-        const ph = (gs * 1.25) / 72;
-        ops.push({
-          kind: "rect",
-          x: gx,
-          y: baseline - nameH * 0.72 + (nameH * 0.72 - ph) / 2,
-          w: pw,
-          h: ph,
-          fill: WHITE,
-          radius: 0.06,
-        });
+        const gx = stack ? inner.x : inner.x + nameW(s) + 0.16;
+        const py = stack ? top + nameH + 4 / 72 : baseline - nameH * 0.72 + (nameH * 0.72 - ph) / 2;
+        ops.push({ kind: "rect", x: gx, y: py, w: pillW(s), h: ph, fill: WHITE, radius: 0.06 });
         ops.push({
           kind: "text",
           x: gx + 0.15,
-          y: baseline - nameH * 0.72 + (nameH * 0.72 - ph) / 2 + ph * 0.5 + (gs * 0.36) / 72,
+          y: py + ph * 0.5 + (gs * 0.36) / 72,
           text: grade,
           size: gs,
           bold: true,
@@ -309,18 +317,25 @@ function makeBuilders(style: HeaderStyle): Record<string, Builder> {
 
     /** design 4: claim chips */
     chips: (input, inner, _zone, palette) => {
-      const claims = (input.front?.claims ?? []).filter(Boolean).slice(0, 3).map(caps);
+      let claims = (input.copy?.claims ?? []).filter(Boolean).slice(0, 3).map(caps);
       if (!claims.length) return {};
+      const warnings: string[] = [];
+      const gap = 0.1;
+      const padX = (sz: number) => (sz / 72) * 1.6;
+      const total = (list: string[], sz: number) =>
+        list.reduce((w, c) => w + measure(c, sz, true) + 2 * padX(sz), 0) + gap * (list.length - 1);
       let size = 9;
-      const padX = 0.28;
-      const gap = 0.14;
-      const total = (sz: number) =>
-        claims.reduce((w, c) => w + measure(c, sz, true) + 2 * padX, 0) + gap * (claims.length - 1);
-      while (size > 6 && total(size) > inner.w) size -= 0.25;
+      while (size > 6 && total(claims, size) > inner.w) size -= 0.25;
+      while (claims.length > 1 && total(claims, size) > inner.w) {
+        warnings.push(
+          `Claim "${claims[claims.length - 1]}" doesn't fit beside the others; left off.`,
+        );
+        claims = claims.slice(0, -1);
+      }
       const ops: Op[] = [];
       let x = inner.x;
       for (const c of claims) {
-        const w = measure(c, size, true) + 2 * padX;
+        const w = measure(c, size, true) + 2 * padX(size);
         ops.push({
           kind: "rect",
           x,
@@ -332,7 +347,7 @@ function makeBuilders(style: HeaderStyle): Record<string, Builder> {
         });
         ops.push({
           kind: "text",
-          x: x + padX,
+          x: x + padX(size),
           y: inner.y + inner.h / 2 + (size * 0.36) / 72,
           text: c,
           size,
@@ -341,7 +356,7 @@ function makeBuilders(style: HeaderStyle): Record<string, Builder> {
         });
         x += w + gap;
       }
-      return { ops };
+      return { ops, warnings };
     },
 
     info_rates: (input, inner, zone, palette) => {
@@ -518,7 +533,6 @@ function makeBuilders(style: HeaderStyle): Record<string, Builder> {
                 size: 6,
                 align: "center",
                 leading: 1.25,
-                noWrap: true,
               },
               ...(wt != null
                 ? [
@@ -650,13 +664,58 @@ function makeBuilders(style: HeaderStyle): Record<string, Builder> {
     },
   };
 
+  /** tall: precautions, the keep-away line and Conditions of Sale in one column */
+  b["precautions_all"] = (input, inner, zone, palette) => {
+    const s = zone.font?.size ?? 6.5;
+    const keep = input.content.precautionary.other;
+    return {
+      blocks: [
+        block(
+          inner,
+          [
+            ...precautions(input, s, false),
+            ...(keep ? [{ runs: [{ text: keep }], size: s - 0.5, spaceBefore: 3 }] : []),
+            { ...header("Conditions of sale", palette, s), spaceBefore: 8 },
+            {
+              runs: [{ text: input.content.warranty_text ?? SI("Conditions of sale") }],
+              size: s - 0.3,
+              leading: 1.15,
+            },
+          ],
+          palette["ink"] ?? NEAR_BLACK,
+        ),
+      ],
+    };
+  };
+
+  /** tall side panel: product information, directions and rates in one column */
+  b["info_directions_rates"] = (input, inner, zone, palette) => {
+    const s = zone.font?.size ?? 7.5;
+    return {
+      blocks: [
+        block(
+          inner,
+          [
+            { ...header("Product information", palette, s), spaceBefore: 0 },
+            { runs: [{ text: description(input) }], size: s + 0.5, leading: 1.3, spaceAfter: 2 },
+            { ...header("Directions for use", palette, s), spaceBefore: 8 },
+            { runs: [{ text: directionsText(input) }], size: s, leading: 1.3, spaceAfter: 2 },
+            { ...header("Application rates", palette, s), spaceBefore: 8 },
+            ...ratesParas(input, s - 0.5),
+          ],
+          palette["ink"] ?? NEAR_BLACK,
+        ),
+      ],
+    };
+  };
+
   const netBox =
     (colorKey: string): Builder =>
     (input, inner, zone, palette) => {
       const s = zone.font?.size ?? 8;
       const net = netWeightLbs(input.content.weight_per_gallon_lbs, input.jugSizeGal);
       const contents =
-        input.front?.netContents ??
+        input.copy?.netContents ??
         (input.jugSizeGal != null
           ? `${fmt(input.jugSizeGal)} gal (${(input.jugSizeGal * 3.78541).toFixed(2)} L)`
           : "");
@@ -686,13 +745,21 @@ function makeBuilders(style: HeaderStyle): Record<string, Builder> {
   return b;
 }
 
-const TEMPLATES: Record<SquatDesign, { template: Template; style: HeaderStyle }> = {
-  bands: { template: bandsTemplate as Template, style: "pill" },
-  panel: { template: panelTemplate as Template, style: "accent" },
-  cards: { template: cardsTemplate as Template, style: "primary" },
+const STYLE: Record<Design, HeaderStyle> = { bands: "pill", panel: "accent", cards: "primary" };
+const TEMPLATES: Record<Shape, Record<Design, Template>> = {
+  squat: {
+    bands: squatBands as Template,
+    panel: squatPanel as Template,
+    cards: squatCards as Template,
+  },
+  tall: {
+    bands: tallBands as Template,
+    panel: tallPanel as Template,
+    cards: tallCards as Template,
+  },
 };
 
-export function resolveSquatDesign(input: LabelInput, design: SquatDesign): ResolvedLabel {
+export function resolveDesign(input: LabelInput, shape: Shape, design: Design): ResolvedLabel {
   const { palette: base, warnings } = partnerPalette(input);
   if (input.content.status !== "approved" && !input.mock)
     warnings.unshift(
@@ -741,6 +808,11 @@ export function resolveSquatDesign(input: LabelInput, design: SquatDesign): Reso
   if (design === "panel")
     palette["accentOnPanel"] = check(A, P, AA_LARGE, "Grade on the side panel");
   if (design === "cards") palette["nameText"] = check(P, WHITE, AA_LARGE, "Product name");
-  const { template, style } = TEMPLATES[design];
-  return resolveLabel(template, input, makeBuilders(style), palette, warnings);
+  return resolveLabel(
+    TEMPLATES[shape][design],
+    input,
+    makeBuilders(STYLE[design]),
+    palette,
+    warnings,
+  );
 }

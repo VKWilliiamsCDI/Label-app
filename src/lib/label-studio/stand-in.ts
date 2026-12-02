@@ -1,5 +1,5 @@
 import type { Product } from "@/data/products";
-import type { FrontCopy } from "./engine";
+import type { LabelCopy } from "./engine";
 import { draftFromProduct } from "./seed";
 import type { LabelContent, Partner } from "./types";
 
@@ -49,22 +49,12 @@ const TYPE_WORDS: Record<string, string> = {
   adjuvant: "Spray Adjuvant",
 };
 
-export function defaultFront(p: Product, content: LabelContent): FrontCopy {
+/** Default claims for the chips / line under the name; editable per label. */
+export function defaultCopy(p: Product, content: LabelContent): LabelCopy {
   const liquid = (p.form ?? "liquid") === "liquid";
   const nForms = content.guaranteed_analysis.rows.find((r) => r.symbol === "N")?.children ?? [];
   const slow = nForms.some((c) => c.form.startsWith("Other Water Soluble"));
   return {
-    tagline: "More nutrition. Bigger results.",
-    productType: TYPE_WORDS[p.type] ?? (liquid ? "Liquid Fertilizer" : "Fertilizer"),
-    secondaryClaim: slow ? "Controlled-release nitrogen" : "",
-    benefits: [
-      { icon: "sprout", line1: "Faster", line2: "green-up" },
-      { icon: "droplets", line1: "Easy to apply", line2: "through any sprayer" },
-      { icon: "leaf", line1: "Healthier", line2: "plants" },
-      { icon: "trending-up", line1: "Bigger", line2: "results" },
-    ],
-    headline: "Feed the plot. Grow the results.",
-    madeInUsa: true,
     claims: [
       TYPE_WORDS[p.type] ?? (liquid ? "Liquid fertilizer" : "Fertilizer"),
       ...(slow ? ["Slow-release nitrogen"] : []),

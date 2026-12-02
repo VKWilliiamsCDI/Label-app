@@ -13,15 +13,10 @@ export const PRINT = {
   minRegulatoryPt: 6,
   /** logos under this at placed size get a warning (not a block) */
   minLogoPpi: 300,
-  /**
-   * UPC-A: GS1 nominal (100%) symbol is 1.469 in × 1.02 in including quiet zones.
-   * 80% is the usual floor. Awaiting Matt's minimum + quiet zone.
-   */
-  barcode: { magnification: 0.8, quietZoneModules: 9 },
 } as const;
 
 export interface FormatSpec {
-  id: "tall-front" | "tall-back" | "squat";
+  id: "tall" | "squat";
   label: string;
   trimW: number;
   trimH: number;
@@ -29,17 +24,10 @@ export interface FormatSpec {
 }
 
 export const FORMATS: Record<FormatSpec["id"], FormatSpec> = {
-  // Plot Twist Plant Juice proofs PN 105784 / 105785, Semigloss 720
-  "tall-front": {
-    id: "tall-front",
-    label: "Tall front",
-    trimW: 7,
-    trimH: 6.75,
-    cornerRadius: 0.125,
-  },
-  "tall-back": { id: "tall-back", label: "Tall back", trimW: 7, trimH: 6.75, cornerRadius: 0.125 },
-  // CEIA Green Up, version 05 12.2026 — confirm against dieline
-  squat: { id: "squat", label: "Squat wrap", trimW: 11, trimH: 5.5, cornerRadius: 0.125 },
+  // one label on the tall jug; same trim as the Plot Twist proofs (PN 105784/105785)
+  tall: { id: "tall", label: "Tall", trimW: 7, trimH: 6.75, cornerRadius: 0.125 },
+  // wraparound on the squat jug — confirm against dieline
+  squat: { id: "squat", label: "Squat", trimW: 11, trimH: 5.5, cornerRadius: 0.125 },
 };
 
 /** CDI house info (MANUFACTURED BY block on squat labels). */

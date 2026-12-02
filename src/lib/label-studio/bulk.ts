@@ -1,7 +1,7 @@
 import { PRODUCTS, type Product } from "@/data/products";
 import { normHeader, parseCsv, toCsv } from "./csv";
 import type { LabelSpec } from "./make-label";
-import type { SquatDesign } from "./builders/squat-designs";
+import type { Design } from "./builders/designs";
 import { suggestPrimaryAccent, type ImageInfo } from "./palette-from-image";
 
 /**
@@ -30,16 +30,7 @@ const ALIASES: Record<string, string[]> = {
   design: ["design", "squat_design", "layout", "style", "template"],
   claims: ["claims", "chips", "badges"],
   jug_gal: ["jug_gal", "jug_size", "jug_size_gal", "jug", "gallons", "gal"],
-  upc: ["upc", "upc_a", "barcode"],
   logo: ["logo", "logo_file", "logo_path", "logo_filename", "logo_png", "file", "filename"],
-  street: ["street", "address", "address_1", "street_address"],
-  city: ["city", "city_line", "city_state_zip", "address_2"],
-  phone: ["phone", "telephone"],
-  website: ["website", "url", "site", "web"],
-  tagline: ["tagline"],
-  headline: ["headline"],
-  product_type: ["product_type", "type"],
-  secondary_claim: ["secondary_claim", "claim"],
   sample: ["sample", "mock", "sample_mode"],
 };
 
@@ -52,14 +43,7 @@ export const TEMPLATE_COLUMNS = [
   "format",
   "design",
   "jug_gal",
-  "upc",
   "logo",
-  "street",
-  "city",
-  "phone",
-  "website",
-  "tagline",
-  "headline",
   "claims",
   "sample",
 ];
@@ -73,12 +57,10 @@ export function templateCsv(): string {
       primary: "#7A1E30",
       accent: "#E8A824",
       format: "tall",
+      design: "bands",
       jug_gal: "2.5",
       logo: "merit.png",
-      street: "100 Farm Rd",
-      city: "Valdosta, GA 31601",
-      phone: "555-0100",
-      website: "meritseed.example",
+      claims: "Liquid fertilizer | Slow-release N",
       sample: "no",
     },
     {
@@ -90,7 +72,6 @@ export function templateCsv(): string {
       format: "squat",
       design: "cards",
       jug_gal: "2.5",
-      upc: "012345678905",
       logo: "plot-twist.png",
       claims: "Foliar feed | Slow-release N | Made for food plots",
       sample: "yes",
@@ -144,13 +125,13 @@ const yes = (v: string) => /^(1|y|yes|true|x|sample|mock)$/i.test(v.trim());
 export interface BulkDefaults {
   product: Product;
   format: "tall" | "squat";
-  design: SquatDesign;
+  design: Design;
   jugGal: number | null;
   mock: boolean;
 }
 
 /** "2" / "bands" / "header bands", "3" / "panel", "4" / "cards" */
-export function designOf(text: string): SquatDesign | null {
+export function designOf(text: string): Design | null {
   const t = text.trim().toLowerCase();
   if (!t) return null;
   if (/^2\b|band|header/.test(t)) return "bands";
@@ -268,35 +249,22 @@ export function buildRows(
         : {
             product,
             labelName: get("label_name") || product.name,
-            partner: {
-              name: partner,
-              primary,
-              accent: accent ?? primary,
-              street: get("street"),
-              cityLine: get("city"),
-              phone: get("phone"),
-              website: get("website"),
-            },
+            partner: { name: partner, primary, accent: accent ?? primary },
             logo,
             format,
             design,
             jugGal,
-            upc: get("upc"),
             mock: sampleText ? yes(sampleText) : defaults.mock,
-            front: {
-              ...(get("tagline") ? { tagline: get("tagline") } : {}),
-              ...(get("headline") ? { headline: get("headline") } : {}),
-              ...(get("product_type") ? { productType: get("product_type") } : {}),
-              ...(get("secondary_claim") ? { secondaryClaim: get("secondary_claim") } : {}),
-              ...(get("claims")
-                ? {
+            ...(get("claims")
+              ? {
+                  copy: {
                     claims: get("claims")
                       .split(/[|;,]/)
                       .map((c) => c.trim())
                       .filter(Boolean),
-                  }
-                : {}),
-            },
+                  },
+                }
+              : {}),
           };
     return {
       line: i + 2,

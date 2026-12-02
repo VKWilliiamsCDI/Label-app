@@ -8,11 +8,11 @@ import {
   type BulkRow,
   type ParsedCsv,
 } from "@/lib/label-studio/bulk";
-import { SQUAT_DESIGNS, type SquatDesign } from "@/lib/label-studio/builders/squat-designs";
+import { DESIGNS, type Design } from "@/lib/label-studio/builders/designs";
 import { labelsToPdf } from "@/lib/label-studio/export-pdf";
-import { inputFor, resolveFor, slug } from "@/lib/label-studio/make-label";
+import { inputFor, pdfName, resolveSpec } from "@/lib/label-studio/make-label";
 import { analyzeImage, readAsDataUrl, type ImageInfo } from "@/lib/label-studio/palette-from-image";
-import type { SaveFile } from "./Builder";
+import { saveErrorMessage, type SaveFile } from "./Builder";
 import { LabelPreview } from "./LabelPreview";
 
 /**
@@ -24,18 +24,6 @@ const DEFAULT_PRODUCT = PRODUCTS.find((p) => p.id === "dz-18-3-6") ?? (PRODUCTS[
 const OVERLAYS = { bleed: false, trim: true, safe: false, zones: false };
 const MAX_ROWS = 300;
 
-const errMessage = (e: unknown) => {
-  const code = (e as { code?: string } | null)?.code;
-  if (code === "declined") return "Download cancelled.";
-  if (code === "host_unavailable")
-    return "This app can't save files. Open the page in a browser or on a computer.";
-  if (code === "rate_limited")
-    return "A save is already waiting for you. Finish it, then try again.";
-  return e instanceof Error
-    ? e.message
-    : ((e as { message?: string } | null)?.message ?? String(e));
-};
-
 export function BulkBuilder({ saveFile }: { saveFile: SaveFile }) {
   const [csvName, setCsvName] = useState("");
   const [csv, setCsv] = useState<ParsedCsv | null>(null);
@@ -44,7 +32,7 @@ export function BulkBuilder({ saveFile }: { saveFile: SaveFile }) {
   const [logoErr, setLogoErr] = useState("");
   const [productId, setProductId] = useState(DEFAULT_PRODUCT.id);
   const [format, setFormat] = useState<"tall" | "squat">("tall");
-  const [design, setDesign] = useState<SquatDesign>("bands");
+  const [design, setDesign] = useState<Design>("bands");
   const [jugGal, setJugGal] = useState("2.5");
   const [mock, setMock] = useState(false);
   const [selected, setSelected] = useState(0);
@@ -69,7 +57,12 @@ export function BulkBuilder({ saveFile }: { saveFile: SaveFile }) {
   const preview = useMemo(() => {
     if (!current?.spec) return [];
     try {
-      return resolveFor(current.spec.format, inputFor(current.spec), current.spec.design);
+      return [
+        {
+          title: current.spec.format === "tall" ? "Tall" : "Squat",
+          label: resolveSpec(current.spec),
+        },
+      ];
     } catch {
       return [];
     }
@@ -116,16 +109,12 @@ export function BulkBuilder({ saveFile }: { saveFile: SaveFile }) {
     if (!row.spec) throw new Error(`Row ${row.line} has errors.`);
     const input = inputFor(row.spec);
     const draft = input.content.status !== "approved" && !input.mock;
-    const labels = resolveFor(row.spec.format, input, row.spec.design).map((l) => l.label);
-    const bytes = await labelsToPdf(labels, {
+    const bytes = await labelsToPdf([resolveSpec(row.spec)], {
       cutPath: true,
       draftWatermark: draft,
       title: `${row.partner} ${input.productName}`,
     });
-    return {
-      bytes,
-      name: `${slug(row.partner)}-${slug(input.productName)}-${row.spec.format === "squat" ? `squat-${row.spec.design ?? "bands"}` : "tall"}${draft ? "-draft" : ""}.pdf`,
-    };
+    return { bytes, name: pdfName(row.spec, draft) };
   }
 
   async function downloadOne(asZip: boolean) {
@@ -165,7 +154,7 @@ export function BulkBuilder({ saveFile }: { saveFile: SaveFile }) {
         });
       }
     } catch (e) {
-      setStatus({ kind: "err", text: errMessage(e) });
+      setStatus({ kind: "err", text: saveErrorMessage(e) });
     }
   }
 
@@ -177,7 +166,7 @@ export function BulkBuilder({ saveFile }: { saveFile: SaveFile }) {
         "text/csv",
       );
     } catch (e) {
-      setStatus({ kind: "err", text: errMessage(e) });
+      setStatus({ kind: "err", text: saveErrorMessage(e) });
     }
   }
 
@@ -215,9 +204,9 @@ export function BulkBuilder({ saveFile }: { saveFile: SaveFile }) {
             <p className="lsb-hint">
               {TEMPLATE_COLUMNS.join(", ")}. <b>product</b> takes the id or brand + name ("Heron
               18-3-6"); <b>primary</b>/<b>accent</b> take hex codes (blank = from the logo);{" "}
-              <b>format</b> is tall or squat; <b>design</b> (squat) is bands, panel or cards (2, 3,
-              4); <b>claims</b> are separated by |; <b>logo</b> is the file name of a logo you
-              upload in step 2; <b>sample</b> is yes or no.
+              <b>format</b> is tall or squat; <b>design</b> is bands, panel or cards (2, 3, 4);{" "}
+              <b>claims</b> are separated by |; <b>logo</b> is the file name of a logo you upload in
+              step 2; <b>sample</b> is yes or no.
             </p>
           </details>
         </section>
@@ -261,8 +250,8 @@ export function BulkBuilder({ saveFile }: { saveFile: SaveFile }) {
           >
             {(
               [
-                ["tall", "Tall", "Front + back"],
-                ["squat", "Squat", "Wraparound"],
+                ["tall", "Tall", "7 × 6.75 in"],
+                ["squat", "Squat", "11 × 5.5 in"],
               ] as const
             ).map(([id, name, sub]) => (
               <button
@@ -277,13 +266,13 @@ export function BulkBuilder({ saveFile }: { saveFile: SaveFile }) {
               </button>
             ))}
           </div>
-          <label id="lsb-bulk-design-label">Squat design (rows that don't say)</label>
+          <label id="lsb-bulk-design-label">Design (rows that don't say)</label>
           <div
             className="lsb-seg lsb-seg3"
             role="radiogroup"
             aria-labelledby="lsb-bulk-design-label"
           >
-            {SQUAT_DESIGNS.map((d) => (
+            {DESIGNS.map((d) => (
               <button
                 key={d.id}
                 type="button"
@@ -373,9 +362,7 @@ export function BulkBuilder({ saveFile }: { saveFile: SaveFile }) {
                     <td>{r.spec ? `${r.spec.labelName} · ${r.spec.product.brand}` : "—"}</td>
                     <td>
                       {r.spec
-                        ? r.spec.format === "squat"
-                          ? `squat · ${SQUAT_DESIGNS.find((d) => d.id === r.spec?.design)?.name ?? ""}`
-                          : "tall"
+                        ? `${r.spec.format} · ${DESIGNS.find((d) => d.id === r.spec?.design)?.name ?? ""}`
                         : "—"}
                     </td>
                     <td>

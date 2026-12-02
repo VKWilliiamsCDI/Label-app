@@ -1,6 +1,6 @@
 import { FORMATS, PRINT, type FormatSpec } from "./print-config";
 import { fitBlocks, measure, type TextBlock } from "./text";
-import type { Benefit, LabelContent, Partner } from "./types";
+import type { LabelContent, Partner } from "./types";
 
 /**
  * The resolved layout: one object, in inches from the top-left of TRIM, that
@@ -88,34 +88,20 @@ export interface LabelInput {
   partner: Partner;
   /** the partner's product name; replaces {product_name} in the directions */
   productName: string;
-  upc: string | null;
   jugSizeGal: number | null;
   logo: { href: string; pxW: number; pxH: number } | null;
   mock: boolean;
-  /** marketing copy for the tall front (label_jobs); not compliance text */
-  front?: FrontCopy;
+  /** marketing copy around the name (label_jobs); not compliance text */
+  copy?: LabelCopy;
 }
 
-export interface FrontCopy {
-  /** top band, right of the logo: "More nutrition. Bigger results." */
-  tagline: string;
+export interface LabelCopy {
   /** "18-3-6"; defaults to N-P-K from the guaranteed analysis */
   analysisLine?: string;
-  /** "Liquid Fertilizer" */
-  productType: string;
-  /** right of the analysis line: "Controlled-release nitrogen" */
-  secondaryClaim?: string;
-  /** exactly four are drawn */
-  benefits: Benefit[];
-  /** bottom band, large */
-  headline: string;
-  /** under the headline; defaults to label_content.coverage_per_unit */
-  coverageLine?: string;
-  /** "2.5 GAL (9.46 L)"; defaults from the jug size */
-  netContents?: string;
-  /** short claims for the squat designs' chips / subline, e.g. "Foliar potassium", "Near 6.5 pH" */
+  /** short claims for the chips / line under the name, e.g. "Foliar potassium", "Near 6.5 pH" */
   claims?: string[];
-  madeInUsa: boolean;
+  /** "2.5 gal (9.46 L)"; defaults from the jug size */
+  netContents?: string;
 }
 
 /** Colors decided once per label (partner colors after contrast checks). */

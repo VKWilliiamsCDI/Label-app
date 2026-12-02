@@ -1,65 +1,50 @@
 import type { Product } from "@/data/products";
-import { resolveSquatDesign, type SquatDesign } from "./builders/squat-designs";
-import { resolveTallBack } from "./builders/tall-back";
-import { npkFromGa, resolveTallFront } from "./builders/tall-front";
-import type { FrontCopy, LabelInput, ResolvedLabel } from "./engine";
+import { resolveDesign, type Design, type Shape } from "./builders/designs";
+import type { LabelCopy, LabelInput, ResolvedLabel } from "./engine";
 import type { ImageInfo } from "./palette-from-image";
-import { contentForProduct, defaultFront, partnerFromForm } from "./stand-in";
-import { upcAValid } from "./types";
+import { contentForProduct, defaultCopy, partnerFromForm } from "./stand-in";
+import type { LabelContent } from "./types";
 
-/** Everything needed to make one partner's label (tall = front + back). */
+/** Everything needed to make one partner's label. */
 export interface LabelSpec {
   product: Product;
   /** name printed on the label; defaults to the CDI product name */
   labelName?: string;
-  partner: {
-    name: string;
-    primary: string;
-    accent: string;
-    street?: string;
-    cityLine?: string;
-    phone?: string;
-    website?: string;
-  };
+  partner: { name: string; primary: string; accent: string };
   logo: ImageInfo | null;
-  format: "tall" | "squat";
-  /** squat layout (ignored for tall) */
-  design?: SquatDesign;
+  format: Shape;
+  design: Design;
   jugGal: number | null;
-  upc?: string;
   mock: boolean;
-  front?: Partial<FrontCopy>;
+  copy?: LabelCopy;
+}
+
+/** "18-3-6" from the Total N / P2O5 / K2O rows. */
+export function npkFromGa(content: LabelContent): string | null {
+  const rows = content.guaranteed_analysis.rows;
+  const find = (sym: string) => rows.find((r) => r.symbol === sym)?.percent ?? 0;
+  const [n, p, k] = [find("N"), find("P2O5"), find("K2O")];
+  const f = (v: number) => String(Math.round(v * 100) / 100);
+  return n || p || k ? `${f(n)}-${f(p)}-${f(k)}` : null;
 }
 
 export function inputFor(spec: LabelSpec): LabelInput {
   const content = contentForProduct(spec.product);
-  const upc = (spec.upc ?? "").replace(/\D/g, "");
-  const front = { ...defaultFront(spec.product, content), ...spec.front };
-  const input: LabelInput = {
+  const copy: LabelCopy = { ...defaultCopy(spec.product, content), ...spec.copy };
+  if (!copy.analysisLine) copy.analysisLine = npkFromGa(content) ?? "";
+  return {
     content,
     partner: partnerFromForm({ ...spec.partner, logoIsLight: spec.logo?.light ?? false }),
     productName: spec.labelName?.trim() || spec.product.name,
-    upc: upc && upcAValid(upc) ? upc : null,
     jugSizeGal: spec.jugGal,
     logo: spec.logo ? { href: spec.logo.href, pxW: spec.logo.pxW, pxH: spec.logo.pxH } : null,
     mock: spec.mock,
-    front,
+    copy,
   };
-  if (!front.analysisLine) input.front = { ...front, analysisLine: npkFromGa(input) ?? "" };
-  return input;
 }
 
-export function resolveFor(
-  format: "tall" | "squat",
-  input: LabelInput,
-  design: SquatDesign = "bands",
-): { title: string; label: ResolvedLabel }[] {
-  return format === "tall"
-    ? [
-        { title: "Front", label: resolveTallFront(input) },
-        { title: "Back", label: resolveTallBack(input) },
-      ]
-    : [{ title: "Wraparound", label: resolveSquatDesign(input, design) }];
+export function resolveSpec(spec: LabelSpec): ResolvedLabel {
+  return resolveDesign(inputFor(spec), spec.format, spec.design);
 }
 
 export const slug = (s: string) =>
@@ -67,3 +52,9 @@ export const slug = (s: string) =>
     .toLowerCase()
     .replace(/[^a-z0-9]+/g, "-")
     .replace(/^-|-$/g, "");
+
+/** file name for a label's PDF */
+export function pdfName(spec: LabelSpec, draft: boolean) {
+  const name = spec.labelName?.trim() || spec.product.name;
+  return `${slug(spec.partner.name || "partner")}-${slug(name)}-${spec.format}-${spec.design}${draft ? "-draft" : ""}.pdf`;
+}

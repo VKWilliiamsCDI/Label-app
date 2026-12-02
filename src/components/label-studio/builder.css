@@ -234,17 +234,6 @@
   font-size: 13px;
   margin-bottom: 4px;
 }
-.lsb-benefit {
-  display: grid;
-  grid-template-columns: 110px minmax(0, 1fr) minmax(0, 1fr);
-  gap: 6px;
-  margin-bottom: 6px;
-}
-.lsb-benefit select,
-.lsb-benefit input {
-  font-size: 14px !important;
-  padding: 6px 8px !important;
-}
 .lsb-out {
   display: grid;
   gap: 10px;
@@ -292,8 +281,11 @@
   border-radius: 12px;
   padding: 14px;
 }
-.lsb-sheets.lsb-tall {
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+/* the tall label is nearly square: keep it to a readable size */
+.lsb-sheets.lsb-tall figure {
+  max-width: 760px;
+  margin: 0 auto;
+  width: 100%;
 }
 .lsb-sheets figure {
   margin: 0;
@@ -333,17 +325,6 @@
   padding: 7px 10px;
   font-size: 13px;
   line-height: 1.4;
-}
-@media (max-width: 640px) {
-  .lsb-sheets.lsb-tall {
-    grid-template-columns: minmax(0, 1fr);
-  }
-  .lsb-benefit {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  }
-  .lsb-benefit select {
-    grid-column: 1 / -1;
-  }
 }
 
 /* mode tabs + bulk table */

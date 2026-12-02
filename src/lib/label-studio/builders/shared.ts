@@ -1,52 +1,40 @@
-import { PANEL_DARK, WHITE, NEAR_BLACK, isHex, luminance, readable, textOn } from "../color";
+import { WHITE, NEAR_BLACK, isHex, luminance, textOn } from "../color";
 import type { Builder, LabelInput, Palette } from "../engine";
 import { PRINT } from "../print-config";
-import type { Para } from "../text";
 
 /** Builders and colors used by more than one template. */
 
-/** Partner colors after contrast checks; every template starts from this. */
+/** Pending compliance's approval of the wording. */
+export const MOCK_STAMP = "SAMPLE — NOT FOR SALE — NO GUARANTEED ANALYSIS";
+
+/** Fill in {product_name} with the partner's product name — never CDI's. */
+export function substituteName(text: string, name: string) {
+  return text.replace(/\{product_name\}/g, name);
+}
+
+/** The partner's two colors, checked; every design starts from this. */
 export function partnerPalette(input: LabelInput): { palette: Palette; warnings: string[] } {
   const warnings: string[] = [];
   const { partner } = input;
   let primary = partner.primary_hex ?? "";
   if (!isHex(primary)) {
-    warnings.push(`${partner.name} has no primary color; using near-black.`);
+    warnings.push(`${partner.name} has no main color; using near-black.`);
     primary = "#2B2B2B";
   }
-  const accentRaw = isHex(partner.accent_hex) ? partner.accent_hex : primary;
-  const accentOnDark = readable(accentRaw, PANEL_DARK, "Accent text on the dark panel");
-  if (accentOnDark.warning) warnings.push(accentOnDark.warning);
-  const band = primary;
+  const accent = isHex(partner.accent_hex) ? partner.accent_hex : primary;
   return {
     palette: {
       primary,
-      accent: accentRaw,
-      accentOnDark: accentOnDark.color,
-      panel_dark: PANEL_DARK,
+      accent,
       white: WHITE,
-      band,
-      bandText: textOn(band),
-      gaHeaderText: textOn(primary),
+      band: primary,
+      bandText: textOn(primary),
       ink: NEAR_BLACK,
-      stamp: textOn(band),
+      stamp: NEAR_BLACK,
     },
     warnings,
   };
 }
-
-export const lead = (
-  label: string,
-  body: string | null | undefined,
-  leadColor: string,
-  size: number,
-  extra: Partial<Para> = {},
-): Para => ({
-  runs: [{ text: `${label} `, bold: true, color: leadColor }, { text: body ?? "" }],
-  size,
-  spaceAfter: 3,
-  ...extra,
-});
 
 export const partnerLogo: Builder = (input, inner, _zone, palette) => {
   const band = palette["band"] ?? WHITE;
