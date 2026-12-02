@@ -1,0 +1,44 @@
+{
+ "nothaz": false,
+ "sig": "WARNING",
+ "haz": [
+  "Causes severe skin burns and serious eye damage.",
+  "May be Corrosive to Metals.",
+  "Harmful if Swallowed."
+ ],
+ "ghs": [
+  "GHS07",
+  "GHS05"
+ ],
+ "prev": "Wash thoroughly after handling. Wear protective gloves, protective clothing, chemical splash proof goggles and face shield. Do not breathe vapors, mists or sprays. Wash thoroughly after handling. Use only outdoors or in a well-ventilated area. Avoid breathing mists/vapors/sprays.",
+ "skin": "Take off immediately all contaminated clothing. Rinse skin with water/shower. Wash contaminated clothing before reuse. Immediately call doctor.",
+ "eyes": "Rinse cautiously with water for several minutes. Remove contact lenses, if present and easy to do. Continue rinsing. Immediately call doctor.",
+ "inhale": "Remove person to fresh air and keep comfortable for breathing. Immediately call doctor.",
+ "swallow": "Rinse mouth, drink 2 glasses of water. Do NOT induce vomiting. Immediately call doctor or poison center. Absorb spillage to prevent material damage.",
+ "stor": "Store locked up. Store in corrosive resistant container (polyethylene, polypropylene, fiberglass, see Section 7 of SDS).",
+ "disp": "Dispose of contents/containers in accordance with local/regional/national regulations (See Section 13 of SDS).",
+ "keep": "KEEP OUT OF REACH OF CHILDREN AND PETS. Do not drink. Do not contaminate feed, seed or water supplies. Read SDS.",
+ "rates": [
+  {
+   "h": "Soil",
+   "b": "{product_name} should be applied at 24-32 fluid ounces per acre."
+  },
+  {
+   "h": "Foliar",
+   "b": "{product_name} should be applied at 16 fluid ounces per acre. Apply weekly as needed."
+  },
+  {
+   "h": "Injection (1:100)",
+   "b": "{product_name} should be applied at 1 fluid ounce per gallon. Application should occur weekly (78 ppm)."
+  },
+  {
+   "h": "Drip Irrigation",
+   "b": "{product_name} should be applied at 0.10 fluid ounces per 1,000 square feet. Applications should occur weekly."
+  },
+  {
+   "h": "Pump-Up Sprayer",
+   "b": "Mix 2 fluid ounces of {product_name} per gallon of water and spray a light mist over foliage from 3 feet away. Apply weekly as needed."
+  }
+ ],
+ "note": "Corrosive (severe burns) statements printed with signal word Warning; DANGER would normally apply. Compliance should confirm."
+}

@@ -1,0 +1,37 @@
+{
+ "sig": "DANGER",
+ "haz": [
+  "Causes severe skin burns and eye damage.",
+  "May be corrosive to metals.",
+  "May cause damage to central nervous system through prolonged or repeat exposure."
+ ],
+ "ghs": [
+  "GHS05",
+  "GHS08"
+ ],
+ "prev": "Wear protective gloves, chemical splash proof goggles, and face protection. Do not breathe vapors, mists or sprays. Use only outdoors or in a well-ventilated area. Wash thoroughly after use. Keep in original container.",
+ "swallow": "Rinse mouth, Do NOT induce vomiting. Immediately call doctor.",
+ "skin": "Take off immediately all contaminated clothing. Rinse skin with water/shower. Wash contaminated clothing before reuse. Immediately call doctor.",
+ "inhale": "Remove person to fresh air and keep comfortable for breathing. Immediately call doctor.",
+ "eyes": "Rinse cautiously with water for several minutes. Remove contact lenses, if present and easy to do. Continue rinsing. Immediately call doctor.",
+ "resp": "Get medical advice/attention if you feel unwell. Absorb spillage to prevent material damage.",
+ "stor": "Store locked up. Store in a well-ventilated place. Keep container tightly closed. Store in corrosive resistant container (e.g. polypropylene, polyethylene, fiberglass, See Section 7 of SDS). Store above 32°F.",
+ "disp": "Dispose of contents/containers in accordance with local/regional/national regulations (See Section 13 of SDS). Containers may be triple rinsed and offered for recycling.",
+ "keep": "Keep out of reach of children.",
+ "nothaz": false,
+ "use": "{product_name} should be applied in adequate water for coverage during periods when plants or grass are growing rapidly. If added to the spray tank first, it will aid in lowering the water pH. Check the compatibilities of untried chemical mixes. The addition of a non-ionic surfactant and/or urea nitrogen will aid in uptake.",
+ "rates": [
+  {
+   "h": "Turf",
+   "b": "Apply 1 to 3 ounces per 1000 sq. ft. in enough water for adequate coverage. Repeat applications every 3 to 5 days or as needed."
+  },
+  {
+   "h": "Greens",
+   "b": "Apply 1 to 3 ounces per 1000 sq. ft. in enough water for good coverage. Repeat application every 3 to 5 days or as needed."
+  },
+  {
+   "h": "Ornamentals and Foliage Plants",
+   "b": "Apply 1 qt. per 100 gallons of water as a drench or foliar application. Wet to run off and repeat as needed."
+  }
+ ]
+}

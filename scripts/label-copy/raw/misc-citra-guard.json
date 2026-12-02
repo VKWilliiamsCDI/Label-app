@@ -1,0 +1,32 @@
+{
+ "sig": "DANGER",
+ "haz": [
+  "May intensify fire; oxidizer.",
+  "Causes severe skin burns and eye damage.",
+  "May be corrosive to metals.",
+  "May cause damage to central nervous system and lungs through prolonged or repeat exposure."
+ ],
+ "ghs": [
+  "GHS03",
+  "GHS05",
+  "GHS08"
+ ],
+ "prev": "Keep away from heat. Keep/Store away from clothing and combustible materials. Take any precaution to avoid mixing with combustibles. Wear protective gloves, chemical splash proof goggles and face protection. Do not breathe vapors, mists or sprays. Use only in a well-ventilated area. Wash thoroughly after use. Do not eat/drink/smoke when using this product. Keep in original container.",
+ "swallow": "Rinse mouth, Do NOT induce vomiting. Immediately call doctor.",
+ "skin": "Take off immediately all contaminated clothing. Rinse skin with water/shower. Wash contaminated clothing before reuse. Immediately call doctor.",
+ "inhale": "Remove person to fresh air and keep comfortable for breathing. Immediately call doctor.",
+ "eyes": "Rinse cautiously with water for several minutes. Remove contact lenses, if present and easy to do. Continue rinsing. Immediately call doctor.",
+ "resp": "Get medical advice/attention if you feel unwell. Absorb spillage to prevent material damage.",
+ "stor": "Store locked up. Store in a well-ventilated place. Keep container tightly closed. Store in corrosive resistant container (polyethylene, polypropylene - See Section 7 of SDS). Store above 32°F.",
+ "disp": "Dispose of contents/containers in accordance with local/regional/national regulations (See Section 13 of SDS). Containers may be triple rinsed and offered for recycling.",
+ "keep": "Keep away from children. Do not drink. Do not contaminate feed, seed or water supplies. Avoid spraying on concrete surfaces as staining may occur.",
+ "nothaz": false,
+ "dir": "{product_name} should be applied at 1 to 2 quarts per application in 100 gallons of water per acre. Aerial application: Apply 1 quart per acre in 5 to 10 gallons of water. {product_name} will aid in lowering pH of irrigation water. If added to the spray tank first, it will aid in lowering the water pH. A jar test to check the compatibilities of unfamiliar or new combinations should be performed prior to mixing and application. The addition of a non-ionic surfactant will aid in surface coverage which will help leaf absorption.",
+ "rates": [
+  {
+   "h": "Citrus Trees",
+   "b": "Apply 1/2 gallon per acre through irrigation. Can be applied with herbicide for ground application or fertilizer application."
+  }
+ ],
+ "note": "Label is MANUFACTURED FOR: American Ag Products (Fort Myers, FL), manufactured by Chemical Dynamics."
+}

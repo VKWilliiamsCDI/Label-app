@@ -1,0 +1,49 @@
+{
+ "prev": "Wash thoroughly after handling. Use only outdoors or in a well-ventilated area. Wear chemical splash proof goggles and chemical resistant gloves.",
+ "resp": "Get medical attention/advice if you feel unwell.",
+ "swallow": "Rinse mouth, Do NOT induce vomiting. Drink 2 glasses of water.",
+ "skin": "Rinse skin with water/shower. Wash contaminated clothing separate from other laundry before reuse.",
+ "inhale": "Remove person to fresh air and keep comfortable for breathing.",
+ "eyes": "Rinse cautiously with water for several minutes. Remove contact lenses, if present and easy to do.",
+ "stor": "Keep container tightly closed when not in use. Store above 32°F.",
+ "disp": "Triple rinse empty containers and offer for recycling or dispose of in accordance with federal, state and local authorities.",
+ "keep": "Keep away from children. Do not drink. Do not contaminate feed, seed or water supplies.",
+ "nothaz": false,
+ "sig": "CAUTION",
+ "dir": "{product_name} may be used with other micronutrients, foliar fertilizers and pesticides. When mixing with pesticides, dilute {product_name} with water before adding buffering agents or pesticides. A jar test should be done prior to mixing with new or unfamiliar combinations of materials to check compatibility. Normal mixing sequence is: 1. water; 2. {product_name}, micronutrients, fertilizer; 3. pesticides.",
+ "use": "Over application or excessive use of boron, or used on crops other than those listed, can result in boron toxicity. This may cause foliar damage or serious crop injury.",
+ "rates": [
+  {
+   "h": "Foliar Application",
+   "b": "Apply in sufficient water for thorough coverage. Use at least 1 gallon of water for every pint of {product_name}. Early morning or late evening applications give best results."
+  },
+  {
+   "h": "Canola, Cotton, Flax",
+   "b": "Apply 1 to 2 quarts per acre in enough water to allow for thorough coverage but not run off. Two to three applications are recommended."
+  },
+  {
+   "h": "Corn",
+   "b": "Apply 3 to 4 applications of 1 to 2 quarts per acre in enough water to allow for thorough coverage but not run off."
+  },
+  {
+   "h": "Hops, Peanuts",
+   "b": "Apply 1 to 2 quarts per acre in enough water to cover. Repeat monthly if a Boron deficiency is a problem."
+  },
+  {
+   "h": "Soybeans, Sugarcane",
+   "b": "Apply 1 to 2 quarts per acre in enough water to allow for thorough coverage but not run off."
+  },
+  {
+   "h": "Cucumbers",
+   "b": "Apply 1 to 2 quarts per acre in enough water to allow for thorough coverage but not run off."
+  },
+  {
+   "h": "Celery, Melons",
+   "b": "Apply 1 to 2 quarts per acre in enough water to allow for thorough coverage but not run off."
+  },
+  {
+   "h": "Peppers, Tomatos, Potatoes",
+   "b": "Apply 1 to 2 quarts per acre in enough water to allow for thorough coverage but not run off."
+  }
+ ]
+}

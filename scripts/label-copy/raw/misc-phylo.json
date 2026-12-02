@@ -1,0 +1,29 @@
+{
+ "nothaz": false,
+ "sig": "WARNING",
+ "haz": [
+  "Causes skin irritation.",
+  "Causes serious eye irritation.",
+  "May be corrosive to metals."
+ ],
+ "ghs": [
+  "GHS05"
+ ],
+ "prev": "Wash thoroughly after handling. Wear protective gloves, protective clothing, chemical splash proof goggles and face protection. Keep only in original containers.",
+ "skin": "Wash with plenty of water. Take of contaminated clothing and wash before reuse. If skin irritation occurs, get medical attention.",
+ "eyes": "Rinse cautiously with water for several minutes. Remove contact lenses if present and easy to do. Continue rinsing. If eye irritation persists: Get medical attention.",
+ "swallow": "Rinse mouth. Do NOT induce vomiting. Drink large amounts of water. Call doctor or poison control center.",
+ "inhale": "Remove person to fresh air and keep comfortable for breathing. If not breathing, give artificial respiration and seek prompt medical attention. Absorb spillage to prevent material damage.",
+ "stor": "Store in corrosive resistant container such as polypropylene or polyethylene. Keep container tightly closed when not in use. (See Section 7 of SDS). Store above 32°F.",
+ "disp": "Dispose of contents/containers in accordance with local/regional/national regulations (See Section 13 of SDS). Containers may be triple rinsed and offered for recycling. Do not reuse containers.",
+ "keep": "Keep away from children. Do not contaminate feed, seed or water supplies. Use only outdoors or in a well-ventilated area.",
+ "dir": "In most instances add {product_name} in water before adding pesticides or other materials to spray tank. Variations in use conditions can result in changes in the amount of {product_name} required. If mixing order is not known use a small container and check compatibility and mixing order.",
+ "use": "{product_name} should be used with most pesticides that require a low water pH to slow down hydrolysis or breakdown of products. If water pH is kept in the 4 to 5.5 range, the half-life of most pesticides will be increased. It is a multi-purpose adjuvant that has non-ionic surfactants that make it compatible with most of today's chemicals used in custom application. It can be used with most pesticides to improve performance, by reducing surface tension and giving uniform droplet size that results in higher deposition and better coverage. The unique defoaming ability will help reduce the foaming of many agricultural chemical combinations.",
+ "rates": [
+  {
+   "h": "pH adjustment (water pH → rate → approx. resulting pH)",
+   "b": "9.0: 4 oz/100 gal → 6.4; 6 oz → 5.6. 8.0: 2 oz/100 gal → 6.2; 4 oz → 5.6. 7.4: 1 oz/100 gal → 6.4; 2 oz → 5.8; 3 oz → 4.9; 4 oz → 4.5. 6.4: 1 oz/100 gal → 5.8; 2 oz → 5.2; 3 oz → 4.8; 3 oz → 4.2."
+  }
+ ],
+ "note": "pH table's last row repeats 3 oz for pH 6.4 (4.8 and 4.2) as printed; likely 4 oz for 4.2."
+}

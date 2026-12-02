@@ -1,0 +1,37 @@
+{
+ "nothaz": false,
+ "sig": "WARNING",
+ "haz": [
+  "Causes skin and serious eye irritation.",
+  "May Cause respiratory irritation.",
+  "May cause damage to central nervous system through prolonged or repeat exposure."
+ ],
+ "ghs": [
+  "GHS07",
+  "GHS08"
+ ],
+ "prev": "Do not breathe vapors, mists or sprays. Wash thoroughly after handling. Wear protective gloves, protective clothing, chemical splash proof goggles, and face protection. Use only outdoors or in a well-ventilated area. Keep in original container.",
+ "resp": "Get medical attention/advice if you feel unwell.",
+ "eyes": "Rinse cautiously with water for several minutes. Remove contact lenses, if present and easy to do. Continue rinsing. If eye irritation persists, get medical attention.",
+ "swallow": "Rinse mouth, Drink large amounts of water. Do NOT induce vomiting. Immediately call doctor or poison center.",
+ "skin": "Wash with plenty of water. Take off contaminated clothing and wash before reuse. If skin irritation occurs, get medical attention.",
+ "inhale": "Remove person to fresh air and keep comfortable for breathing. Call poison control or doctor if you feel unwell.",
+ "stor": "Keep container tightly closed when not in use. Store in corrosive resistant container (polyethylene, polypropylene, fiberglass, or 316 stainless steel).",
+ "disp": "Dispose of contents/containers in accordance with local/regional/national regulations (See Section 13 of SDS). Containers may be triple rinsed and offered for recycling.",
+ "keep": "Keep away from children. Do not drink. Do not contaminate feed, seed or water. Read SDS.",
+ "use": "Use sufficient water for thorough and uniform coverage of foliage or soil. Always make a bench test to check compatibility of unknown mixes. Avoid tank mixing with heavy-phosphate fertilizers or alkaline products. Apply in early morning or late evening, avoid excessive heat or dry conditions.",
+ "rates": [
+  {
+   "h": "Warm & Cool Season Turf",
+   "b": "Apply 3-6 oz per 1000 sqft for maintenance. Apply 8-12 oz per 1000 sqft for severe deficiency. Apply biweekly or as needed."
+  },
+  {
+   "h": "Ornamentals",
+   "b": "Apply 1-2 quarts per 100 gallons of water and spray to runoff as needed."
+  },
+  {
+   "h": "Commercial Sod",
+   "b": "Apply 1-3 gallons per acre to green up turf as needed or before harvest."
+  }
+ ]
+}

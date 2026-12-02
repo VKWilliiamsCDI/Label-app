@@ -1,0 +1,33 @@
+{
+ "nothaz": false,
+ "sig": "WARNING",
+ "haz": [
+  "Causes skin and serious eye irritation.",
+  "May cause respiratory irritation.",
+  "May cause damage to central nervous system through prolonged or repeat exposure."
+ ],
+ "ghs": [
+  "GHS07",
+  "GHS08"
+ ],
+ "prev": "Wash thoroughly after handling. Wear protective gloves, protective clothing, chemical splash proof goggles and face shield. Do not breathe vapors, mists or sprays. Wash thoroughly after handling. Use only outdoors or in a well-ventilated area. Avoid breathing mists/vapors/sprays.",
+ "resp": "Get medical attention/advice if you feel unwell. Absorb spillage to prevent material damage.",
+ "skin": "Wash with plenty of water. Take of contaminated clothing and wash before reuse. If skin irritation occurs, get medical attention.",
+ "eyes": "Rinse cautiously with water for several minutes. Remove contact lenses, if present and easy to do. Continue rinsing. If eye irritation occurs, get medical attention.",
+ "inhale": "Remove person to fresh air and keep comfortable for breathing. Call poison center or doctor if you feel unwell.",
+ "stor": "Store in a well ventilated place. Keep container tightly closed. Store locked up. Store above 32°F.",
+ "disp": "Dispose of contents/containers in accordance with local/regional/national regulations (See Section 13 of SDS). Containers may be triple rinsed and offered for recycling.",
+ "keep": "Keep away from children. Avoid breathing mists, eye contact or repeat contact with skin. Wash thoroughly after handling. Do not drink. Do not contaminate feed, seed or water supplies.",
+ "dir": "{product_name} may be applied using conventional ground sprayers or sprayer type systems. It may be tank mixed with most liquid fertilizers and pesticides; however, a jar compatibility test should be performed on new or unfamiliar combinations prior to mixing and application. {product_name} should be applied at regular intervals at 1-2 ounces per thousand square feet (1-2 quarts per acre) in enough water to ensure thorough coverage.",
+ "use": "Specially formulated to be applied on lawns, turf and ornamentals when a risk of staining may be undesirable. Nutrient uptake can be limited and spray solutions should not be more concentrated than a 1:600 ratio or 1 quart in 150 gallons of water.",
+ "rates": [
+  {
+   "h": "Turf (Fairways, Greens & Tees, Sports turf, Overseeding, Sod installation)",
+   "b": "Apply 1-2 oz./1000 sq. ft. in enough water to cover. Repeat every 4-6 weeks. For severe deficiencies, 2-4 oz. may be applied every 4 weeks."
+  },
+  {
+   "h": "Trees & Ornamentals",
+   "b": "May be used as a foliar spray on recently transplanted ornamentals or as a maintenance application at the rate of 24 oz. in 100 gallons of water. It may be applied as a soil drench at the rate of 40 oz. in 100 gallons of water. When using backpack sprayers, 1 oz./2 gallons should cover 100, 4-5\" pots; 2 oz./3 gallons for 100, 6-7\" pots; 3 oz./5 gallons for 100, 8-10\" pots; and 4 oz./10 gallons for 100, 12\" pots. These rates should be applied every 30 days."
+  }
+ ]
+}

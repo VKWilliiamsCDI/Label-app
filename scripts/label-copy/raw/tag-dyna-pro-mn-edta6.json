@@ -1,0 +1,34 @@
+{
+ "nothaz": false,
+ "sig": "WARNING",
+ "haz": [
+  "Causes skin irritation and serious eye irritation.",
+  "May cause damage to central nervous system through prolonged or repeat exposure."
+ ],
+ "ghs": [
+  "GHS07",
+  "GHS08"
+ ],
+ "prev": "Do not breathe vapors, mists or sprays. Wash thoroughly after handling. Wear protective gloves, chemical splash proof goggles, and face protection. Use only outdoors or in a well-ventilated area.",
+ "resp": "Get medical attention/advice if you feel unwell.",
+ "skin": "Wash with plenty of water. Take off contaminated clothing and wash it before reuse. If skin irritation occurs: Get medical attention.",
+ "eyes": "Rinse cautiously with water for several minutes. Remove contact lenses, if present and easy to do. Continue rinsing. If eye irritation persists, get medical attention.",
+ "inhale": "Remove person to fresh air and keep comfortable for breathing. Call doctor or poison control.",
+ "swallow": "Rinse mouth, Do NOT induce vomiting. Immediately call physician or poison control.",
+ "disp": "Dispose of contents/containers in accordance with local/regional/national regulations (See Section 13 of SDS). Containers may be triple rinsed and offered for recycling.",
+ "keep": "KEEP OUT OF REACH OF CHILDREN AND PETS. Do not drink. Do not contaminate feed, seed or water supplies. Read SDS.",
+ "rates": [
+  {
+   "h": "Application rates (broadcast)",
+   "b": "NOTE: The rates represented are based on broadcast application. Phytotoxicity may result if the broadcast rates are used for spot or banded applications. For responding crops, apply 1-5 quarts per acre."
+  },
+  {
+   "h": "Soil Application",
+   "b": "Professionally designed to be compatible for use in all liquid suspension fertilizers. Field, Row, Vegetable and Vine Crops: Apply 4-5 quarts per acre. For all other crops: Apply 3 quarts per acre."
+  },
+  {
+   "h": "Foliar Application",
+   "b": "Manganese deficiencies are best corrected when treated before visual symptoms appear. Use a minimum of 20 gallons of water per acre when applying to foliage with ground spray equipment. Field, Row, Vegetable and Vine Crops: Apply 1 quart per acre. For all other crops: Apply 1 pint per acre."
+  }
+ ]
+}

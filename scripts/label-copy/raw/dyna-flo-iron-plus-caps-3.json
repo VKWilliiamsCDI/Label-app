@@ -1,0 +1,31 @@
+{
+ "nothaz": false,
+ "sig": "WARNING",
+ "haz": [
+  "Causes skin irritation and serious eye damage.",
+  "May cause damage to central nervous system through prolonged or repeat exposure."
+ ],
+ "ghs": [
+  "GHS08",
+  "GHS07"
+ ],
+ "prev": "Wash thoroughly after handling. Wear protective gloves, protective clothing, chemical splash proof goggles and face protection. Use outdoors or in a well-ventilated area. Keep in original container.",
+ "skin": "Wash with plenty of water. Take off contaminated clothing and wash before reuse. If skin irritation occurs, get medical attention.",
+ "eyes": "Rinse cautiously with water for several minutes. Remove contact lenses, if present and easy to do. If eye irritation persists, get medical attention.",
+ "inhale": "Remove person to fresh air and keep comfortable for breathing. Call poison control or doctor if you feel unwell.",
+ "swallow": "Rinse mouth. Drink large amounts of water. Do NOT induce vomiting. Immediately call a doctor or poison center.",
+ "stor": "Keep container tightly closed when not in use. Store in corrosive resistant container (polyethylene, polypropylene, fiberglass, or 316 stainless steel. See Section 7 of SDS).",
+ "disp": "Dispose of contents/containers in accordance with local/regional/national regulations (See Section 13 of SDS).",
+ "keep": "KEEP OUT OF REACH OF CHILDREN AND PETS. Do not drink. Do not contaminate feed, seed or water supplies. Read SDS.",
+ "rates": [
+  {
+   "h": "Lawns, Turf, Golf Courses",
+   "b": "Use 1 to 4 ounces per 1,000 sq/ft or with sufficient water to ensure a thorough coverage spray. Apply as needed."
+  },
+  {
+   "h": "Ornamental Plants",
+   "b": "Use 1 to 2 tablespoons per gallon or 1 to 4 quarts per 100 gallons of water and apply as a drench or foliar application. Repeat application as needed."
+  }
+ ],
+ "note": "This is a partner (white-label) label: MANUFACTURED FOR Big Earth Landscape Supply, Bradenton, FL. 'Causes ... serious eye damage' printed with WARNING/GHS07."
+}
