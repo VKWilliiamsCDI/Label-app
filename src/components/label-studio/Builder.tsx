@@ -12,7 +12,7 @@ import {
   type ImageInfo,
 } from "@/lib/label-studio/palette-from-image";
 import { contentForProduct, defaultCopy } from "@/lib/label-studio/stand-in";
-import { labelFromTag, parseTag, type TagLabel } from "@/lib/label-studio/tag";
+import { labelFromTag, parseLabel, type TagLabel } from "@/lib/label-studio/tag";
 import { DesignSwitch } from "./DesignSwitch";
 import { LabelPreview, type Overlays } from "./LabelPreview";
 import "./builder.css";
@@ -104,7 +104,9 @@ export function Builder({ saveFile }: { saveFile: SaveFile }) {
     const curOk = words.every((w) => cur.includes(w)) || cur.includes(words.join(""));
     if (first && !curOk) setProductId(first.id);
   };
-  // a specimen tag, once read, supplies the product and its label content
+  // a current label or specimen tag, once read, supplies the product and its label content;
+  // a multi-page PDF or a ZIP gives several, and one is chosen
+  const [sources, setSources] = useState<TagLabel[]>([]);
   const [tag, setTag] = useState<TagLabel | null>(null);
   const [tagBusy, setTagBusy] = useState(false);
   const [tagErr, setTagErr] = useState("");
@@ -114,27 +116,76 @@ export function Builder({ saveFile }: { saveFile: SaveFile }) {
   );
   const content = useMemo(() => tag?.content ?? contentForProduct(product), [product, tag]);
 
+  function pickSource(read: TagLabel | null) {
+    setTag(read);
+    if (!read) return;
+    setFind("");
+    if (read.matched) setProductId(read.product.id);
+  }
+
   async function onTag(e: ChangeEvent<HTMLInputElement>) {
     setTagErr("");
-    const file = e.target.files?.[0];
+    const files = [...(e.target.files ?? [])];
     e.target.value = "";
-    if (!file) return;
+    if (!files.length) return;
     setTagBusy(true);
     try {
-      const { pdfTagLines } = await import("@/lib/label-studio/tag-pdf");
-      const lines = await pdfTagLines(new Uint8Array(await file.arrayBuffer()));
-      const read = lines.length ? labelFromTag(parseTag(lines), file.name) : null;
-      if (!read) setTagErr("No text in that PDF (a scanned tag?). Use the tag's original PDF.");
-      else if (!read.tag.title && !read.tag.rows.length)
-        setTagErr("That PDF doesn't look like a specimen tag: no name or analysis found.");
-      else {
-        setTag(read);
-        setFind("");
-        if (read.matched) setProductId(read.product.id);
+      const { readLabelPdf } = await import("@/lib/label-studio/tag-pdf");
+      const pdfs: { name: string; bytes: Uint8Array }[] = [];
+      for (const f of files) {
+        const bytes = new Uint8Array(await f.arrayBuffer());
+        if (/\.zip$/i.test(f.name) || f.type.includes("zip")) {
+          const { unzip } = await import("@/lib/label-studio/unzip");
+          for (const z of await unzip(bytes, (n) => /\.pdf$/i.test(n)))
+            pdfs.push({ name: z.name, bytes: z.data });
+        } else pdfs.push({ name: f.name, bytes });
       }
+      pdfs.sort((a, b) => a.name.localeCompare(b.name, undefined, { numeric: true }));
+      const read: TagLabel[] = [];
+      let unreadable = 0;
+      let empty = 0;
+      for (const pdf of pdfs) {
+        try {
+          for (const pg of await readLabelPdf(pdf.bytes, pdf.name)) {
+            const data = parseLabel(pg.lines, pg.big);
+            if (!pg.lines.length || (!data.title && !data.rows.length)) {
+              empty++;
+              continue;
+            }
+            read.push(
+              labelFromTag(data, pdf.name, pg.pages > 1 ? { n: pg.page, of: pg.pages } : undefined),
+            );
+          }
+        } catch (err) {
+          console.error(err);
+          unreadable++;
+        }
+      }
+      const skipped = [
+        unreadable
+          ? `${unreadable} file${unreadable === 1 ? "" : "s"} couldn't be read as a PDF`
+          : "",
+        empty ? `${empty} page${empty === 1 ? "" : "s"} had no label text (scanned?)` : "",
+      ]
+        .filter(Boolean)
+        .join("; ");
+      if (!pdfs.length) setTagErr("No PDFs in that ZIP.");
+      else if (!read.length)
+        setTagErr(
+          unreadable === pdfs.length
+            ? "That file couldn't be read as a PDF."
+            : "No label text found (a scanned PDF?). Use the label's original PDF.",
+        );
+      else if (skipped) setTagErr(`Skipped: ${skipped}.`);
+      setSources(read);
+      pickSource(read[0] ?? null);
     } catch (err) {
       console.error(err);
-      setTagErr("That file couldn't be read as a PDF.");
+      setTagErr(
+        err instanceof Error && /ZIP/.test(err.message)
+          ? err.message
+          : "That file couldn't be read.",
+      );
     } finally {
       setTagBusy(false);
     }
@@ -165,8 +216,10 @@ export function Builder({ saveFile }: { saveFile: SaveFile }) {
   useEffect(() => {
     setProductName(product.name);
     setAnalysis("");
-    setClaimsText((defaultCopy(product, content).claims ?? []).join(", "));
-  }, [product, content]);
+    setClaimsText(
+      (tag?.claims.length ? tag.claims : (defaultCopy(product, content).claims ?? [])).join(", "),
+    );
+  }, [product, content, tag]);
 
   const spec: LabelSpec = useMemo(
     () => ({
@@ -303,11 +356,12 @@ export function Builder({ saveFile }: { saveFile: SaveFile }) {
             onChange={(e) => {
               if (e.target.value === "__tag") return;
               setTag(null);
+              setSources([]);
               setProductId(e.target.value);
             }}
           >
             {tag && !tag.matched ? (
-              <option value="__tag">From the tag: {tag.tag.title || "product"}</option>
+              <option value="__tag">From your file: {tag.tag.title || "product"}</option>
             ) : null}
             {shownGroups.map((g) => (
               <optgroup key={g.brand} label={g.brand}>
@@ -325,24 +379,54 @@ export function Builder({ saveFile }: { saveFile: SaveFile }) {
               ? ` · ${content.weight_per_gallon_lbs ?? product.wt} lb/gal`
               : " · weight per gallon missing"}
           </p>
-          <label htmlFor="lsb-tag">Or start from a specimen tag (PDF)</label>
+          <label htmlFor="lsb-tag">
+            Or start from a current label or specimen tag (PDF or ZIP)
+          </label>
           <input
             id="lsb-tag"
             type="file"
-            accept="application/pdf,.pdf"
+            multiple
+            accept="application/pdf,.pdf,application/zip,.zip"
             onChange={onTag}
             disabled={tagBusy}
             aria-describedby="lsb-tag-hint"
           />
           <div id="lsb-tag-hint" aria-live="polite">
-            {tagBusy ? <p className="lsb-hint">Reading the tag…</p> : null}
+            {tagBusy ? <p className="lsb-hint">Reading the labels…</p> : null}
             {tagErr ? <p className="lsb-err">{tagErr}</p> : null}
+            {sources.length > 1 ? (
+              <>
+                <label htmlFor="lsb-source">Label from your file ({sources.length} read)</label>
+                <select
+                  id="lsb-source"
+                  value={tag ? sources.indexOf(tag) : -1}
+                  onChange={(e) => pickSource(sources[Number(e.target.value)] ?? null)}
+                >
+                  {tag ? null : <option value={-1}>Choose a label…</option>}
+                  {sources.map((src, k) => (
+                    <option key={`${src.source}-${k}`} value={k}>
+                      {src.matched
+                        ? `${src.product.brand} ${src.product.name}`
+                        : src.tag.title || "Product"}
+                      {src.matched ? "" : " (not in the catalog)"} · {src.source}
+                    </option>
+                  ))}
+                </select>
+              </>
+            ) : null}
             {tag ? (
               <div className="lsb-ok">
                 <p className="lsb-tag-sum">
                   {tag.summary}.{" "}
-                  <button type="button" className="lsb-link" onClick={() => setTag(null)}>
-                    Stop using the tag
+                  <button
+                    type="button"
+                    className="lsb-link"
+                    onClick={() => {
+                      setTag(null);
+                      setSources([]);
+                    }}
+                  >
+                    Stop using the file
                   </button>
                 </p>
                 {tag.notes.length ? (
@@ -355,8 +439,9 @@ export function Builder({ saveFile }: { saveFile: SaveFile }) {
               </div>
             ) : (
               <p className="lsb-hint">
-                The label is made from what the tag prints: analysis, derived from, lb/gal, hazards
-                and precautions.
+                Upload a CDI label (one PDF, a multi-page PDF, or a ZIP of PDFs) and the new label
+                is made from what it prints: analysis, derived from, lb/gal, directions, rates,
+                hazards and precautions.
               </p>
             )}
           </div>

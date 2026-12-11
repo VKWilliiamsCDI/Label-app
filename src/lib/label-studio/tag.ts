@@ -1,14 +1,20 @@
 /**
- * Specimen tag → label. A CDI specimen tag (the product's regulatory tag: name,
- * Guaranteed by, Lbs/Gal, the guaranteed analysis with its blank rows, Derived From,
- * the hazard line and the precautionary statements) is read line by line and turned
- * into label content. The tag is the source for everything it prints; directions and
- * application rates, which tags usually don't carry, come from the matching catalog
- * product's original label when there is one.
+ * A CDI label or specimen tag → label content.
+ *
+ * Reads the text of one of CDI's own labels (tag-pdf.ts gives it in reading order:
+ * columns left to right, each top to bottom) and follows its sections: product
+ * information, application rates / crop recommendations, the guaranteed analysis
+ * (sub-rows, chelated forms, not-more-than, blank rows skipped), Derived From, any
+ * non-plant-food ingredients, directions for use, the signal word and hazard
+ * statements, and every precautionary statement. Headings drawn as art instead of
+ * text are inferred from the layout (a gap, then "Crop: Apply ..." lines are rates).
+ * Conditions of sale, the address and the net-contents box are skipped: the new
+ * label prints its own.
  *
  * Text is copied as printed (typos included) so compliance can compare it with the
- * tag. GHS pictograms are chosen from the hazard statements, since a tag's
- * pictograms are pictures, not text.
+ * source. GHS pictograms are chosen from the hazard statements, since a label's
+ * pictograms are pictures, not text. Anything the source doesn't print (a tag has no
+ * directions) comes from the matching catalog product when there is one.
  */
 import { PRODUCTS, type Product } from "@/data/products";
 import { findProduct } from "./bulk";
@@ -16,18 +22,28 @@ import { contentForProduct } from "./stand-in";
 import type { GaRow, LabelContent, Precautionary } from "./types";
 
 export interface TagLine {
-  /** cells separated by "\t" where the tag leaves a column gap */
+  /** cells separated by "\t" where the source leaves a column gap */
   text: string;
   /** font size, pt */
   size: number;
+  /** column on the page, left to right */
+  col?: number;
+  /** follows a clear vertical gap (a heading drawn as art, a new block) */
+  gap?: boolean;
 }
 
 export interface TagData {
-  /** "Dyna Gold Cal Mag" */
+  /** "Dyna Gold Cal Mag" (a tag's title), or the label's display type joined */
   title: string;
+  /** names the source calls itself by, best first, for the catalog match */
+  nameHints: string[];
+  /** display type under the name: "Complete Liquid Supplement" */
+  subtitle: string | null;
+  /** all the display type, top to bottom */
+  display: string[];
   /** "7-0-0" */
   grade: string | null;
-  /** "F910" — the number after Guaranteed by */
+  /** "F910" — the registrant number after Guaranteed by / on the maker line */
   code: string | null;
   lbsPerGal: number | null;
   rows: GaRow[];
@@ -35,12 +51,13 @@ export interface TagData {
   derivedFrom: string | null;
   nonPlantFood: GaRow[];
   nonPlantFoodDerivedFrom: string | null;
+  description: string | null;
+  ratesList: { heading: string; body: string }[];
+  directions: string | null;
   notHazardous: boolean;
   signalWord: string | null;
   hazardStatements: string[];
   precautionary: Precautionary;
-  directions: string | null;
-  rates: string | null;
 }
 
 /** nutrient name words → symbol */
@@ -63,13 +80,18 @@ const SYMBOLS: [RegExp, string][] = [
   [/chlorine/i, "Cl"],
   [/silicon|silica/i, "Si"],
 ];
+const NUTRIENT_WORD =
+  /\b(Nitrogen|Phosph\w*|Potash|Potassium|Calcium|Magnesium|Sulfur|Boron|Cobalt|Copper|Iron|Manganese|Molybdenum|Nickel|Sodium|Zinc|Chlorine|Silicon)\s*$/i;
 
-const NUM = /^(\d+(?:\.\d+)?)\s*%?$/;
 const tidy = (s: string) =>
   s
     .replace(/\s+/g, " ")
     .replace(/\s+([,.;:])/g, "$1")
+    // a grade broken across lines: "15-0- 0-6"
+    .replace(/(\d-)\s+(?=\d)/g, "$1")
     .trim();
+/** dot leaders and rule underscores between a name and its value */
+const unlead = (s: string) => s.replace(/(?:\s*[._…]){3,}\s*/g, "\t");
 
 function nutrientOf(raw: string): { nutrient: string; symbol?: string; notMore: boolean } {
   const notMore = /not more than/i.test(raw);
@@ -82,13 +104,28 @@ function nutrientOf(raw: string): { nutrient: string; symbol?: string; notMore: 
   return { nutrient: name, ...(symbol ? { symbol } : {}), notMore };
 }
 
-/** The tag's sections, in the order they may appear after the analysis. */
+/** a GA line → [name, percent] or [percent, form]; null when it carries no value */
+function gaLine(text: string): { first: boolean; pct: number; name: string } | null {
+  const t = unlead(text).replace(/\t+/g, "\t").trim();
+  const lead = t.match(/^(\d+(?:\.\d+)?)\s*%?\s*\t?\s*(.+)$/);
+  if (lead && /[a-z]/i.test(lead[2] ?? "") && !/^\d/.test(lead[2] ?? ""))
+    return { first: true, pct: Number(lead[1]), name: tidy((lead[2] ?? "").replace(/\t/g, " ")) };
+  const tail =
+    t.match(/^(.+?)\s*\t?\s*(\d+(?:\.\d+)?)\s*%$/) ?? t.match(/^(.+?)\t\s*(\d+(?:\.\d+)?)$/);
+  if (tail)
+    return { first: false, pct: Number(tail[2]), name: tidy((tail[1] ?? "").replace(/\t/g, " ")) };
+  return null;
+}
+
+/** forms printed under a nutrient ("Chelated Zinc (Zn)", "Water Soluble Calcium (Ca)") */
+const FORM =
+  /^(chelated|water soluble|water insoluble|ammoniacal|nitrate|urea|slowly available|other water soluble|free|combined|complexed|coated slow)/i;
+
+/** The precautionary text's parts, in the order they may appear. */
 const KEYS: { key: string; re: RegExp; keepLabel?: boolean }[] = [
-  { key: "derived", re: /Derived From\s*:/i },
-  { key: "npfDerived", re: /Non[- ]Plant Food (?:Ingredients? )?Derived From\s*:/i },
   { key: "nothaz", re: /Product is not classified as hazardous/i, keepLabel: true },
   { key: "signal", re: /\b(DANGER|WARNING|CAUTION)\b\s*:?/ },
-  { key: "prev", re: /\bPrevention\s*:/i },
+  { key: "prev", re: /\b(?:Prevention|PRECAUTIONS?)\s*:/i },
   { key: "resp", re: /\bResponse\s*:/i },
   { key: "eyes", re: /\bIf in eyes\s*:/i },
   { key: "swallow", re: /\bIf swallowed\s*:/i },
@@ -97,130 +134,305 @@ const KEYS: { key: string; re: RegExp; keepLabel?: boolean }[] = [
   { key: "stor", re: /\bStorage\s*:/i },
   { key: "disp", re: /\b(?:Container\s+)?Disposal\s*:/i },
   { key: "keep", re: /\bKeep (?:away from|out of (?:the )?reach of) children/i, keepLabel: true },
-  { key: "dir", re: /\bDirections(?: for use)?\s*:/i },
-  { key: "rates", re: /\bApplication rates?\s*:/i },
 ];
 
-export function parseTag(lines: TagLine[]): TagData {
-  const ls = lines.map((l) => ({ ...l, text: l.text.replace(/[–—]/g, "-") })).filter((l) => l.text);
+const H = {
+  info: /^PRODUCT INFORMATION\s*:?$/i,
+  rates:
+    /^(APPLICATION RATES?|CROP RECOMMENDATIONS?|RECOMMENDED RATES|RATES OF APPLICATION|USE RATES)\s*:?$/i,
+  // a heading, not "directions, or improper application practices" mid-paragraph
+  dir: /^(?:DIRECTIONS(?: FOR USE)?|Directions(?: [Ff]or [Uu]se)?)(?![,\w])\s*:?\s*(.*)$/,
+  ga: /^GUARANTEED ANALYSIS\b/i,
+  cos: /^CONDITIONS OF SALE\b/i,
+  mfg: /^(MANUFACTURED|DISTRIBUTED|GUARANTEED) BY\b/i,
+  prec: /^(PRECAUTIONARY STATEMENTS|FIRST AID|HAZARDS?)\s*:?$/i,
+};
+const SKIP =
+  /^(Net (Weight|Contents)|Lot (#|Number)|rev\.?\s*\d|Chemical Dynamics|4206 Business|813-752|Our Business Is|Specimen\b)/i;
+const PREC_START =
+  /^(Prevention|PRECAUTIONS?|Response|If (in eyes|swallowed|on skin|inhaled)|Storage|(Container\s+)?Disposal|First Aid)\b[^:]{0,20}:|^Keep (away from|out of (the )?reach of) children|^Product is not classified as hazardous/i;
+const SIGNAL_LINE = /^(DANGER|WARNING|CAUTION)\b/;
+
+type Mode =
+  "head" | "info" | "rates" | "dir" | "ga" | "derived" | "npf" | "npfDerived" | "prec" | "skip";
+
+export function parseLabel(input: TagLine[], big: string[] = []): TagData {
+  const ls = input
+    .map((l) => ({
+      ...l,
+      text: l.text
+        .replace(/[–—]/g, "-")
+        .replace(/\bContinued\.{0,3}$/i, "")
+        .trim(),
+    }))
+    .filter((l) => l.text);
   const sizes = ls.map((l) => l.size).sort((a, b) => a - b);
   const median = sizes[Math.floor(sizes.length / 2)] ?? 8;
-  // title: the big lines at the top
-  const titleLines: string[] = [];
-  let i = 0;
-  while (i < ls.length && (ls[i]?.size ?? 0) >= median * 1.5) titleLines.push(ls[i++]?.text ?? "");
-  const title = tidy(titleLines.join(" ").replace(/\t/g, " "));
 
   const all = ls.map((l) => l.text).join("\n");
-  const code = all.match(/Guaranteed by:?\s*\t?\s*([A-Z]?\d{2,}[A-Z0-9-]*)/i)?.[1] ?? null;
-  const lbs = all.match(/Lbs\.?\s*\/\s*Gal\.?\s*:?\s*\t?\s*(\d+(?:\.\d+)?)/i)?.[1];
-  const gaAt = ls.findIndex((l) => /GUARANTEED ANALYSIS/i.test(l.text));
-  const grade =
-    gaAt >= 0
-      ? (ls[gaAt]?.text.match(/(\d+(?:\.\d+)?-\d+(?:\.\d+)?-\d+(?:\.\d+)?)/)?.[1] ?? null)
-      : null;
+  const code =
+    all.match(/Guaranteed by:?\s*\t?\s*([A-Z]?\d{2,}[A-Z0-9-]*)/i)?.[1] ??
+    all
+      .match(/\|\s*(F\d{3,})\b|•\s*(F\d{3,})\b/)
+      ?.slice(1)
+      .find(Boolean) ??
+    null;
+  const lbs =
+    all.match(/Lbs\.?\s*\/\s*Gal\.?\s*:?\s*\t?\s*(\d+(?:\.\d+)?)/i)?.[1] ??
+    all.match(/Weight per gallon:?\s*(\d+(?:\.\d+)?)/i)?.[1];
 
-  // ---- guaranteed analysis rows, up to Derived From / the hazard line ----
+  const title: string[] = [];
+  const info: string[] = [];
+  const rates: string[] = [];
+  const dir: string[] = [];
+  const derived: string[] = [];
+  const npfDerived: string[] = [];
+  const prec: string[] = [];
+  const footnotes: string[] = [];
   const rows: GaRow[] = [];
   const nonPlantFood: GaRow[] = [];
+  let grade: string | null = null;
   let parent: GaRow | null = null;
-  let npf = false;
-  let j = gaAt >= 0 ? gaAt + 1 : ls.length;
-  for (; j < ls.length; j++) {
-    const text = ls[j]?.text ?? "";
-    if (
-      KEYS.some(
-        (k) => k.key !== "signal" && new RegExp(`^\\s*${k.re.source}`, k.re.flags).test(text),
-      )
-    )
-      break;
-    if (/^(also contains|non[- ]plant food)/i.test(text)) {
-      npf = true;
+  let mode: Mode = "head";
+
+  const onGa = (text: string) => {
+    const g = gaLine(text);
+    if (!g) {
+      // a name with its value left blank (a tag's template rows): not guaranteed
       parent = null;
+      return;
+    }
+    const { first, pct, name } = g;
+    if (!pct) {
+      if (!first) parent = null;
+      return;
+    }
+    const n = nutrientOf(name);
+    // "Soluble Potassium (K2O) Iron" + "(Fe)": a word that slipped onto the line above
+    const prev = rows[rows.length - 1];
+    if (!first && !n.nutrient && n.symbol && prev) {
+      const slip = prev.nutrient.match(NUTRIENT_WORD);
+      if (slip) {
+        prev.nutrient = tidy(prev.nutrient.slice(0, slip.index));
+        const p = nutrientOf(prev.nutrient);
+        prev.nutrient = p.nutrient;
+        if (p.symbol) prev.symbol = p.symbol;
+        n.nutrient = slip[1] ?? "";
+      }
+    }
+    const isForm =
+      FORM.test(name) &&
+      parent &&
+      (!n.symbol || n.symbol === parent.symbol || /nitrogen/i.test(name));
+    if (first || isForm) {
+      if (!parent) return;
+      const form =
+        /^chelated$/i.test(name) && parent.nutrient
+          ? `Chelated ${parent.nutrient}${parent.symbol ? ` (${parent.symbol})` : ""}`
+          : name;
+      (parent.children ??= []).push({ form, percent: pct });
+      return;
+    }
+    const row: GaRow = {
+      nutrient: n.nutrient,
+      ...(n.symbol ? { symbol: n.symbol } : {}),
+      percent: pct,
+      ...(n.notMore ? { not_more_than: true } : {}),
+    };
+    rows.push(row);
+    parent = row;
+    return;
+  };
+
+  let lastCol = ls[0]?.col;
+  for (const l of ls) {
+    const text = l.text;
+    const newCol = l.col !== lastCol;
+    lastCol = l.col;
+    const flat = text.replace(/\t/g, " ");
+    // headings
+    if (H.info.test(flat)) {
+      mode = "info";
       continue;
     }
-    if (/^\*/.test(text)) continue; // footnotes are read with the text below
-    const cells = text
-      .split("\t")
-      .map((c) => c.trim())
-      .filter(Boolean);
-    if (!cells.length) continue;
-    const first = cells[0]?.match(NUM);
-    const last = cells.length > 1 ? cells[cells.length - 1]?.match(NUM) : null;
-    if (first && cells.length > 1) {
-      // indented sub-row: value first, then the form ("7.00  Nitrate Nitrogen")
-      const pct = Number(first[1]);
-      const form = tidy(cells.slice(1).join(" "));
-      if (!pct || !parent) continue;
-      const named =
-        /^chelated$/i.test(form) && parent.nutrient
-          ? `Chelated ${parent.nutrient}${parent.symbol ? ` (${parent.symbol})` : ""}`
-          : form;
-      (parent.children ??= []).push({ form: named, percent: pct });
-    } else if (last) {
-      const pct = Number(last[1]);
-      const n = nutrientOf(cells.slice(0, -1).join(" "));
-      if (!pct) {
-        parent = null;
-        continue;
-      }
-      const row: GaRow = {
-        nutrient: n.nutrient,
-        ...(n.symbol && !npf ? { symbol: n.symbol } : {}),
-        percent: pct,
-        ...(n.notMore ? { not_more_than: true } : {}),
-      };
-      (npf ? nonPlantFood : rows).push(row);
-      parent = npf ? null : row;
-    } else {
-      // a name with its value left blank: not guaranteed
+    if (H.rates.test(flat)) {
+      mode = "rates";
+      continue;
+    }
+    if (H.ga.test(flat)) {
+      mode = "ga";
       parent = null;
+      grade ??= flat.match(/(\d+(?:\.\d+)?-\d+(?:\.\d+)?-\d+(?:\.\d+)?)/)?.[1] ?? null;
+      continue;
+    }
+    if (H.cos.test(flat) || /^Seller warrants/i.test(flat)) {
+      mode = "skip";
+      continue;
+    }
+    if (H.mfg.test(flat) && !/Guaranteed by:?\s*\t/i.test(text)) {
+      mode = "skip";
+      continue;
+    }
+    if (H.prec.test(flat)) {
+      mode = "prec";
+      continue;
+    }
+    const d = flat.match(H.dir);
+    if (d && (d[1] === "" || mode !== "prec")) {
+      mode = "dir";
+      if (d[1]) dir.push(d[1]);
+      continue;
+    }
+    if (
+      SKIP.test(flat) ||
+      /^Guaranteed by\b/i.test(flat) ||
+      /Weight per gallon|Lbs\.?\s*\/\s*Gal/i.test(flat)
+    )
+      continue;
+    // a tag's title: the big lines at the very top
+    if (mode === "head" && l.size >= median * 1.5) {
+      title.push(flat);
+      continue;
+    }
+    // content that starts a part wherever it appears
+    if (/^Derived from\s*:/i.test(flat) && mode !== "npf") {
+      mode = "derived";
+      derived.push(flat.replace(/^Derived from\s*:\s*/i, ""));
+      continue;
+    }
+    if (/^(Also contains|Contains non[- ]plant)/i.test(flat)) {
+      mode = "npf";
+      continue;
+    }
+    if (
+      /^Non[- ]plant food.*derived from\s*:/i.test(flat) ||
+      (mode === "npf" && /^Derived from\s*:/i.test(flat))
+    ) {
+      mode = "npfDerived";
+      npfDerived.push(flat.replace(/^.*?derived from\s*:\s*/i, ""));
+      continue;
+    }
+    if (SIGNAL_LINE.test(flat) || PREC_START.test(flat)) mode = "prec";
+    // an analysis with no heading: a column that opens on a nutrient and its percent
+    if (newCol && mode !== "ga" && mode !== "npf") {
+      const g = gaLine(text);
+      if (g?.pct && !g.first && nutrientOf(g.name).nutrient) {
+        mode = "ga";
+        parent = null;
+      }
+    }
+    if (/^\*/.test(flat) && (mode === "ga" || mode === "derived" || mode === "npf")) {
+      footnotes.push(tidy(flat));
+      continue;
+    }
+
+    switch (mode) {
+      case "head":
+      case "info":
+        if (
+          mode === "info" &&
+          info.length &&
+          ((l.gap && /:\s*\S|\bapply\b/i.test(flat)) ||
+            /^[A-Z][^:.]{1,60}:\s+(Apply|Use)\b/.test(flat))
+        ) {
+          mode = "rates";
+          rates.push(text);
+        } else {
+          mode = "info";
+          info.push(flat);
+        }
+        break;
+      case "rates":
+        rates.push(text);
+        break;
+      case "dir":
+        dir.push(flat);
+        break;
+      case "derived":
+        // a paragraph after the sources: directions, or more about the product
+        if (l.gap && !gaLine(text)) {
+          if (/^(Use|Apply|Mix|Shake|Do not|For best)\b/i.test(flat)) {
+            mode = "dir";
+            dir.push(flat);
+          } else {
+            mode = "info";
+            info.push(flat);
+          }
+          break;
+        }
+        // a GA line after Derived From (a value): back to the analysis
+        if (gaLine(text)) {
+          mode = "ga";
+          onGa(text);
+        } else derived.push(flat);
+        break;
+      case "ga":
+        onGa(text);
+        break;
+      case "npf": {
+        const g = gaLine(text);
+        if (g && !g.first && g.pct)
+          nonPlantFood.push({ nutrient: g.name.replace(/:$/, ""), percent: g.pct });
+        break;
+      }
+      case "npfDerived":
+        npfDerived.push(flat);
+        break;
+      case "prec":
+        prec.push(flat);
+        break;
+      case "skip":
+        break;
     }
   }
 
-  // ---- the text sections ----
-  const rest = ls
-    .slice(j)
-    .map((l) => l.text.replace(/\t/g, " "))
-    .join("\n");
-  const flat = rest.replace(/\s*\n\s*/g, " ");
+  // ---- precautionary text: split at its keywords ----
+  const ptext = prec.join("\n");
   const hits: { key: string; at: number; end: number; keepLabel: boolean }[] = [];
   for (const k of KEYS) {
     const re = new RegExp(k.re.source, k.re.flags.includes("g") ? k.re.flags : `${k.re.flags}g`);
-    for (const m of flat.matchAll(re)) {
-      const at = m.index ?? 0;
-      // "Derived From" inside "Non-Plant Food ... Derived From" belongs to the longer key
-      if (k.key === "derived" && /Plant Food (?:Ingredients? )?$/i.test(flat.slice(0, at)))
-        continue;
+    for (const m of ptext.matchAll(re)) {
       if (k.key === "signal" && hits.some((h) => h.key === "signal")) continue;
-      hits.push({ key: k.key, at, end: at + m[0].length, keepLabel: !!k.keepLabel });
+      // "PRECAUTIONS:" inside a sentence isn't a part of its own
+      if (k.key === "prev" && m.index && !/[\n.:]\s*$/.test(ptext.slice(0, m.index))) continue;
+      hits.push({
+        key: k.key,
+        at: m.index ?? 0,
+        end: (m.index ?? 0) + m[0].length,
+        keepLabel: !!k.keepLabel,
+      });
     }
   }
   hits.sort((a, b) => a.at - b.at);
   const sec: Record<string, string> = {};
-  const footnotes: string[] = [];
+  let statementsRaw = "";
   hits.forEach((h, n) => {
-    const stop = hits[n + 1]?.at ?? flat.length;
-    let body = flat.slice(h.keepLabel ? h.at : h.end, stop);
-    // a footnote ("** 1.5% slowly available ...") can trail any section
-    body = body.replace(/(^|\s)(\*{1,3}\s?[^*]+)$/, (_m, sp: string, note: string) => {
-      if (h.key === "derived" || h.key === "npfDerived") footnotes.push(tidy(note));
-      else return `${sp}${note}`;
-      return "";
-    });
+    const stop = hits[n + 1]?.at ?? ptext.length;
+    const body = ptext.slice(h.keepLabel ? h.at : h.end, stop);
+    if (h.key === "signal") statementsRaw = body;
     const t = tidy(body);
     if (t) sec[h.key] = sec[h.key] ? `${sec[h.key]} ${t}` : t;
   });
   const signalHit = hits.find((h) => h.key === "signal");
   const signalWord = signalHit
-    ? flat.slice(signalHit.at, signalHit.end).replace(/[\s:]/g, "").toUpperCase()
+    ? ptext.slice(signalHit.at, signalHit.end).replace(/[\s:]/g, "").toUpperCase()
     : null;
   const notHazardous = !!sec["nothaz"] && !signalWord;
-  // the hazard statements sit between the signal word and Prevention
-  const hazardStatements = (sec["signal"] ?? "")
-    .split(/(?<=\.)\s+/)
-    .map(tidy)
-    .filter(Boolean);
+  // statements: one per sentence, semicolon or line; a line that starts lower-case continues
+  const hazardStatements: string[] = [];
+  for (const raw of statementsRaw.split(/\n/)) {
+    const line = raw.trim();
+    if (!line) continue;
+    const last = hazardStatements.length - 1;
+    if (/^[a-z(]/.test(line) && last >= 0)
+      hazardStatements[last] = `${hazardStatements[last]} ${line}`;
+    else hazardStatements.push(line);
+  }
+  const statements = hazardStatements
+    .flatMap((s) => s.split(/(?<=[.;])\s+(?=[A-Z])/))
+    .map((s) => tidy(s.replace(/;$/, "")))
+    .filter(Boolean)
+    .map((s) => (/[.!]$/.test(s) ? s : `${s}.`));
   const response: NonNullable<Precautionary["response"]> = {};
   if (sec["resp"]) response.general = sec["resp"];
   if (sec["eyes"]) response.eyes = sec["eyes"];
@@ -234,24 +446,79 @@ export function parseTag(lines: TagLine[]): TagData {
     ...(sec["disp"] ? { disposal: sec["disp"] } : {}),
     ...(sec["keep"] ? { other: sec["keep"] } : {}),
   };
+
+  // ---- application rates: one entry per "Crop: Apply ..." ----
+  const ratesList: { heading: string; body: string }[] = [];
+  {
+    const entries: string[] = [];
+    let cur = "";
+    rates.forEach((raw, k) => {
+      const line = raw.replace(/\t/g, " ").trim();
+      const ahead = `${line} ${rates[k + 1] ?? ""}`;
+      const starts =
+        !cur ||
+        (/[.:]$/.test(cur.trim()) && /^[A-Z0-9]/.test(line) && /^[^:]{2,140}:\s/.test(ahead));
+      if (starts && cur) entries.push(cur);
+      cur = starts ? line : `${cur} ${line}`;
+    });
+    if (cur) entries.push(cur);
+    for (const e of entries.map(tidy)) {
+      const m = e.match(/^(.{2,140}?):\s+(?=\S)(.*)$/);
+      if (m && !/\b(apply|use)\b/i.test(m[1] ?? ""))
+        ratesList.push({ heading: m[1] ?? "", body: m[2] ?? "" });
+      else if (ratesList.length) {
+        const last = ratesList[ratesList.length - 1] as { heading: string; body: string };
+        last.body = `${last.body} ${e}`;
+      } else ratesList.push({ heading: "", body: e });
+    }
+  }
+
+  const description = info.length ? tidy(info.join(" ")) : null;
+  const subject =
+    description?.match(/^(.{3,60}?)\s+(?:is|are|contains|provides|was)\b/)?.[1] ?? null;
+  const tagTitle = tidy(title.join(" "));
+  const display = big.map(tidy).filter(Boolean);
+  const gradeLike = /^\d+(?:\.\d+)?-\d+(?:\.\d+)?-\d+/;
+  const subtitle =
+    display.filter((b) => !gradeLike.test(b) && !display.indexOf(b)).length && display.length > 1
+      ? display
+          .slice(1)
+          .filter((b) => !gradeLike.test(b))
+          .join(" ") || null
+      : null;
+  grade ??=
+    display
+      .map((b) => b.match(/^(\d+(?:\.\d+)?-\d+(?:\.\d+)?-\d+(?:\.\d+)?)/)?.[1])
+      .find(Boolean) ?? null;
+  const nameHints = [tagTitle, subject, display.join(" "), display[0]].filter(
+    (s): s is string => !!s && s.length > 1,
+  );
+
   return {
-    title,
+    title: tagTitle || subject || display.join(" "),
+    nameHints,
+    subtitle,
+    display,
     grade,
     code,
     lbsPerGal: lbs ? Number(lbs) : null,
     rows,
     footnote: footnotes.length ? footnotes.join(" ") : null,
-    derivedFrom: sec["derived"] ?? null,
+    derivedFrom: derived.length ? tidy(derived.join(" ")) : null,
     nonPlantFood,
-    nonPlantFoodDerivedFrom: sec["npfDerived"] ?? null,
+    nonPlantFoodDerivedFrom: npfDerived.length ? tidy(npfDerived.join(" ")) : null,
+    description,
+    ratesList,
+    directions: dir.length ? tidy(dir.join(" ")) : null,
     notHazardous,
     signalWord,
-    hazardStatements,
+    hazardStatements: statements,
     precautionary,
-    directions: sec["dir"] ?? null,
-    rates: sec["rates"] ?? null,
   };
 }
+
+/** a specimen tag's lines (one column, title first) */
+export const parseTag = (lines: TagLine[]): TagData => parseLabel(lines);
 
 /**
  * GHS pictograms for a set of hazard statements (OSHA HazCom 2012 / GHS rev. 3
@@ -271,11 +538,11 @@ export function pictogramsFor(statements: string[]): string[] {
     out.add("GHS06");
   if (
     has(
-      /cancer|genetic defects|fertility|unborn child|damage to organs|damage to (?:the )?\w+ (?:system|organs)|allergy or asthma|enters airways|breast-fed/i,
+      /cancer|genetic defects|fertility|unborn child|damage to organs|damage to (?:the )?[\w ]{0,30}?(?:system|organs)|allergy or asthma|enters airways|breast-fed/i,
     )
   )
     out.add("GHS08");
-  const irritation = /causes skin irritation|serious eye irritation|allergic skin reaction/i;
+  const irritation = /skin irritation|eye irritation|allergic skin reaction/i;
   const otherSeven = /harmful if|respiratory irritation|drowsiness or dizziness|ozone/i;
   if (has(otherSeven) || (has(irritation) && !out.has("GHS05"))) out.add("GHS07");
   if (out.has("GHS06")) out.delete("GHS07");
@@ -323,21 +590,102 @@ const blankProduct = (id: string, brand: string, name: string, grade: string): P
     derived: "",
     desc: "",
     rates: "",
-    src: "specimen tag",
+    src: "uploaded label",
   }) as Product;
 
-/** catalog product for a tag title: "Dyna Gold Cal Mag", or the name alone if only one fits */
+const squash = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, "");
+
+/** "Dyna-Flo 8-24-8 121126.pdf" → "Dyna-Flo 8-24-8" (dates, "label", "editable" dropped) */
+export function fileStem(file: string): string {
+  return tidy(
+    file
+      .replace(/^.*[\\/]/, "")
+      .replace(/\.[a-z0-9]+$/i, "")
+      .replace(/[_]+/g, " ")
+      .replace(/\b(labels?|editable|specimen|tag|final|print|proof|copy|v\d+)\b/gi, " ")
+      .replace(/\b\d{5,8}\b/g, " ")
+      .replace(/\b\d{1,2}[-.]\d{1,2}[-.]\d{2,4}\b(?!-)/g, " "),
+  );
+}
+
+/** catalog product for a name: exact or a unique start, then brand + name inside it */
 export function matchTagProduct(title: string): Product | null {
+  if (!title.trim()) return null;
   const direct = findProduct(title).product;
   if (direct) return direct;
-  const squash = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, "");
   const t = squash(title);
-  const hits = PRODUCTS.filter(
-    (p) =>
-      t === squash(`${p.brand}${p.name}`) ||
-      (t.endsWith(squash(p.name)) && t.startsWith(squash(p.brand))),
-  );
-  return hits.length === 1 ? (hits[0] as Product) : null;
+  if (t.length < 4) return null;
+  // the longest brand + name the text starts with, then name alone after the brand
+  const hits = PRODUCTS.filter((p) => {
+    const full = squash(`${p.brand}${p.name}`);
+    return (
+      t === full ||
+      t.startsWith(full) ||
+      (t.startsWith(squash(p.brand)) && t.includes(squash(p.name)) && squash(p.name).length >= 3)
+    );
+  });
+  if (hits.length === 1) return hits[0] as Product;
+  if (hits.length > 1) {
+    // most specific: the longest name that fits
+    const best = [...hits].sort((a, b) => squash(b.name).length - squash(a.name).length);
+    if (squash((best[0] as Product).name).length > squash((best[1] as Product).name).length)
+      return best[0] as Product;
+  }
+  return null;
+}
+
+const BRANDS = [...new Set(PRODUCTS.map((p) => p.brand as string))].sort(
+  (a, b) => b.length - a.length,
+);
+const ELEMENTS: [string, string][] = [
+  ["iron", "fe"],
+  ["zinc", "zn"],
+  ["manganese", "mn"],
+  ["magnesium", "mg"],
+  ["calcium", "ca"],
+  ["copper", "cu"],
+  ["boron", "b"],
+  ["sulfur", "s"],
+  ["silicon", "si"],
+  ["molybdenum", "mo"],
+];
+const brandIn = (text: string) => BRANDS.find((b) => squash(text).startsWith(squash(b))) ?? null;
+const words = (s: string) =>
+  s
+    .toLowerCase()
+    .replace(/(\d)-(?=\d)/g, "$1~")
+    .split(/[^a-z0-9~]+/)
+    .filter((w) => w.length >= 2 || /\d/.test(w));
+
+/**
+ * The catalog product a label or tag is for. Its brand (from the file name, the text
+ * or the title) limits the choice; then an exact name, or the best score on grade and
+ * name words, wins, and only when it clearly beats the next one.
+ */
+function matchSource(tag: TagData, stem: string, hints: string[]): Product | null {
+  const brand = [stem, ...hints].map(brandIn).find(Boolean) ?? null;
+  const pool = brand ? PRODUCTS.filter((p) => p.brand === brand) : PRODUCTS;
+  for (const h of hints) {
+    const p = matchTagProduct(h);
+    if (p && (!brand || p.brand === brand)) return p;
+  }
+  let text = ` ${words([stem, ...hints, tag.description?.slice(0, 80) ?? ""].join(" ")).join(" ")} `;
+  // names use symbols where labels spell the element out ("15-0-0-6 Fe" / "Iron")
+  for (const [el, sym] of ELEMENTS) if (text.includes(` ${el} `)) text += `${sym} `;
+  const grade = tag.grade?.replace(/-/g, "~");
+  const scored = pool
+    .map((p) => {
+      const nameWords = words(p.name).filter((w) => !/^(dyna|flo|gold|green|gro)$/.test(w));
+      let score = 0;
+      for (const w of nameWords) score += text.includes(` ${w} `) ? (/\d/.test(w) ? 3 : 2) : -1;
+      const pg = words(p.grade)[0] ?? "";
+      if (grade && (pg === grade || nameWords.includes(grade))) score += 4;
+      return { p, score };
+    })
+    .sort((a, b) => b.score - a.score);
+  const [first, second] = scored;
+  if (first && first.score >= 4 && (!second || first.score - second.score >= 2)) return first.p;
+  return null;
 }
 
 export interface TagLabel {
@@ -346,54 +694,69 @@ export interface TagLabel {
   matched: boolean;
   content: LabelContent;
   tag: TagData;
+  /** "Dyna-Flo 8-24-8 121126.pdf, page 2" */
+  source: string;
+  /** claims for the line under the name, from the source's display type */
+  claims: string[];
   /** what was read, for the builder's status line */
   summary: string;
   notes: string[];
 }
 
-export function labelFromTag(tag: TagData, fileName: string): TagLabel {
+export function labelFromTag(
+  tag: TagData,
+  fileName: string,
+  page?: { n: number; of: number },
+): TagLabel {
   const notes: string[] = [];
-  const found = tag.title ? matchTagProduct(tag.title) : null;
+  const stem = fileStem(fileName);
+  const hints = [...tag.nameHints, stem, stem && tag.grade ? `${stem} ${tag.grade}` : ""].filter(
+    Boolean,
+  );
+  const found = matchSource(tag, stem, hints);
+  const name = tag.title || stem || "Product";
   const brandGuess =
-    PRODUCTS.map((p) => p.brand as string).find((b) =>
-      tag.title.toLowerCase().startsWith(b.toLowerCase()),
-    ) ?? "";
+    [...new Set(PRODUCTS.map((p) => p.brand as string))]
+      .sort((a, b) => b.length - a.length)
+      .find((b) => squash(name).startsWith(squash(b)) || squash(stem).startsWith(squash(b))) ?? "";
   const product =
     found ??
     blankProduct(
-      `tag-${
-        tag.title
-          .toLowerCase()
-          .replace(/[^a-z0-9]+/g, "-")
-          .replace(/^-|-$/g, "") || "product"
-      }`,
+      `tag-${squash(name) || "product"}`,
       brandGuess || "Miscellaneous",
-      tag.title.slice(brandGuess.length).trim() || tag.title || "Product",
+      squash(name).startsWith(squash(brandGuess)) && brandGuess
+        ? tidy(name.slice(brandGuess.length).replace(/^[\s-]+/, "")) || name
+        : name,
       tag.grade ?? "",
     );
-  if (!found)
-    notes.push(`"${tag.title}" isn't in the catalog: the label is made from the tag alone.`);
+  if (!found) notes.push(`"${name}" isn't in the catalog: the label is made from this file alone.`);
   const base = contentForProduct(product);
   const ghs = pictogramsFor(tag.hazardStatements);
   if (tag.signalWord && !ghs.length)
     notes.push(
-      "The tag has a signal word but no hazard statement that names a pictogram: check the SDS.",
+      tag.hazardStatements.length
+        ? "There's a signal word but no hazard statement that names a pictogram: check the SDS."
+        : `The label says ${tag.signalWord} with no hazard statements, so no pictogram is drawn: check the SDS.`,
     );
   if (ghs.length)
     notes.push(
-      `Pictograms chosen from the tag's hazard statements (${ghs.join(", ")}): confirm against the SDS.`,
+      `Pictograms chosen from the hazard statements (${ghs.join(", ")}): confirm against the SDS.`,
     );
-  if (!tag.rows.length)
-    notes.push("No guaranteed analysis rows with values were found on the tag.");
-  const dirFromTag = tag.directions;
-  const ratesFromTag = tag.rates ? [{ heading: "Application rates", body: tag.rates }] : [];
-  if (
-    found &&
-    !dirFromTag &&
-    !ratesFromTag.length &&
-    (base.directions || base.application_rates.length)
-  )
-    notes.push("Directions and application rates come from the original label (the tag has none).");
+  if (!tag.rows.length) notes.push("No guaranteed analysis rows with values were found.");
+  if (!tag.signalWord && !tag.notHazardous)
+    notes.push("No signal word or hazard line was found: check the hazard section.");
+  const rates = tag.ratesList.map((r) => ({
+    heading: r.heading || "Application rates",
+    body: r.body,
+  }));
+  const borrowed: string[] = [];
+  if (found && !tag.directions && base.directions) borrowed.push("directions");
+  if (found && !rates.length && base.application_rates.length) borrowed.push("application rates");
+  if (found && !tag.description && base.description) borrowed.push("product information");
+  if (borrowed.length)
+    notes.push(
+      `From the catalog's copy of the label (this file has none): ${borrowed.join(", ")}.`,
+    );
   const content: LabelContent = {
     ...base,
     guaranteed_analysis: { rows: tag.rows, footnote: tag.footnote },
@@ -401,9 +764,10 @@ export function labelFromTag(tag: TagData, fileName: string): TagLabel {
     non_plant_food: tag.nonPlantFood.length ? tag.nonPlantFood : base.non_plant_food,
     non_plant_food_derived_from: tag.nonPlantFoodDerivedFrom ?? base.non_plant_food_derived_from,
     weight_per_gallon_lbs: tag.lbsPerGal ?? base.weight_per_gallon_lbs,
-    directions: dirFromTag ?? (found ? base.directions : null),
-    use_notes: dirFromTag ? null : found ? base.use_notes : null,
-    application_rates: ratesFromTag.length ? ratesFromTag : found ? base.application_rates : [],
+    description: tag.description ?? (found ? base.description : null),
+    directions: tag.directions ?? (found ? base.directions : null),
+    use_notes: tag.directions ? null : found ? base.use_notes : null,
+    application_rates: rates.length ? rates : found ? base.application_rates : [],
     signal_word: tag.signalWord,
     not_hazardous: tag.notHazardous,
     hazard_statements: tag.hazardStatements,
@@ -411,10 +775,10 @@ export function labelFromTag(tag: TagData, fileName: string): TagLabel {
     precautionary: tag.precautionary,
     version: "draft",
     status: "draft",
-    seeded_from: `specimen tag: ${fileName}`,
+    seeded_from: `${fileName}${page && page.of > 1 ? ` p${page.n}` : ""}`,
     review_notes: [
       base.review_notes,
-      `Built from the specimen tag ${fileName}${tag.code ? ` (${tag.code})` : ""}.`,
+      `Built from ${fileName}${page && page.of > 1 ? `, page ${page.n}` : ""}${tag.code ? ` (${tag.code})` : ""}.`,
     ]
       .filter(Boolean)
       .join(" "),
@@ -427,19 +791,38 @@ export function labelFromTag(tag: TagData, fileName: string): TagLabel {
     tag.precautionary.disposal,
     tag.precautionary.other,
   ].filter(Boolean).length;
+  const plural = (n: number, w: string) => `${n} ${w}${n === 1 ? "" : "s"}`;
   const summary = [
-    found ? `Matched ${product.brand} ${product.name}` : `Read "${tag.title}"`,
+    found ? `Matched ${product.brand} ${product.name}` : `Read "${name}"`,
     tag.grade ? `grade ${tag.grade}` : null,
-    `${gaCount} analysis line${gaCount === 1 ? "" : "s"}`,
+    plural(gaCount, "analysis line"),
     tag.lbsPerGal ? `${tag.lbsPerGal} lb/gal` : null,
+    rates.length ? plural(rates.length, "rate") : null,
+    tag.directions ? "directions" : null,
     tag.notHazardous
       ? "not hazardous"
       : tag.signalWord
-        ? `${tag.signalWord}, ${tag.hazardStatements.length} hazard statement${tag.hazardStatements.length === 1 ? "" : "s"}`
+        ? `${tag.signalWord}, ${plural(tag.hazardStatements.length, "hazard statement")}`
         : null,
-    `${precCount} precaution${precCount === 1 ? "" : "s"}`,
+    plural(precCount, "precaution"),
   ]
     .filter(Boolean)
     .join(" · ");
-  return { product, matched: !!found, content, tag, summary, notes };
+  const nameKey = squash(`${product.brand} ${product.name} ${name}`);
+  const sub = tag.display
+    .filter(
+      (d) => !/^\d+(?:\.\d+)?-\d+/.test(d) && !nameKey.includes(squash(d)) && !BRANDS.includes(d),
+    )
+    .join(" ");
+  const claims = sub ? [tidy(sub)] : [];
+  return {
+    product,
+    matched: !!found,
+    content,
+    tag,
+    source: `${fileName}${page && page.of > 1 ? `, page ${page.n}` : ""}`,
+    claims,
+    summary,
+    notes,
+  };
 }
