@@ -463,3 +463,14 @@
   outline: 2px solid var(--lsb-brand-dark);
   outline-offset: -2px;
 }
+
+/* specimen tag result */
+.lsb-tag-sum {
+  margin: 0;
+}
+.lsb-tag-notes {
+  margin: 4px 0 0;
+  padding-left: 18px;
+  color: var(--lsb-muted);
+  font-size: 13px;
+}

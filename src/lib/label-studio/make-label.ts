@@ -17,6 +17,8 @@ export interface LabelSpec {
   jugGal: number | null;
   mock: boolean;
   copy?: LabelCopy;
+  /** label content to use instead of the catalog's (a specimen tag read by tag.ts) */
+  content?: LabelContent;
 }
 
 /** "18-3-6" from the Total N / P2O5 / K2O rows. */
@@ -29,7 +31,7 @@ export function npkFromGa(content: LabelContent): string | null {
 }
 
 export function inputFor(spec: LabelSpec): LabelInput {
-  const content = contentForProduct(spec.product);
+  const content = spec.content ?? contentForProduct(spec.product);
   const copy: LabelCopy = { ...defaultCopy(spec.product, content), ...spec.copy };
   if (!copy.analysisLine) copy.analysisLine = npkFromGa(content) ?? "";
   return {

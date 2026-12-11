@@ -199,6 +199,8 @@
       document.head.append(style);
       form.hidden = true;
       const s = document.createElement("script");
+      // a module: the bundle (pdf.js, for specimen tags) uses import.meta
+      s.type = "module";
       s.textContent = app.js;
       document.body.append(s);
     });

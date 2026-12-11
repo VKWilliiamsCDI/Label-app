@@ -12,6 +12,7 @@ import {
   type ImageInfo,
 } from "@/lib/label-studio/palette-from-image";
 import { contentForProduct, defaultCopy } from "@/lib/label-studio/stand-in";
+import { labelFromTag, parseTag, type TagLabel } from "@/lib/label-studio/tag";
 import { DesignSwitch } from "./DesignSwitch";
 import { LabelPreview, type Overlays } from "./LabelPreview";
 import "./builder.css";
@@ -103,11 +104,41 @@ export function Builder({ saveFile }: { saveFile: SaveFile }) {
     const curOk = words.every((w) => cur.includes(w)) || cur.includes(words.join(""));
     if (first && !curOk) setProductId(first.id);
   };
+  // a specimen tag, once read, supplies the product and its label content
+  const [tag, setTag] = useState<TagLabel | null>(null);
+  const [tagBusy, setTagBusy] = useState(false);
+  const [tagErr, setTagErr] = useState("");
   const product = useMemo(
-    () => PRODUCTS.find((p) => p.id === productId) ?? DEFAULT_PRODUCT,
-    [productId],
+    () => tag?.product ?? PRODUCTS.find((p) => p.id === productId) ?? DEFAULT_PRODUCT,
+    [productId, tag],
   );
-  const content = useMemo(() => contentForProduct(product), [product]);
+  const content = useMemo(() => tag?.content ?? contentForProduct(product), [product, tag]);
+
+  async function onTag(e: ChangeEvent<HTMLInputElement>) {
+    setTagErr("");
+    const file = e.target.files?.[0];
+    e.target.value = "";
+    if (!file) return;
+    setTagBusy(true);
+    try {
+      const { pdfTagLines } = await import("@/lib/label-studio/tag-pdf");
+      const lines = await pdfTagLines(new Uint8Array(await file.arrayBuffer()));
+      const read = lines.length ? labelFromTag(parseTag(lines), file.name) : null;
+      if (!read) setTagErr("No text in that PDF (a scanned tag?). Use the tag's original PDF.");
+      else if (!read.tag.title && !read.tag.rows.length)
+        setTagErr("That PDF doesn't look like a specimen tag: no name or analysis found.");
+      else {
+        setTag(read);
+        setFind("");
+        if (read.matched) setProductId(read.product.id);
+      }
+    } catch (err) {
+      console.error(err);
+      setTagErr("That file couldn't be read as a PDF.");
+    } finally {
+      setTagBusy(false);
+    }
+  }
 
   const [format, setFormat] = useState<Shape>("tall");
   const [design, setDesign] = useState<Design>("bands");
@@ -147,6 +178,7 @@ export function Builder({ saveFile }: { saveFile: SaveFile }) {
       design,
       jugGal: Number(jugGal) > 0 ? Number(jugGal) : null,
       mock,
+      ...(tag ? { content: tag.content } : {}),
       copy: {
         ...(analysis.trim() ? { analysisLine: analysis.trim() } : {}),
         claims: claimsText
@@ -168,6 +200,7 @@ export function Builder({ saveFile }: { saveFile: SaveFile }) {
       mock,
       analysis,
       claimsText,
+      tag,
     ],
   );
 
@@ -264,7 +297,18 @@ export function Builder({ saveFile }: { saveFile: SaveFile }) {
               : `All ${PRODUCTS.length} products`}
           </p>
           <label htmlFor="lsb-product">CDI product</label>
-          <select id="lsb-product" value={productId} onChange={(e) => setProductId(e.target.value)}>
+          <select
+            id="lsb-product"
+            value={tag && !tag.matched ? "__tag" : productId}
+            onChange={(e) => {
+              if (e.target.value === "__tag") return;
+              setTag(null);
+              setProductId(e.target.value);
+            }}
+          >
+            {tag && !tag.matched ? (
+              <option value="__tag">From the tag: {tag.tag.title || "product"}</option>
+            ) : null}
             {shownGroups.map((g) => (
               <optgroup key={g.brand} label={g.brand}>
                 {g.items.map((p) => (
@@ -277,8 +321,45 @@ export function Builder({ saveFile }: { saveFile: SaveFile }) {
           </select>
           <p className="lsb-hint">
             {product.brand} · {product.grade}
-            {product.wt ? ` · ${product.wt} lb/gal` : " · weight per gallon missing"}
+            {(content.weight_per_gallon_lbs ?? product.wt)
+              ? ` · ${content.weight_per_gallon_lbs ?? product.wt} lb/gal`
+              : " · weight per gallon missing"}
           </p>
+          <label htmlFor="lsb-tag">Or start from a specimen tag (PDF)</label>
+          <input
+            id="lsb-tag"
+            type="file"
+            accept="application/pdf,.pdf"
+            onChange={onTag}
+            disabled={tagBusy}
+            aria-describedby="lsb-tag-hint"
+          />
+          <div id="lsb-tag-hint" aria-live="polite">
+            {tagBusy ? <p className="lsb-hint">Reading the tag…</p> : null}
+            {tagErr ? <p className="lsb-err">{tagErr}</p> : null}
+            {tag ? (
+              <div className="lsb-ok">
+                <p className="lsb-tag-sum">
+                  {tag.summary}.{" "}
+                  <button type="button" className="lsb-link" onClick={() => setTag(null)}>
+                    Stop using the tag
+                  </button>
+                </p>
+                {tag.notes.length ? (
+                  <ul className="lsb-tag-notes">
+                    {tag.notes.map((n) => (
+                      <li key={n}>{n}</li>
+                    ))}
+                  </ul>
+                ) : null}
+              </div>
+            ) : (
+              <p className="lsb-hint">
+                The label is made from what the tag prints: analysis, derived from, lb/gal, hazards
+                and precautions.
+              </p>
+            )}
+          </div>
           <label htmlFor="lsb-name">Name on the label</label>
           <input
             id="lsb-name"
