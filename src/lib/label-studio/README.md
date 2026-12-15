@@ -37,7 +37,7 @@ of hex codes), choose Tall or Squat and one of three designs, preview, and downl
   [bracketed] stand-ins. Until label_content is approved the PDF carries a DRAFT PROOF watermark
   (Sample mode hides the GA and drops the watermark).
 - `export-pdf.ts`: one page per label at trim + bleed, TrimBox/BleedBox set, vector barcode,
-  pictograms and icons, optional 0.25 pt cut line. Fonts are standard Helvetica (not embedded yet).
+  pictograms and icons, optional 0.25 pt cut line. Fonts are Arimo (Regular, Bold, Italic, Bold Italic; SIL OFL, files in `src/assets/fonts`), embedded and subset.
 - Standalone copy: `STUDIO_PAGE_PASSWORD=... bun run studio:page out.html` bundles the builder into
   one encrypted HTML file that opens with the password.
 
@@ -85,6 +85,6 @@ per row (`zip.ts`, stored). A template CSV downloads from the tab.
 
 1. Migration + seeds — done.
    2–4. Tall and squat templates — three designs each, stand-in copy; need dielines to confirm sizes.
-2. PDF — done (fonts not embedded yet). PPTX — to do.
+2. PDF — done (Arimo embedded). PPTX — to do.
 3. Sample mode — done (stamp wording pending compliance). Version stamp — done.
 4. Compliance editor + approval gate — to do.
