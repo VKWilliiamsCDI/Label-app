@@ -24,8 +24,9 @@ export const Route = createFileRoute("/label-studio")({
 });
 
 const TABS = [
-  { to: "/label-studio/new", label: "Build a label", exact: false },
-  { to: "/label-studio", label: "Jobs", exact: true },
+  { to: "/label-studio/new", label: "Build a label", exact: false, compliance: false },
+  { to: "/label-studio", label: "Jobs", exact: true, compliance: false },
+  { to: "/label-studio/compliance", label: "Compliance", exact: false, compliance: true },
 ] as const;
 
 function StudioShell() {
@@ -47,7 +48,7 @@ function StudioShell() {
         Staff · Label Studio
       </p>
       <nav className="mt-2 flex gap-1.5 border-b border-line pb-3" aria-label="Label Studio">
-        {TABS.map((t) => (
+        {TABS.filter((t) => !t.compliance || access.data.compliance).map((t) => (
           <Link
             key={t.to}
             to={t.to}

@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { ApprovedContentProvider } from "@/components/label-studio/approved-content";
 import { LabelStudioApp } from "@/components/label-studio/LabelStudioApp";
 
 export const Route = createFileRoute("/label-studio/new")({ component: NewLabel });
@@ -18,7 +19,9 @@ function NewLabel() {
   return (
     <div className="mt-6">
       <h1 className="mb-4 text-3xl font-extrabold tracking-tight">Build a label</h1>
-      <LabelStudioApp saveFile={saveFile} />
+      <ApprovedContentProvider>
+        <LabelStudioApp saveFile={saveFile} />
+      </ApprovedContentProvider>
     </div>
   );
 }
