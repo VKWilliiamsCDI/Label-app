@@ -5,7 +5,7 @@ import type { Box, Op } from "./engine";
  * Text measuring and line breaking. Lines are broken HERE, once, with Helvetica
  * metrics, and every renderer draws the lines it is given — so the preview, the
  * PDF and the PPTX break in the same places. The preview draws with Arimo / Arial,
- * which share Helvetica's widths; the PDF exporter will embed Arimo.
+ * which share Helvetica's widths; the PDF exporter embeds Arimo.
  */
 
 const REGULAR = Font.load(FontNames.Helvetica);

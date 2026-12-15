@@ -1,6 +1,6 @@
+import fontkit from "@pdf-lib/fontkit";
 import {
   PDFDocument,
-  StandardFonts,
   concatTransformationMatrix,
   degrees,
   popGraphicsState,
@@ -12,16 +12,48 @@ import {
 } from "pdf-lib";
 import type { Op, ResolvedLabel } from "./engine";
 import { PRINT } from "./print-config";
+import arimoRegularUrl from "@/assets/fonts/Arimo-Regular.ttf";
+import arimoBoldUrl from "@/assets/fonts/Arimo-Bold.ttf";
+import arimoItalicUrl from "@/assets/fonts/Arimo-Italic.ttf";
+import arimoBoldItalicUrl from "@/assets/fonts/Arimo-BoldItalic.ttf";
 
 /**
  * PDF proof from ResolvedLabels — the same object the preview draws, one page
  * per label, at trim + bleed. Vector throughout (barcode, pictograms, icons);
  * logos are placed at their native resolution.
  *
- * Fonts: standard Helvetica (not embedded). Its widths are what the line breaker
- * used, so text sits where the preview shows it; embedding Arimo for final print
- * files is a later step. Colors are RGB: the printer converts to CMYK.
+ * Fonts: Arimo Regular / Bold / Italic / Bold Italic, embedded and subset to the
+ * glyphs used, so the proof prints the same on any RIP. Arimo shares Helvetica's
+ * widths, which is what the line breaker measured with, so text sits where the
+ * preview shows it. Colors are RGB: the printer converts to CMYK.
  */
+
+/** Raw TrueType bytes for the four label faces. */
+export interface LabelFontBytes {
+  regular: ArrayBuffer | Uint8Array;
+  bold: ArrayBuffer | Uint8Array;
+  italic: ArrayBuffer | Uint8Array;
+  boldItalic: ArrayBuffer | Uint8Array;
+}
+
+let fontBytes: Promise<LabelFontBytes> | null = null;
+
+/** Fetches the bundled Arimo files once per page load. */
+export function loadLabelFonts(): Promise<LabelFontBytes> {
+  const get = async (url: string) => {
+    const r = await fetch(url);
+    if (!r.ok) throw new Error(`Could not load label font ${url} (${r.status})`);
+    return r.arrayBuffer();
+  };
+  fontBytes ??= Promise.all([
+    get(arimoRegularUrl),
+    get(arimoBoldUrl),
+    get(arimoItalicUrl),
+    get(arimoBoldItalicUrl),
+  ]).then(([regular, bold, italic, boldItalic]) => ({ regular, bold, italic, boldItalic }));
+  fontBytes.catch(() => (fontBytes = null)); // let a later export retry
+  return fontBytes;
+}
 
 const hex = (h: string) => {
   let m = h.replace("#", "");
@@ -34,12 +66,13 @@ const hex = (h: string) => {
   );
 };
 
-/** WinAnsi can't encode some characters Helvetica would need. */
-const winAnsi = (s: string) =>
-  s
-    .replace(/≤/g, "<=")
-    .replace(/≥/g, ">=")
-    .replace(/[\u2009\u202F]/g, " ");
+/** Arimo has ≤ ≥ and thin spaces; only drop characters it has no glyph for. */
+const charSets = new WeakMap<PDFFont, Set<number>>();
+const encodable = (font: PDFFont, s: string) => {
+  let ok = charSets.get(font);
+  if (!ok) charSets.set(font, (ok = new Set(font.getCharacterSet())));
+  return [...s].map((ch) => (ok.has(ch.codePointAt(0)!) ? ch : "?")).join("");
+};
 
 interface Ctx {
   page: PDFPage;
@@ -188,7 +221,7 @@ function drawSvgOp(c: Ctx, op: Extract<Op, { kind: "svg" }>) {
   for (const t of art.texts) {
     const size = t.size * k;
     const w = c.bold.widthOfTextAtSize(t.text, size);
-    c.page.drawText(winAnsi(t.text), {
+    c.page.drawText(encodable(c.bold, t.text), {
       x: x0 + t.x * k - w / 2,
       y: y0 - t.y * k,
       size,
@@ -234,15 +267,17 @@ async function drawOp(doc: PDFDocument, c: Ctx, op: Op) {
       });
       return;
     }
-    case "text":
-      c.page.drawText(winAnsi(op.text), {
+    case "text": {
+      const font = op.italic ? (op.bold ? c.boldItalic : c.italic) : op.bold ? c.bold : c.regular;
+      c.page.drawText(encodable(font, op.text), {
         x: X(c, op.x),
         y: Y(c, op.y),
         size: op.size,
-        font: op.italic ? (op.bold ? c.boldItalic : c.italic) : op.bold ? c.bold : c.regular,
+        font,
         color: hex(op.color),
       });
       return;
+    }
     case "line":
       c.page.drawLine({
         start: { x: X(c, op.x1), y: Y(c, op.y1) },
@@ -274,16 +309,20 @@ export interface PdfOptions {
   /** diagonal DRAFT PROOF watermark (draft label_content outside Mock mode) */
   draftWatermark: boolean;
   title: string;
+  /** font files; defaults to the bundled Arimo (fetched in the browser) */
+  fonts?: LabelFontBytes;
 }
 
 export async function labelsToPdf(labels: ResolvedLabel[], opts: PdfOptions): Promise<Uint8Array> {
   const doc = await PDFDocument.create();
   doc.setTitle(opts.title);
   doc.setCreator("CDI Label Studio");
-  const regular = await doc.embedFont(StandardFonts.Helvetica);
-  const bold = await doc.embedFont(StandardFonts.HelveticaBold);
-  const italic = await doc.embedFont(StandardFonts.HelveticaOblique);
-  const boldItalic = await doc.embedFont(StandardFonts.HelveticaBoldOblique);
+  doc.registerFontkit(fontkit);
+  const f = opts.fonts ?? (await loadLabelFonts());
+  const regular = await doc.embedFont(f.regular, { subset: true });
+  const bold = await doc.embedFont(f.bold, { subset: true });
+  const italic = await doc.embedFont(f.italic, { subset: true });
+  const boldItalic = await doc.embedFont(f.boldItalic, { subset: true });
   const images = new Map<string, PDFImage>();
   for (const label of labels) {
     const b = label.bleed;

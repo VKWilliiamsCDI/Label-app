@@ -35,6 +35,19 @@ const result = await Bun.build({
         }));
       },
     },
+    {
+      // PDF fonts: inline as data: URLs so the one-file page can still embed them
+      name: "inline-fonts",
+      setup(build) {
+        build.onLoad({ filter: /\.ttf$/ }, async (args) => ({
+          contents: `export default ${JSON.stringify(
+            "data:font/ttf;base64," +
+              Buffer.from(await Bun.file(args.path).arrayBuffer()).toString("base64"),
+          )}`,
+          loader: "js",
+        }));
+      },
+    },
   ],
 });
 if (!result.success) {
