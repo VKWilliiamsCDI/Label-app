@@ -13,6 +13,7 @@ import { labelsToPdf } from "@/lib/label-studio/export-pdf";
 import { inputFor, pdfName, resolveSpec } from "@/lib/label-studio/make-label";
 import { analyzeImage, readAsDataUrl, type ImageInfo } from "@/lib/label-studio/palette-from-image";
 import { isZip, logoMime, toDataUrl, unzip } from "@/lib/label-studio/unzip";
+import { useApprovedContent } from "./approved-context";
 import { saveErrorMessage, type SaveFile } from "./Builder";
 import { DesignSwitch } from "./DesignSwitch";
 import { LabelPreview } from "./LabelPreview";
@@ -51,14 +52,18 @@ export function BulkBuilder({ saveFile }: { saveFile: SaveFile }) {
     [productId, format, design, jugGal, mock],
   );
   /** size / design picked for one row on the proof toolbar; beats the CSV */
+  const approved = useApprovedContent();
   const [overrides, setOverrides] = useState<Record<number, { format: Shape; design: Design }>>({});
   const rows: BulkRow[] = useMemo(
     () =>
       (csv ? buildRows(csv, defaults, logos) : []).map((r) => {
         const o = overrides[r.line];
-        return o && r.spec ? { ...r, spec: { ...r.spec, ...o } } : r;
+        if (!r.spec) return r;
+        // compliance-approved text, when the product has it, prints without DRAFT PROOF
+        const content = r.spec.content ?? approved.byProduct.get(r.spec.product.id);
+        return { ...r, spec: { ...r.spec, ...o, ...(content ? { content } : {}) } };
       }),
-    [csv, defaults, logos, overrides],
+    [csv, defaults, logos, overrides, approved],
   );
   const ready = rows.filter((r) => r.spec);
   const current = rows[selected] ?? rows[0];
@@ -174,14 +179,15 @@ export function BulkBuilder({ saveFile }: { saveFile: SaveFile }) {
 
   async function makePdf(row: BulkRow) {
     if (!row.spec) throw new Error(`Row ${row.line} has errors.`);
-    const input = inputFor(row.spec);
+    const spec = row.spec;
+    const input = inputFor(spec);
     const draft = input.content.status !== "approved" && !input.mock;
-    const bytes = await labelsToPdf([resolveSpec(row.spec)], {
+    const bytes = await labelsToPdf([resolveSpec(spec)], {
       cutPath: true,
       draftWatermark: draft,
       title: `${row.partner} ${input.productName}`,
     });
-    return { bytes, name: pdfName(row.spec, draft) };
+    return { bytes, name: pdfName(spec, draft) };
   }
 
   async function downloadOne(asZip: boolean) {

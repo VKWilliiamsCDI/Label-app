@@ -13,6 +13,8 @@ import {
 } from "@/lib/label-studio/palette-from-image";
 import { contentForProduct, defaultCopy } from "@/lib/label-studio/stand-in";
 import { labelFromTag, parseLabel, type TagLabel } from "@/lib/label-studio/tag";
+import type { LabelContent } from "@/lib/label-studio/types";
+import { useApprovedContent } from "./approved-context";
 import { DesignSwitch } from "./DesignSwitch";
 import { LabelPreview, type Overlays } from "./LabelPreview";
 import "./builder.css";
@@ -114,7 +116,13 @@ export function Builder({ saveFile }: { saveFile: SaveFile }) {
     () => tag?.product ?? PRODUCTS.find((p) => p.id === productId) ?? DEFAULT_PRODUCT,
     [productId, tag],
   );
-  const content = useMemo(() => tag?.content ?? contentForProduct(product), [product, tag]);
+  // compliance-approved text wins over the catalog stand-ins; text read from a file stays a draft
+  const approved = useApprovedContent();
+  const approvedContent = approved.byProduct.get(product.id) ?? null;
+  const content = useMemo(
+    () => tag?.content ?? approvedContent ?? contentForProduct(product),
+    [product, tag, approvedContent],
+  );
 
   function pickSource(read: TagLabel | null) {
     setTag(read);
@@ -231,7 +239,7 @@ export function Builder({ saveFile }: { saveFile: SaveFile }) {
       design,
       jugGal: Number(jugGal) > 0 ? Number(jugGal) : null,
       mock,
-      ...(tag ? { content: tag.content } : {}),
+      content,
       copy: {
         ...(analysis.trim() ? { analysisLine: analysis.trim() } : {}),
         claims: claimsText
@@ -253,7 +261,7 @@ export function Builder({ saveFile }: { saveFile: SaveFile }) {
       mock,
       analysis,
       claimsText,
-      tag,
+      content,
     ],
   );
 
@@ -379,6 +387,12 @@ export function Builder({ saveFile }: { saveFile: SaveFile }) {
               ? ` · ${content.weight_per_gallon_lbs ?? product.wt} lb/gal`
               : " · weight per gallon missing"}
           </p>
+          <ApprovalNote
+            content={content}
+            fromFile={!!tag}
+            approvedElsewhere={!!tag && !!approvedContent}
+            loadError={approved.error}
+          />
           <label htmlFor="lsb-tag">
             Or start from a current label or specimen tag (PDF or ZIP)
           </label>
@@ -670,10 +684,43 @@ export function Builder({ saveFile }: { saveFile: SaveFile }) {
           <p className="lsb-hint">
             Directions, hazard and precaution text in [brackets] are stand-ins until compliance
             approves each product's copy. Until then the PDF is stamped DRAFT PROOF unless Sample
-            mode is on.
+            mode is on. Products with approved text print without the stamp.
           </p>
         </div>
       </div>
     </div>
+  );
+}
+
+/** Under the product picker: is this label's text approved, and by whom. */
+function ApprovalNote({
+  content,
+  fromFile,
+  approvedElsewhere,
+  loadError,
+}: {
+  content: LabelContent;
+  fromFile: boolean;
+  approvedElsewhere: boolean;
+  loadError: string | null;
+}) {
+  if (content.status === "approved")
+    return (
+      <p className="lsb-ok">
+        Approved text, version {content.version}
+        {content.approved_by ? ` by ${content.approved_by}` : ""}
+        {content.approved_at ? ` on ${new Date(content.approved_at).toLocaleDateString()}` : ""}.
+        The PDF prints without the DRAFT PROOF stamp.
+      </p>
+    );
+  return (
+    <p className="lsb-hint">
+      {fromFile
+        ? approvedElsewhere
+          ? "Text read from your file is a draft. This product has approved text: pick it from the list again to use it."
+          : "Text read from your file is a draft until compliance approves it."
+        : "Draft text: not yet approved by compliance, so the PDF is stamped DRAFT PROOF."}
+      {loadError ? ` (Approved text couldn't be loaded: ${loadError})` : ""}
+    </p>
   );
 }

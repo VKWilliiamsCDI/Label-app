@@ -81,10 +81,30 @@ with or without extension), and the CSV step also takes one ZIP holding the CSV 
 with errors are listed and skipped. Download everything as one combined PDF, or a ZIP with one PDF
 per row (`zip.ts`, stored). A template CSV downloads from the tab.
 
+## Compliance review
+
+`/label-studio/compliance` (tab shown only to `COMPLIANCE_EMAILS`) lists every catalog product
+as Not started / Waiting for approval / Approved. `/label-studio/compliance/<product id>`
+(`ComplianceEditor.tsx`) edits every label_content field with a live preview, starting from the
+saved row, the catalog + printed-label copy (`stand-in.ts`), or an uploaded label PDF (`tag.ts`).
+
+- **Save draft** writes the row as `draft`. **Approve as version** (e.g. `01 12.2026`) needs the
+  "I checked this text" box and no blocking problems (`content-rules.ts`: no [bracketed]
+  stand-ins, a GA, a signal word when hazards are set, an unused version name). The server
+  (`content.functions.ts`) re-checks all of that and stamps `approved_by` / `approved_at` from
+  the caller; the `label_content_snapshot` trigger copies it to `label_content_versions`.
+- Who can approve: anyone in `COMPLIANCE_EMAILS`.
+- The builders (single and bulk) print a product's **latest approved version**
+  (`ApprovedContentProvider`), without the DRAFT PROOF stamp. Saving a new draft doesn't pull the
+  approved version out of print; approving the draft replaces it. Text read from an uploaded
+  file in the builder is always a draft. The standalone HTML copy has no server, so it is
+  always draft.
+- Needs `supabase/migrations/20261215000000_label_content_not_hazardous.sql`.
+
 ## Status
 
 1. Migration + seeds — done.
    2–4. Tall and squat templates — three designs each, stand-in copy; need dielines to confirm sizes.
 2. PDF — done (fonts not embedded yet). PPTX — to do.
 3. Sample mode — done (stamp wording pending compliance). Version stamp — done.
-4. Compliance editor + approval gate — to do.
+4. Compliance editor + approval gate — done (see Compliance review below).

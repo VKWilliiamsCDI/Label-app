@@ -15,6 +15,8 @@ import { Route as LabelStudioRouteImport } from './routes/label-studio'
 import { Route as LoginRouteImport } from './routes/login'
 import { Route as LabelStudioIndexRouteImport } from './routes/label-studio.index'
 import { Route as LabelStudioNewRouteImport } from './routes/label-studio.new'
+import { Route as LabelStudioComplianceIndexRouteImport } from './routes/label-studio.compliance.index'
+import { Route as LabelStudioComplianceProductIdRouteImport } from './routes/label-studio.compliance.$productId'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -46,6 +48,18 @@ const LabelStudioNewRoute = LabelStudioNewRouteImport.update({
   path: '/new',
   getParentRoute: () => LabelStudioRoute,
 } as any)
+const LabelStudioComplianceIndexRoute =
+  LabelStudioComplianceIndexRouteImport.update({
+    id: '/compliance/',
+    path: '/compliance/',
+    getParentRoute: () => LabelStudioRoute,
+  } as any)
+const LabelStudioComplianceProductIdRoute =
+  LabelStudioComplianceProductIdRouteImport.update({
+    id: '/compliance/$productId',
+    path: '/compliance/$productId',
+    getParentRoute: () => LabelStudioRoute,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -54,6 +68,8 @@ export interface FileRoutesByFullPath {
   '/login': typeof LoginRoute
   '/label-studio/new': typeof LabelStudioNewRoute
   '/label-studio/': typeof LabelStudioIndexRoute
+  '/label-studio/compliance/$productId': typeof LabelStudioComplianceProductIdRoute
+  '/label-studio/compliance/': typeof LabelStudioComplianceIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -61,6 +77,8 @@ export interface FileRoutesByTo {
   '/login': typeof LoginRoute
   '/label-studio/new': typeof LabelStudioNewRoute
   '/label-studio': typeof LabelStudioIndexRoute
+  '/label-studio/compliance/$productId': typeof LabelStudioComplianceProductIdRoute
+  '/label-studio/compliance': typeof LabelStudioComplianceIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -70,6 +88,8 @@ export interface FileRoutesById {
   '/login': typeof LoginRoute
   '/label-studio/new': typeof LabelStudioNewRoute
   '/label-studio/': typeof LabelStudioIndexRoute
+  '/label-studio/compliance/$productId': typeof LabelStudioComplianceProductIdRoute
+  '/label-studio/compliance/': typeof LabelStudioComplianceIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -80,8 +100,17 @@ export interface FileRouteTypes {
     | '/login'
     | '/label-studio/new'
     | '/label-studio/'
+    | '/label-studio/compliance/$productId'
+    | '/label-studio/compliance/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/insights' | '/login' | '/label-studio/new' | '/label-studio'
+  to:
+    | '/'
+    | '/insights'
+    | '/login'
+    | '/label-studio/new'
+    | '/label-studio'
+    | '/label-studio/compliance/$productId'
+    | '/label-studio/compliance'
   id:
     | '__root__'
     | '/'
@@ -90,6 +119,8 @@ export interface FileRouteTypes {
     | '/login'
     | '/label-studio/new'
     | '/label-studio/'
+    | '/label-studio/compliance/$productId'
+    | '/label-studio/compliance/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -143,17 +174,35 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LabelStudioNewRouteImport
       parentRoute: typeof LabelStudioRoute
     }
+    '/label-studio/compliance/': {
+      id: '/label-studio/compliance/'
+      path: '/compliance'
+      fullPath: '/label-studio/compliance/'
+      preLoaderRoute: typeof LabelStudioComplianceIndexRouteImport
+      parentRoute: typeof LabelStudioRoute
+    }
+    '/label-studio/compliance/$productId': {
+      id: '/label-studio/compliance/$productId'
+      path: '/compliance/$productId'
+      fullPath: '/label-studio/compliance/$productId'
+      preLoaderRoute: typeof LabelStudioComplianceProductIdRouteImport
+      parentRoute: typeof LabelStudioRoute
+    }
   }
 }
 
 interface LabelStudioRouteChildren {
   LabelStudioNewRoute: typeof LabelStudioNewRoute
   LabelStudioIndexRoute: typeof LabelStudioIndexRoute
+  LabelStudioComplianceProductIdRoute: typeof LabelStudioComplianceProductIdRoute
+  LabelStudioComplianceIndexRoute: typeof LabelStudioComplianceIndexRoute
 }
 
 const LabelStudioRouteChildren: LabelStudioRouteChildren = {
   LabelStudioNewRoute: LabelStudioNewRoute,
   LabelStudioIndexRoute: LabelStudioIndexRoute,
+  LabelStudioComplianceProductIdRoute: LabelStudioComplianceProductIdRoute,
+  LabelStudioComplianceIndexRoute: LabelStudioComplianceIndexRoute,
 }
 
 const LabelStudioRouteWithChildren = LabelStudioRoute._addFileChildren(

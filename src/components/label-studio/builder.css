@@ -474,3 +474,110 @@
   color: var(--lsb-muted);
   font-size: 13px;
 }
+
+/* ------------------------------------------------------------------------- */
+/* Compliance editor (ComplianceEditor.tsx): form on the left, approve + preview on the right */
+.lsc {
+  grid-template-columns: minmax(0, 1fr);
+}
+@media (min-width: 1000px) {
+  .lsc {
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  }
+  .lsc .lsb-out {
+    position: sticky;
+    top: 12px;
+  }
+}
+.lsc-form {
+  grid-template-columns: minmax(0, 1fr);
+}
+.lsc textarea,
+.lsc input[type="number"] {
+  width: 100%;
+  font: 15px/1.4 var(--lsb-font);
+  padding: 8px 10px;
+  border: 1px solid var(--lsb-line);
+  border-radius: 8px;
+  background: #fff;
+  color: var(--lsb-ink);
+  resize: vertical;
+}
+.lsc-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  align-items: end;
+  margin-top: 8px;
+}
+.lsc-row > div {
+  flex: 1 1 180px;
+}
+.lsc-file {
+  margin: 0 !important;
+  cursor: pointer;
+}
+.lsc-notes {
+  white-space: pre-line;
+}
+.lsc-ga {
+  display: grid;
+  gap: 10px;
+}
+.lsc-ga-row {
+  display: grid;
+  gap: 4px;
+  padding-bottom: 8px;
+  border-bottom: 1px dashed var(--lsb-line);
+}
+.lsc-mini {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 70px 90px auto auto;
+  gap: 6px;
+  align-items: center;
+}
+.lsc-mini.lsc-child {
+  grid-template-columns: auto minmax(0, 1fr) 90px auto;
+}
+.lsc-mini .lsb-check {
+  margin: 0;
+  white-space: nowrap;
+}
+.lsc button.lsb-secondary,
+.lsc label.lsb-secondary {
+  min-height: 40px;
+  padding: 0 14px;
+  border-radius: 6px;
+  font: 700 14px var(--lsb-font);
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+}
+.lsc-indent {
+  padding-left: 10px;
+  color: var(--lsb-muted);
+}
+.lsc-rate {
+  display: grid;
+  gap: 4px;
+  margin-bottom: 10px;
+}
+.lsc-ghs {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+  gap: 0 12px;
+}
+.lsc-ghs .lsb-check {
+  margin: 4px 0;
+}
+.lsc-approve .lsb-primary,
+.lsc-approve .lsb-secondary {
+  width: 100%;
+  margin-top: 8px;
+}
+.lsc-problems,
+.lsc-versions {
+  margin: 8px 0;
+  padding-left: 18px;
+  font-size: 13px;
+}
