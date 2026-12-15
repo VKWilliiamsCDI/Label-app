@@ -10,7 +10,7 @@ import {
 } from "@/lib/label-studio/bulk";
 import { DESIGNS, type Design, type Shape } from "@/lib/label-studio/builders/designs";
 import { labelsToPdf } from "@/lib/label-studio/export-pdf";
-import { inputFor, pdfName, resolveSpec } from "@/lib/label-studio/make-label";
+import { PPTX_MIME, inputFor, pdfName, resolveSpec } from "@/lib/label-studio/make-label";
 import { analyzeImage, readAsDataUrl, type ImageInfo } from "@/lib/label-studio/palette-from-image";
 import { isZip, logoMime, toDataUrl, unzip } from "@/lib/label-studio/unzip";
 import { saveErrorMessage, type SaveFile } from "./Builder";
@@ -19,7 +19,7 @@ import { LabelPreview } from "./LabelPreview";
 
 /**
  * Bulk partner labels: one CSV row per partner label + a batch of logo files →
- * every label at once, as one PDF or a ZIP with one PDF per partner.
+ * every label at once, as one PDF, a ZIP with one PDF per partner, or one PowerPoint.
  */
 
 const DEFAULT_PRODUCT = PRODUCTS.find((p) => p.id === "dz-18-3-6") ?? (PRODUCTS[0] as Product);
@@ -220,6 +220,46 @@ export function BulkBuilder({ saveFile }: { saveFile: SaveFile }) {
           text: `Saved partner-labels-${stamp}.pdf (${files.length} labels, ${all.getPageCount()} pages)`,
         });
       }
+    } catch (e) {
+      setStatus({ kind: "err", text: saveErrorMessage(e) });
+    }
+  }
+
+  /** every ready row as one PowerPoint, a slide per label */
+  async function downloadPptx() {
+    if (!ready.length) return;
+    try {
+      const labels = [];
+      const drafts: boolean[] = [];
+      const notes: string[] = [];
+      for (const [i, row] of ready.entries()) {
+        if (!row.spec) continue;
+        setStatus({ kind: "busy", text: `Building ${i + 1} of ${ready.length}: ${row.partner}…` });
+        const input = inputFor(row.spec);
+        const label = resolveSpec(row.spec);
+        labels.push(label);
+        drafts.push(input.content.status !== "approved" && !input.mock);
+        notes.push(
+          [
+            `${row.partner} · ${input.productName} (CSV row ${row.line})`,
+            ...(label.warnings.length ? ["Checks before print:", ...label.warnings] : []),
+          ].join("\n"),
+        );
+      }
+      setStatus({ kind: "busy", text: "Building the PowerPoint…" });
+      const { labelsToPptx } = await import("@/lib/label-studio/export-pptx");
+      const stamp = new Date().toISOString().slice(0, 10);
+      const bytes = await labelsToPptx(labels, {
+        cutPath: true,
+        draftWatermark: drafts,
+        title: `Partner labels ${stamp}`,
+        notes,
+      });
+      await saveFile(`partner-labels-${stamp}.pptx`, bytes, PPTX_MIME);
+      setStatus({
+        kind: "ok",
+        text: `Saved partner-labels-${stamp}.pptx (${labels.length} slides)`,
+      });
     } catch (e) {
       setStatus({ kind: "err", text: saveErrorMessage(e) });
     }
@@ -443,6 +483,14 @@ export function BulkBuilder({ saveFile }: { saveFile: SaveFile }) {
               onClick={() => downloadOne(true)}
             >
               ZIP, one PDF each
+            </button>
+            <button
+              type="button"
+              className="lsb-primary lsb-secondary"
+              disabled={busy || !ready.length}
+              onClick={downloadPptx}
+            >
+              All in one PowerPoint
             </button>
           </div>
         </div>

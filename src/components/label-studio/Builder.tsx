@@ -3,7 +3,14 @@ import { PRODUCTS, type Product } from "@/data/products";
 import { DESIGNS, type Design, type Shape } from "@/lib/label-studio/builders/designs";
 import type { ResolvedLabel } from "@/lib/label-studio/engine";
 import { labelsToPdf } from "@/lib/label-studio/export-pdf";
-import { npkFromGa, pdfName, resolveSpec, type LabelSpec } from "@/lib/label-studio/make-label";
+import {
+  PPTX_MIME,
+  npkFromGa,
+  pdfName,
+  pptxName,
+  resolveSpec,
+  type LabelSpec,
+} from "@/lib/label-studio/make-label";
 import {
   analyzeImage,
   colorsFromText,
@@ -19,7 +26,7 @@ import "./builder.css";
 
 /**
  * The label builder: pick a CDI product, upload the partner's logo and colors,
- * choose Tall or Squat and one of three designs, and get the label (preview + PDF).
+ * choose Tall or Squat and one of three designs, and get the label (preview + PDF or PowerPoint).
  */
 
 const BRAND_ORDER = [
@@ -304,6 +311,26 @@ export function Builder({ saveFile }: { saveFile: SaveFile }) {
       if (s.accent) setAccent(s.accent);
     } catch {
       setFileErr("That color file couldn't be read.");
+    }
+  }
+
+  async function downloadPptx() {
+    if (!label) return;
+    setStatus({ kind: "busy", text: "Building the PowerPoint…" });
+    try {
+      const draft = content.status !== "approved" && !mock;
+      const { labelsToPptx } = await import("@/lib/label-studio/export-pptx");
+      const bytes = await labelsToPptx([label], {
+        cutPath: overlays.trim,
+        draftWatermark: draft,
+        title: `${spec.labelName} ${format}`,
+        notes: [label.warnings.length ? `Checks before print:\n${label.warnings.join("\n")}` : ""],
+      });
+      const name = pptxName(spec, draft);
+      await saveFile(name, bytes, PPTX_MIME);
+      setStatus({ kind: "ok", text: `Saved ${name}` });
+    } catch (e) {
+      setStatus({ kind: "err", text: saveErrorMessage(e) });
     }
   }
 
@@ -644,6 +671,14 @@ export function Builder({ saveFile }: { saveFile: SaveFile }) {
           >
             {status?.kind === "busy" ? "Building…" : "Download PDF"}
           </button>
+          <button
+            type="button"
+            className="lsb-primary lsb-secondary"
+            onClick={downloadPptx}
+            disabled={status?.kind === "busy" || !label}
+          >
+            Download PowerPoint
+          </button>
         </div>
         {status && status.kind !== "busy" && (
           <p className={status.kind === "err" ? "lsb-err" : "lsb-ok"}>{status.text}</p>
@@ -669,8 +704,8 @@ export function Builder({ saveFile }: { saveFile: SaveFile }) {
           </ul>
           <p className="lsb-hint">
             Directions, hazard and precaution text in [brackets] are stand-ins until compliance
-            approves each product's copy. Until then the PDF is stamped DRAFT PROOF unless Sample
-            mode is on.
+            approves each product's copy. Until then the PDF and PowerPoint are stamped DRAFT PROOF
+            unless Sample mode is on.
           </p>
         </div>
       </div>
