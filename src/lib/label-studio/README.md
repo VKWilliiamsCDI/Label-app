@@ -13,7 +13,7 @@ templates/*.json      geometry in inches (trim-relative), fills, font sizes, ove
 builders/*.ts         content bindings: label data → text blocks + vector ops
 engine.ts             resolveLabel(): one ResolvedLabel (ops in inches) per label
 text.ts               line breaking with Helvetica metrics, shrink-to-fit, 6 pt floor for regulatory text
-LabelPreview.tsx      SVG preview of a ResolvedLabel (PDF and PPTX exporters will read the same object)
+LabelPreview.tsx      SVG preview of a ResolvedLabel (the PDF and PPTX exporters read the same object)
 print-config.ts       bleed / safe zone / cut path / barcode size — placeholders until Prepress dielines
 ```
 
@@ -38,6 +38,12 @@ of hex codes), choose Tall or Squat and one of three designs, preview, and downl
   (Sample mode hides the GA and drops the watermark).
 - `export-pdf.ts`: one page per label at trim + bleed, TrimBox/BleedBox set, vector barcode,
   pictograms and icons, optional 0.25 pt cut line. Fonts are standard Helvetica (not embedded yet).
+- `export-pptx.ts` (Download PowerPoint): one slide per label at trim + bleed, built from
+  native shapes so it can be edited in PowerPoint: boxes are rectangles, each line of text is
+  its own Arial text box placed where `text.ts` broke it, rules are lines; GHS pictograms and
+  the barcode are SVG pictures (vector in PowerPoint), logos are pictures. Same DRAFT PROOF
+  watermark and optional cut line as the PDF; the label's checks go in the speaker notes.
+  The PDF stays the print file.
 - Standalone copy: `STUDIO_PAGE_PASSWORD=... bun run studio:page out.html` bundles the builder into
   one encrypted HTML file that opens with the password.
 
@@ -78,13 +84,14 @@ take hex codes (blank = pulled from the logo), `logo` is the file name of an upl
 Logos can be uploaded as images or as ZIPs of images (any folders; matched by file name, any case,
 with or without extension), and the CSV step also takes one ZIP holding the CSV plus its logos
 (`unzip.ts`: stored/deflated entries via the built-in DecompressionStream; no ZIP64 or passwords). Rows
-with errors are listed and skipped. Download everything as one combined PDF, or a ZIP with one PDF
-per row (`zip.ts`, stored). A template CSV downloads from the tab.
+with errors are listed and skipped. Download everything as one combined PDF, a ZIP with one PDF
+per row (`zip.ts`, stored), or one PowerPoint with a slide per row (a deck has one slide size, so
+when Tall and Squat rows are mixed each label is centred on a slide that fits the larger). A template CSV downloads from the tab.
 
 ## Status
 
 1. Migration + seeds — done.
    2–4. Tall and squat templates — three designs each, stand-in copy; need dielines to confirm sizes.
-2. PDF — done (fonts not embedded yet). PPTX — to do.
+2. PDF — done (fonts not embedded yet). PPTX — done.
 3. Sample mode — done (stamp wording pending compliance). Version stamp — done.
 4. Compliance editor + approval gate — to do.

@@ -60,3 +60,11 @@ export function pdfName(spec: LabelSpec, draft: boolean) {
   const name = spec.labelName?.trim() || spec.product.name;
   return `${slug(spec.partner.name || "partner")}-${slug(name)}-${spec.format}-${spec.design}${draft ? "-draft" : ""}.pdf`;
 }
+
+export const PPTX_MIME =
+  "application/vnd.openxmlformats-officedocument.presentationml.presentation";
+
+/** file name for a label's PowerPoint (same as the PDF's, .pptx) */
+export function pptxName(spec: LabelSpec, draft: boolean) {
+  return pdfName(spec, draft).replace(/\.pdf$/, ".pptx");
+}
